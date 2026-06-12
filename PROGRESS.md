@@ -28,7 +28,7 @@ python validate.py --compare
 ```
 
 Both structural checks pass on the login node and in the packaged compute container. The latest fully successful compute job is `7e4d17c0-489`.
-Local validation of the latest scoring-contract patch was limited to syntax and JSON checks because the login-node Python does not currently have NumPy installed; the next CPU submission runs the full reproduction in the packaged container.
+Local validation after final verification confirms `python validate.py --compare` and `python validate.py --post-reproducer` pass. The later CPU split-check job also validated the train/test evaluator path after the split additions.
 
 Controlled token-pruning results:
 
@@ -44,7 +44,7 @@ Controlled token-pruning results:
 
 The result supports the paper's core claim on a controlled benchmark and one additional retained-token setting: combining dynamic segmentation, density-aware merging, and attention selection preserves more semantic information than single-principle pruning under the same token budget. These are reproduced scores, not paper-reference values.
 
-Current action: submitting a CPU validation rerun of the complete reproduction and split evaluators; no GPU is required for this scaled benchmark.
+Current action: final verification is signaling completion at `core_claim_plus`; no GPU is required for this scaled benchmark.
 
 ## Remaining
 

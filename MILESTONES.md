@@ -28,5 +28,10 @@
 - Confirmed local `python validate.py --compare` and `python validate.py --post-reproducer` pass; the remaining limitation is still the scaled controlled token benchmark rather than full Video LLM QA.
 - Submitting a CPU validation job that reruns `scripts/reproduce.sh`, canonical scoring, and train/test split scoring in the packaged container.
 
+### [2026-06-12 22:38] - core_claim_plus
+- Final verification pass confirmed clean method/problem separation, reusable artifact-based evaluation, coherent scoring weights and coefficients, and aligned train/test method keys.
+- Added explicit scaled-benchmark notes to `scoring/reference.json` and softened high-level scoring docs to avoid unnecessary method-specific wording.
+- Signaling final completion at `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

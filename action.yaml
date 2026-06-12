@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Reactivation audit passed locally; rerun the full FastVID controlled-token reproduction, canonical scoring, and train/test split evaluators in the packaged CPU container."
+notes: "Final verification passed: controlled-token FastVID gym is method-separated, reusable, validated, and ready; limitation is scaled benchmark rather than full video QA."

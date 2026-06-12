@@ -11,7 +11,7 @@ Tests whether semantic retention is achieved without increasing the retained-tok
 - **Metric**: `retained_token_ratio` and `relative_flops_proxy` (lower is better)
 - **Run**: use the same retained-token budget and benchmark artifact for all compared methods
 
-## Ablation: controlled_token_pruning
-Tests whether the result improves over content-agnostic and salience-only token retention baselines across the controlled retention-ratio sweep.
-- **Metric**: `semantic_retention_score` gap over `uniform`, `attention_only`, and `dtm_only` where available (higher is better)
+## Comparison: controlled_token_pruning
+Tests whether the result improves over content-agnostic, salience-only, and reduced-capability token retention comparisons across the controlled retention-ratio sweep.
+- **Metric**: `semantic_retention_score` gap over the available comparison artifacts (higher is better)
 - **Run**: run `bash scripts/reproduce.sh` to regenerate the default baselines and proposed-method artifact
