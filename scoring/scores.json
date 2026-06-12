@@ -13,6 +13,17 @@
           "relative_flops_proxy": 0.87890625,
           "avg_retained_tokens": 192.0
         },
+        "attention_only_r15": {
+          "semantic_retention_score": 91.88130265805457,
+          "salient_token_recall": 100.0,
+          "context_label_coverage": 96.98908730158729,
+          "transition_boundary_recall": 100.0,
+          "weighted_reconstruction_cosine": 0.6467561051249504,
+          "retained_token_ratio": 14.0625,
+          "pruned_token_ratio": 85.9375,
+          "relative_flops_proxy": 1.9775390625,
+          "avg_retained_tokens": 288.0
+        },
         "fastvid": {
           "semantic_retention_score": 84.29073223827645,
           "salient_token_recall": 71.47818274067626,
@@ -24,6 +35,17 @@
           "relative_flops_proxy": 0.87890625,
           "avg_retained_tokens": 192.0
         },
+        "fastvid_r15": {
+          "semantic_retention_score": 93.4502515660392,
+          "salient_token_recall": 100.0,
+          "context_label_coverage": 98.91121031746032,
+          "transition_boundary_recall": 100.0,
+          "weighted_reconstruction_cosine": 0.691566397746404,
+          "retained_token_ratio": 14.0625,
+          "pruned_token_ratio": 85.9375,
+          "relative_flops_proxy": 1.9775390625,
+          "avg_retained_tokens": 288.0
+        },
         "uniform": {
           "semantic_retention_score": 68.8241610533392,
           "salient_token_recall": 9.31045218562901,
@@ -34,6 +56,17 @@
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.87890625,
           "avg_retained_tokens": 192.0
+        },
+        "uniform_r15": {
+          "semantic_retention_score": 69.93276744234866,
+          "salient_token_recall": 14.698729494477913,
+          "context_label_coverage": 97.16269841269842,
+          "transition_boundary_recall": 100.0,
+          "weighted_reconstruction_cosine": 0.6125570312142372,
+          "retained_token_ratio": 14.0625,
+          "pruned_token_ratio": 85.9375,
+          "relative_flops_proxy": 1.9775390625,
+          "avg_retained_tokens": 288.0
         }
       }
     }
