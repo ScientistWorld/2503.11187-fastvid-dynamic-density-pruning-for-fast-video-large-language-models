@@ -45,6 +45,14 @@ Cover quality should match standalone model (no hidden scene embedded).
 Delete this comment block and fill in your actual targets below.
 -->
 
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
+## Primary: controlled_token_pruning
+Tests whether a compressed video-token representation preserves the semantic evidence needed for downstream video understanding under a strict token budget.
+- **Metric**: `semantic_retention_score` (higher is better)
 
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Constraint: controlled_token_pruning
+Tests whether semantic retention is achieved without increasing the retained-token budget.
+- **Metric**: `retained_token_ratio` and `relative_flops_proxy` (lower is better)
+
+## Ablation: controlled_token_pruning
+Tests whether the result improves over simple content-agnostic and salience-only token retention baselines.
+- **Metric**: `semantic_retention_score` gap over `uniform` and `attention_only` (higher is better)

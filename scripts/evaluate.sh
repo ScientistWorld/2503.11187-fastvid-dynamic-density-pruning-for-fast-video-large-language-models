@@ -26,5 +26,21 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+DATA=${DATA:-data/fastvid_token_benchmark.npz}
+if [ ! -f "$DATA" ]; then
+  python data/token_benchmark.py --output "$DATA"
+fi
+
+OUTPUTS=()
+for path in outputs/uniform.json outputs/attention_only.json outputs/fastvid.json; do
+  if [ -f "$path" ]; then
+    OUTPUTS+=("$path")
+  fi
+done
+
+if [ "${#OUTPUTS[@]}" -eq 0 ]; then
+  echo "No output JSON files found in outputs/." >&2
+  exit 1
+fi
+
+python eval/evaluate_pruning.py --data "$DATA" --outputs "${OUTPUTS[@]}" --scores scoring/scores.json

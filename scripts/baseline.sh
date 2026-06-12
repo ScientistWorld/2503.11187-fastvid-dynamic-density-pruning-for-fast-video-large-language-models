@@ -17,4 +17,11 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+DATA=${DATA:-data/fastvid_token_benchmark.npz}
+mkdir -p outputs
+if [ ! -f "$DATA" ]; then
+  python data/token_benchmark.py --output "$DATA"
+fi
+
+python baseline/prune_baselines.py --input "$DATA" --output outputs/uniform.json --method uniform --retention-ratio 0.10
+python baseline/prune_baselines.py --input "$DATA" --output outputs/attention_only.json --method attention_only --retention-ratio 0.10

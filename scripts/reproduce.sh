@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+python data/token_benchmark.py --output data/fastvid_token_benchmark.npz
+bash scripts/baseline.sh
+bash scripts/method.sh

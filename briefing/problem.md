@@ -6,12 +6,12 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a video-language model process far fewer video tokens at inference time while preserving the temporal events and visual details needed for video understanding?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Video inputs create thousands of visual tokens, making the prefill stage of large language models expensive. A good solution lowers compute and memory costs without retraining the model or substantially degrading answer quality.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should keep task-relevant video information under a strict token budget, preserve temporal transitions, retain salient details, maintain broad visual coverage, and reduce a machine-independent compute proxy such as retained token count or FLOPs.

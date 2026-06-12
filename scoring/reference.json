@@ -1,0 +1,66 @@
+{
+  "experiments": {
+    "controlled_token_pruning": {
+      "description": "Controlled video-token pruning benchmark inspired by the paper's LLaVA-OneVision r=10% setting.",
+      "weight": 1.0,
+      "primary_metric": "semantic_retention_score",
+      "metrics": {
+        "semantic_retention_score": {"higher_is_better": true, "coefficient": 1.0},
+        "salient_token_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "context_label_coverage": {"higher_is_better": true, "coefficient": 0.4},
+        "transition_boundary_recall": {"higher_is_better": true, "coefficient": 0.3},
+        "weighted_reconstruction_cosine": {"higher_is_better": true, "coefficient": 0.2},
+        "retained_token_ratio": {"higher_is_better": false, "coefficient": -0.5},
+        "pruned_token_ratio": {"higher_is_better": true, "coefficient": 0.2},
+        "relative_flops_proxy": {"higher_is_better": false, "coefficient": -0.3},
+        "avg_retained_tokens": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "uniform": {
+          "type": "baseline",
+          "semantic_retention_score": 60.0,
+          "salient_token_recall": 10.0,
+          "context_label_coverage": 85.0,
+          "transition_boundary_recall": 85.0,
+          "weighted_reconstruction_cosine": 0.80,
+          "retained_token_ratio": 9.375,
+          "pruned_token_ratio": 90.625,
+          "relative_flops_proxy": 0.879,
+          "avg_retained_tokens": 192.0
+        },
+        "attention_only": {
+          "type": "baseline",
+          "semantic_retention_score": 75.0,
+          "salient_token_recall": 90.0,
+          "context_label_coverage": 55.0,
+          "transition_boundary_recall": 85.0,
+          "weighted_reconstruction_cosine": 0.75,
+          "retained_token_ratio": 9.375,
+          "pruned_token_ratio": 90.625,
+          "relative_flops_proxy": 0.879,
+          "avg_retained_tokens": 192.0
+        },
+        "fastvid": {
+          "type": "proposed",
+          "semantic_retention_score": 90.0,
+          "salient_token_recall": 90.0,
+          "context_label_coverage": 90.0,
+          "transition_boundary_recall": 95.0,
+          "weighted_reconstruction_cosine": 0.88,
+          "retained_token_ratio": 9.375,
+          "pruned_token_ratio": 90.625,
+          "relative_flops_proxy": 0.879,
+          "avg_retained_tokens": 192.0
+        }
+      },
+      "paper_context": {
+        "llava_onevision_r10_avg_acc": 58.1,
+        "llava_onevision_vanilla_avg_acc": 59.3,
+        "llava_onevision_retained_acc_pct": 98.0,
+        "llava_onevision_retained_token_ratio": 9.7,
+        "llava_onevision_tflops_pct": 8.3,
+        "llava_onevision_prefill_speedup": 7.1
+      }
+    }
+  }
+}
