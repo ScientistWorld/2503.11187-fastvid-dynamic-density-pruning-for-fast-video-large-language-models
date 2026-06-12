@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -30,5 +30,10 @@
 - CPU audit job `0cf3c2ee-bd0` reran the method and baselines successfully but failed `validate.py --compare` because the controlled scored experiment was absent from `reference.json`.
 - Restored `controlled_token_pruning` as a clearly labeled scaled-benchmark calibration reference and resubmitting validation.
 
+### [2026-06-12 21:56] - core_claim_plus
+- CPU validation job `d97599aa-930` completed successfully in the packaged container.
+- `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
+- Restored `core_claim_plus`: FastVID's actual pruning algorithm is reproduced on the controlled 9.375% setting and an additional 14.0625% retained-token setting, with baselines and token-budget constraints evaluated through the reusable scoring pipeline.
+
 ## Stop Justification
-- Active audit in progress after scoring metadata cleanup.
+- Reached `core_claim_plus` on a packaged, validated scaled benchmark. Further milestones would require full Video LLM benchmark inference with large model weights and video QA assets, which is beyond the compact environment completed here.

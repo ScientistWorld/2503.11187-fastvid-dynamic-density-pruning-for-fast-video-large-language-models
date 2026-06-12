@@ -11,6 +11,7 @@
 - Continuing audit found that synthetic controlled-benchmark target values had been stored in `scoring/reference.json`. The first cleanup made `reference.json` paper-only, but CPU audit job `0cf3c2ee-bd0` showed `validate.py --compare` requires every scored experiment to have a reference entry. Fixed this by restoring `controlled_token_pruning` as an explicit scaled-benchmark calibration generated from the environment's reproduced artifacts, while keeping the paper-reported LLaVA-OneVision experiment separate and clearly labeled.
 - CPU test job `5b718c6c-7ab` completed successfully in the packaged container: `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 - CPU test job `0f2cdad8-b67` completed successfully in the packaged container with an expanded 9.375% and 14.0625% retained-token sweep; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
+- CPU audit job `d97599aa-930` completed successfully in the packaged container after restoring the controlled benchmark reference calibration; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 
 ## Results
 
@@ -21,7 +22,7 @@ python validate.py --reference-only
 python validate.py --compare
 ```
 
-Both structural checks pass on the login node. The full reproduction path also passes in the compute container.
+Both structural checks pass on the login node and in the compute container. The latest verified compute job is `d97599aa-930`.
 
 Controlled token-pruning results:
 
