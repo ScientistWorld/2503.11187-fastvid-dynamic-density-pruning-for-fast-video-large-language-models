@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU smoke job after audit fixes: rerun controlled FastVID reproduction, evaluate all output JSONs, and run compare plus post-reproducer validation inside the compute container."
+notes: "CPU expansion job: rerun controlled FastVID at 10% and 15% retention, evaluate all six method/baseline outputs, and validate the expanded scores for core_claim_plus."
