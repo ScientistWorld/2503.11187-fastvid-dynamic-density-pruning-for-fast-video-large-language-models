@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU container validation after fixing DTM merge-candidate fidelity and active scoring targets; regenerates outputs and scores via scripts/run.sh."
+notes: "Post-continuation audit found scores stale after the DTM merge-candidate fix; run scripts/reproduce.sh and validation in the CPU test container to regenerate outputs and scores."
