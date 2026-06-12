@@ -16,6 +16,7 @@
 - CPU validation job `7e4d17c0-489` completed successfully in the packaged container after the DTM-only reference fix. It regenerated all default artifacts and both `python validate.py --compare` and `python validate.py --post-reproducer` passed.
 - Audited the scoring contract again and fixed a stale default evaluator gap: `semantic_balance_score` is now emitted by `eval/evaluate_pruning.py`, present in `scoring/reference.json` and `scoring/scores.json`, and the canonical evaluator validates artifact shape, range, and duplicate indices like the train/test split evaluators.
 - Updated `scripts/run.sh` so submitted CPU validation jobs regenerate the canonical `scoring/scores.json` through `scripts/reproduce.sh` before running the train/test split checks.
+- Reactivation audit at 2026-06-12 22:34 UTC confirmed that local `python validate.py --compare` and `python validate.py --post-reproducer` pass. A new CPU validation job is being submitted to verify the same state in the packaged compute container.
 
 ## Results
 
@@ -42,6 +43,8 @@ Controlled token-pruning results:
 | 14.0625% retained | fastvid_r15 | 93.53 | 100.00 | 98.91 | 100.00 | 14.0625 |
 
 The result supports the paper's core claim on a controlled benchmark and one additional retained-token setting: combining dynamic segmentation, density-aware merging, and attention selection preserves more semantic information than single-principle pruning under the same token budget. These are reproduced scores, not paper-reference values.
+
+Current action: submitting a CPU validation rerun of the complete reproduction and split evaluators; no GPU is required for this scaled benchmark.
 
 ## Remaining
 

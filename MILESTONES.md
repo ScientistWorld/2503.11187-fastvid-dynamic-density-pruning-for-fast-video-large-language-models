@@ -23,5 +23,10 @@
 - Final verification confirmed method/problem separation, coherent scoring, matching train/test method keys, and passing validators.
 - Cleaned scaffold text from method-agnostic briefing files and recorded the verification judgment.
 
+### [2026-06-12 22:34] - core_claim_plus
+- Re-audited the inherited FastVID workspace after reactivation.
+- Confirmed local `python validate.py --compare` and `python validate.py --post-reproducer` pass; the remaining limitation is still the scaled controlled token benchmark rather than full Video LLM QA.
+- Submitting a CPU validation job that reruns `scripts/reproduce.sh`, canonical scoring, and train/test split scoring in the packaged container.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

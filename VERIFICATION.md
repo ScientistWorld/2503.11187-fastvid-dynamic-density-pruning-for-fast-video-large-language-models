@@ -24,3 +24,7 @@ The workspace is ready to serve as a research gym. Improve-mode agents can compa
 - Ready for gym use: yes
 - Confidence: medium
 - Key limitation: controlled token benchmark rather than full video QA
+
+## Reactivation Audit
+
+On 2026-06-12 22:34 UTC, the workspace was re-audited. Local `python validate.py --compare` and `python validate.py --post-reproducer` both pass, with only syntax warnings from the vendored official repository. A CPU validation job is being submitted to rerun the full packaged reproduction and train/test scoring.

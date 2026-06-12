@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed: workspace is method-separated, scoring is coherent, and validators pass; limitation is the controlled token benchmark rather than full video QA."
+notes: "Reactivation audit passed locally; rerun the full FastVID controlled-token reproduction, canonical scoring, and train/test split evaluators in the packaged CPU container."
