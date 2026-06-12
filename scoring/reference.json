@@ -5,13 +5,34 @@
       "weight": 0.4,
       "primary_metric": "avg_accuracy",
       "metrics": {
-        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_retained_pct": {"higher_is_better": true, "coefficient": 0.8},
-        "retained_token_ratio": {"higher_is_better": false, "coefficient": -0.5},
-        "video_token_tflops": {"higher_is_better": false, "coefficient": -0.4},
-        "video_token_tflops_pct": {"higher_is_better": false, "coefficient": -0.4},
-        "prefill_total_ms": {"higher_is_better": false, "coefficient": -0.2},
-        "prefill_speedup": {"higher_is_better": true, "coefficient": 0.3}
+        "avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "accuracy_retained_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "retained_token_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "video_token_tflops": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "video_token_tflops_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "prefill_total_ms": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "prefill_speedup": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        }
       },
       "results": {
         "vanilla": {
@@ -67,15 +88,42 @@
       "weight": 0.6,
       "primary_metric": "semantic_retention_score",
       "metrics": {
-        "semantic_retention_score": {"higher_is_better": true, "coefficient": 1.0},
-        "salient_token_recall": {"higher_is_better": true, "coefficient": 0.5},
-        "context_label_coverage": {"higher_is_better": true, "coefficient": 0.4},
-        "transition_boundary_recall": {"higher_is_better": true, "coefficient": 0.3},
-        "weighted_reconstruction_cosine": {"higher_is_better": true, "coefficient": 0.2},
-        "retained_token_ratio": {"higher_is_better": false, "coefficient": -0.5},
-        "pruned_token_ratio": {"higher_is_better": true, "coefficient": 0.2},
-        "relative_flops_proxy": {"higher_is_better": false, "coefficient": -0.3},
-        "avg_retained_tokens": {"higher_is_better": false, "coefficient": -0.1}
+        "semantic_retention_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "salient_token_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "context_label_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "transition_boundary_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "weighted_reconstruction_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "retained_token_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "pruned_token_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "relative_flops_proxy": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "avg_retained_tokens": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
       },
       "results": {
         "uniform": {
@@ -84,7 +132,7 @@
           "salient_token_recall": 10.0,
           "context_label_coverage": 85.0,
           "transition_boundary_recall": 85.0,
-          "weighted_reconstruction_cosine": 0.80,
+          "weighted_reconstruction_cosine": 0.8,
           "retained_token_ratio": 9.375,
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.879,
@@ -121,10 +169,10 @@
           "context_label_coverage": 90.0,
           "transition_boundary_recall": 90.0,
           "weighted_reconstruction_cosine": 0.82,
-          "retained_token_ratio": 14.844,
-          "pruned_token_ratio": 85.156,
-          "relative_flops_proxy": 2.203,
-          "avg_retained_tokens": 304.0
+          "retained_token_ratio": 14.0625,
+          "pruned_token_ratio": 85.9375,
+          "relative_flops_proxy": 1.9775390625,
+          "avg_retained_tokens": 288.0
         },
         "attention_only_r15": {
           "type": "baseline",
@@ -132,11 +180,11 @@
           "salient_token_recall": 95.0,
           "context_label_coverage": 25.0,
           "transition_boundary_recall": 90.0,
-          "weighted_reconstruction_cosine": 0.60,
-          "retained_token_ratio": 14.844,
-          "pruned_token_ratio": 85.156,
-          "relative_flops_proxy": 2.203,
-          "avg_retained_tokens": 304.0
+          "weighted_reconstruction_cosine": 0.6,
+          "retained_token_ratio": 14.0625,
+          "pruned_token_ratio": 85.9375,
+          "relative_flops_proxy": 1.9775390625,
+          "avg_retained_tokens": 288.0
         },
         "fastvid_r15": {
           "type": "proposed",
@@ -144,11 +192,11 @@
           "salient_token_recall": 80.0,
           "context_label_coverage": 95.0,
           "transition_boundary_recall": 95.0,
-          "weighted_reconstruction_cosine": 0.70,
-          "retained_token_ratio": 14.844,
-          "pruned_token_ratio": 85.156,
-          "relative_flops_proxy": 2.203,
-          "avg_retained_tokens": 304.0
+          "weighted_reconstruction_cosine": 0.7,
+          "retained_token_ratio": 14.0625,
+          "pruned_token_ratio": 85.9375,
+          "relative_flops_proxy": 1.9775390625,
+          "avg_retained_tokens": 288.0
         }
       }
     }
