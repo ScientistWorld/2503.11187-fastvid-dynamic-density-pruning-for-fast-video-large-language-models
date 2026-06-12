@@ -72,15 +72,16 @@ def _allocate_counts(total: int, slots: int) -> list[int]:
     return [base + (1 if i < rem else 0) for i in range(slots)]
 
 
-def _merge_to_anchors(segment_tokens: np.ndarray, anchor_tokens: np.ndarray, beta: float) -> np.ndarray:
-    flat = segment_tokens.reshape(-1, segment_tokens.shape[-1])
+def _merge_to_anchors(anchor_tokens: np.ndarray, merge_tokens: np.ndarray, beta: float) -> np.ndarray:
     if len(anchor_tokens) == 0:
         return anchor_tokens
-    sim = _normalize(flat) @ _normalize(anchor_tokens).T
+    if len(merge_tokens) == 0:
+        return anchor_tokens.copy()
+    sim = _normalize(merge_tokens) @ _normalize(anchor_tokens).T
     assignment = np.argmax(sim, axis=1)
     merged = anchor_tokens.copy()
     for anchor_i in range(len(anchor_tokens)):
-        members = flat[assignment == anchor_i]
+        members = merge_tokens[assignment == anchor_i]
         if len(members):
             merged[anchor_i] = beta * anchor_tokens[anchor_i] + (1.0 - beta) * members.mean(axis=0)
     return merged
@@ -128,7 +129,17 @@ def prune_video(token_features: np.ndarray, frame_features: np.ndarray, salience
             chosen_local = np.argsort(-scores)[: min(anchor_count, len(candidates))]
             chosen_tokens = [candidates[int(i)] for i in chosen_local]
             anchor_features = token_features[frame_i, chosen_tokens]
-            merged = _merge_to_anchors(token_features[seg_start:seg_end], anchor_features, cfg.beta)
+            merge_features = []
+            chosen_set = set(map(int, chosen_tokens))
+            for merge_frame_i in range(seg_start, seg_end):
+                for token_i in range(tokens_per_frame):
+                    if token_i in salient_by_frame[merge_frame_i]:
+                        continue
+                    if merge_frame_i == frame_i and token_i in chosen_set:
+                        continue
+                    merge_features.append(token_features[merge_frame_i, token_i])
+            merge_arr = np.stack(merge_features).astype(np.float32) if merge_features else np.empty((0, dim), dtype=np.float32)
+            merged = _merge_to_anchors(anchor_features, merge_arr, cfg.beta)
             for token_i, feature in zip(chosen_tokens, merged):
                 retained_indices.append([frame_i, int(token_i)])
                 retained_features.append(feature.astype(np.float32))
