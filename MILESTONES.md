@@ -33,5 +33,4 @@
 - At 14.0625% retained tokens, FastVID scored 93.45 semantic retention versus 91.88 for attention-only pruning and 69.93 for uniform sampling, while holding the same retained-token and FLOPs-proxy constraints as the baselines.
 
 ## Stop Justification
-
-Stopping at `core_claim_plus`: the actual FastVID pruning computation is implemented, packaged, and validated on a controlled benchmark plus a second retained-token setting. Higher milestones would require full Video LLM integration with large model weights and real video QA benchmark inference, which is outside this lightweight reusable environment.
+- Completed at milestone `core_claim_plus`.
