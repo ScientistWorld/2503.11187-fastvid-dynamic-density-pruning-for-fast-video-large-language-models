@@ -17,4 +17,9 @@
 - On the controlled token-pruning benchmark at 9.375% retained tokens, FastVID scored 84.29 semantic retention versus 68.82 for uniform sampling and 60.48 for attention-only pruning.
 - The reproduction preserves the paper's claimed benefit/constraint shape: high semantic retention while pruning about 90.6% of visual tokens and using the same retained-token budget as baselines.
 
+### [2026-06-12 21:35] - core_claim
+- Audited the inherited workspace and confirmed the method implementation contains the paper's DySeg, attention selection, density-peak anchor selection, assignment, and aggregation computation rather than a surrogate.
+- Fixed scoring deliverable issues by adding paper-reported LLaVA-OneVision reference numbers, clearly labeling the controlled benchmark target values, making evaluation accept arbitrary output JSON artifacts, and cleaning scaffold text from scoring docs.
+- Local structural validation passes; a CPU container smoke job is being submitted to rerun reproduction and validation with the packaged dependencies.
+
 ## Stop Justification

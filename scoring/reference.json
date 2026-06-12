@@ -1,8 +1,70 @@
 {
   "experiments": {
+    "llava_onevision_r10_paper_reported": {
+      "description": "Paper-reported LLaVA-OneVision-7B extreme pruning result at about 10% retained video tokens (Table 1 and Table 5). This reference experiment documents the original target scale; the current lightweight reproduction scores the controlled_token_pruning experiment below.",
+      "weight": 0.4,
+      "primary_metric": "avg_accuracy",
+      "metrics": {
+        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_retained_pct": {"higher_is_better": true, "coefficient": 0.8},
+        "retained_token_ratio": {"higher_is_better": false, "coefficient": -0.5},
+        "video_token_tflops": {"higher_is_better": false, "coefficient": -0.4},
+        "video_token_tflops_pct": {"higher_is_better": false, "coefficient": -0.4},
+        "prefill_total_ms": {"higher_is_better": false, "coefficient": -0.2},
+        "prefill_speedup": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "vanilla": {
+          "type": "baseline",
+          "avg_accuracy": 59.3,
+          "accuracy_retained_pct": 100.0,
+          "retained_token_ratio": 100.0,
+          "video_token_tflops": 48.82,
+          "video_token_tflops_pct": 100.0,
+          "prefill_total_ms": 476.3,
+          "prefill_speedup": 1.0
+        },
+        "visionzip": {
+          "type": "baseline",
+          "avg_accuracy": 46.4,
+          "accuracy_retained_pct": 78.3,
+          "retained_token_ratio": 9.7,
+          "video_token_tflops": 4.04,
+          "video_token_tflops_pct": 8.3
+        },
+        "visionzip_star": {
+          "type": "baseline",
+          "avg_accuracy": 53.1,
+          "accuracy_retained_pct": 89.6,
+          "retained_token_ratio": 9.7,
+          "video_token_tflops": 4.04,
+          "video_token_tflops_pct": 8.3
+        },
+        "prunevid_star": {
+          "type": "baseline",
+          "avg_accuracy": 56.6,
+          "accuracy_retained_pct": 95.4,
+          "retained_token_ratio": 10.1,
+          "video_token_tflops": 4.23,
+          "video_token_tflops_pct": 8.7,
+          "prefill_total_ms": 101.5,
+          "prefill_speedup": 4.7
+        },
+        "fastvid": {
+          "type": "proposed",
+          "avg_accuracy": 58.1,
+          "accuracy_retained_pct": 98.0,
+          "retained_token_ratio": 9.7,
+          "video_token_tflops": 4.04,
+          "video_token_tflops_pct": 8.3,
+          "prefill_total_ms": 67.2,
+          "prefill_speedup": 7.1
+        }
+      }
+    },
     "controlled_token_pruning": {
-      "description": "Controlled video-token pruning benchmark inspired by the paper's LLaVA-OneVision r=10% setting.",
-      "weight": 1.0,
+      "description": "Reusable controlled video-token pruning benchmark. These values are internal target thresholds for the lightweight reproduction because the paper reports end-task video QA accuracy, not token-artifact semantic retention.",
+      "weight": 0.6,
       "primary_metric": "semantic_retention_score",
       "metrics": {
         "semantic_retention_score": {"higher_is_better": true, "coefficient": 1.0},
@@ -52,14 +114,6 @@
           "relative_flops_proxy": 0.879,
           "avg_retained_tokens": 192.0
         }
-      },
-      "paper_context": {
-        "llava_onevision_r10_avg_acc": 58.1,
-        "llava_onevision_vanilla_avg_acc": 59.3,
-        "llava_onevision_retained_acc_pct": 98.0,
-        "llava_onevision_retained_token_ratio": 9.7,
-        "llava_onevision_tflops_pct": 8.3,
-        "llava_onevision_prefill_speedup": 7.1
       }
     }
   }

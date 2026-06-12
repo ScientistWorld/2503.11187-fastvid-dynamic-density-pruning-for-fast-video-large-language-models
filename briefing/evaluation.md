@@ -10,7 +10,7 @@ This reusable gym evaluates the same core pruning objective on controlled video-
 
 ## Baselines and Targets
 
-The main paper target is the LLaVA-OneVision 7B setting at about 10% retention: FastVID retains 98.0% of vanilla average accuracy while keeping 9.7% of video tokens and 8.3% of video-token TFLOPs. Baselines include uniform per-frame token retention and attention-only token selection.
+The main paper target is the LLaVA-OneVision 7B setting at about 10% retention: the proposed compression system retains 98.0% of vanilla average accuracy while keeping 9.7% of video tokens and 8.3% of video-token TFLOPs. Baselines include uniform per-frame token retention and attention-only token selection.
 
 ## Evaluation Protocol
 

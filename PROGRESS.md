@@ -7,16 +7,18 @@
 - Built a controlled, method-agnostic video-token benchmark in `data/` and baselines in `baseline/`.
 - Built `eval/evaluate_pruning.py` so evaluation reads method artifacts from `outputs/` and does not import `method/`.
 - `scripts/reproduce.sh` regenerates data if needed, runs baselines, runs FastVID, and writes `scoring/scores.json`.
+- Audited the inherited workspace and fixed deliverable issues: `reference.json` now separates paper-reported LLaVA-OneVision numbers from controlled benchmark targets, `scripts/evaluate.sh` accepts arbitrary output JSON artifacts, and scoring docs no longer contain scaffold comments.
 
 ## Results
 
-Local smoke run:
+Validation status:
 
 ```text
+python validate.py --reference-only
 python validate.py --compare
 ```
 
-passed after `scripts/reproduce.sh`.
+Both structural checks pass on the login node. A full local `scripts/reproduce.sh` run could not be repeated because the login-node Python lacks `numpy`; dependencies are installed through `environment/setup.sh`, so the full smoke run is being submitted to the compute container.
 
 Controlled token-pruning results at 9.375% retained tokens:
 
@@ -39,6 +41,7 @@ The result supports the paper's core claim on a controlled benchmark: combining 
 - The full paper benchmarks are large VLLM evaluations. This turn prioritized the minimum reusable core-claim environment rather than full model inference.
 - The cloned official repository emits Python syntax warnings during validation because of invalid escape sequences in upstream files; these warnings do not affect the compact reproduction.
 - The workspace root `README.md` is currently a special device file in this environment, so the original scaffold README is shown by git as deleted. The active deliverables live in the required briefing, scoring, method, baseline, eval, scripts, data, and environment directories.
+- The controlled benchmark has no direct paper-reported semantic-retention values because the paper reports downstream video QA accuracy. `scoring/reference.json` therefore includes a separate paper-reported LLaVA-OneVision reference experiment and clearly labels the controlled benchmark values as internal thresholds for the reusable lightweight gym.
 
 ## Deviations from Paper
 

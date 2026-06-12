@@ -15,8 +15,8 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh
+#   bash scripts/evaluate.sh outputs/my_method.json outputs/baseline.json
 #
 # Called from run.sh after training, or independently.
 
@@ -31,12 +31,16 @@ if [ ! -f "$DATA" ]; then
   python data/token_benchmark.py --output "$DATA"
 fi
 
-OUTPUTS=()
-for path in outputs/uniform.json outputs/attention_only.json outputs/fastvid.json; do
-  if [ -f "$path" ]; then
-    OUTPUTS+=("$path")
-  fi
-done
+if [ "$#" -gt 0 ]; then
+  OUTPUTS=("$@")
+else
+  OUTPUTS=()
+  for path in outputs/*.json; do
+    if [ -f "$path" ]; then
+      OUTPUTS+=("$path")
+    fi
+  done
+fi
 
 if [ "${#OUTPUTS[@]}" -eq 0 ]; then
   echo "No output JSON files found in outputs/." >&2
