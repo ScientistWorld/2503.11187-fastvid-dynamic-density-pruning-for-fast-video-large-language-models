@@ -36,4 +36,4 @@
 - Restored `core_claim_plus`: FastVID's actual pruning algorithm is reproduced on the controlled 9.375% setting and an additional 14.0625% retained-token setting, with baselines and token-budget constraints evaluated through the reusable scoring pipeline.
 
 ## Stop Justification
-- Reached `core_claim_plus` on a packaged, validated scaled benchmark. Further milestones would require full Video LLM benchmark inference with large model weights and video QA assets, which is beyond the compact environment completed here.
+- Completed at milestone `core_claim_plus`.
