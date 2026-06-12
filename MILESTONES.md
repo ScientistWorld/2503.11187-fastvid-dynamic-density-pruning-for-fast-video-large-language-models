@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -27,4 +27,11 @@
 - The packaged container reran `scripts/reproduce.sh`, wrote fresh outputs and `scoring/scores.json`, and passed both `python validate.py --compare` and `python validate.py --post-reproducer`.
 - Added a second controlled retention setting at 15% for the next job; the milestone remains `core_claim` until that expanded run finishes.
 
+### [2026-06-12 21:43] - core_claim_plus
+- CPU test job `0f2cdad8-b67` completed with exit code 0.
+- The packaged reproduction now evaluates FastVID and two baselines at both 9.375% and 14.0625% retained-token settings, and both `python validate.py --compare` and `python validate.py --post-reproducer` pass.
+- At 14.0625% retained tokens, FastVID scored 93.45 semantic retention versus 91.88 for attention-only pruning and 69.93 for uniform sampling, while holding the same retained-token and FLOPs-proxy constraints as the baselines.
+
 ## Stop Justification
+
+Stopping at `core_claim_plus`: the actual FastVID pruning computation is implemented, packaged, and validated on a controlled benchmark plus a second retained-token setting. Higher milestones would require full Video LLM integration with large model weights and real video QA benchmark inference, which is outside this lightweight reusable environment.

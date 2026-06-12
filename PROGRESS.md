@@ -9,6 +9,7 @@
 - `scripts/reproduce.sh` regenerates data if needed, runs baselines, runs FastVID, and writes `scoring/scores.json`.
 - Audited the inherited workspace and fixed deliverable issues: `reference.json` now separates paper-reported LLaVA-OneVision numbers from controlled benchmark targets, `scripts/evaluate.sh` accepts arbitrary output JSON artifacts, and scoring docs no longer contain scaffold comments.
 - CPU test job `5b718c6c-7ab` completed successfully in the packaged container: `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
+- CPU test job `0f2cdad8-b67` completed successfully in the packaged container with an expanded 9.375% and 14.0625% retained-token sweep; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 
 ## Results
 
@@ -21,19 +22,21 @@ python validate.py --compare
 
 Both structural checks pass on the login node. The full reproduction path also passes in the compute container.
 
-Controlled token-pruning results at 9.375% retained tokens:
+Controlled token-pruning results:
 
-| Method | Semantic retention | Salient recall | Context coverage | Boundary recall | Retained ratio |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| uniform | 68.82 | 9.31 | 99.85 | 100.00 | 9.375 |
-| attention_only | 60.48 | 100.00 | 14.07 | 100.00 | 9.375 |
-| fastvid | 84.29 | 71.48 | 95.86 | 100.00 | 9.375 |
+| Setting | Method | Semantic retention | Salient recall | Context coverage | Boundary recall | Retained ratio |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 9.375% retained | uniform | 68.82 | 9.31 | 99.85 | 100.00 | 9.375 |
+| 9.375% retained | attention_only | 60.48 | 100.00 | 14.07 | 100.00 | 9.375 |
+| 9.375% retained | fastvid | 84.29 | 71.48 | 95.86 | 100.00 | 9.375 |
+| 14.0625% retained | uniform_r15 | 69.93 | 14.70 | 97.16 | 100.00 | 14.0625 |
+| 14.0625% retained | attention_only_r15 | 91.88 | 100.00 | 96.99 | 100.00 | 14.0625 |
+| 14.0625% retained | fastvid_r15 | 93.45 | 100.00 | 98.91 | 100.00 | 14.0625 |
 
-The result supports the paper's core claim on a controlled benchmark: combining dynamic segmentation, density-aware merging, and attention selection preserves more semantic information than single-principle pruning under the same token budget.
+The result supports the paper's core claim on a controlled benchmark and one additional retained-token setting: combining dynamic segmentation, density-aware merging, and attention selection preserves more semantic information than single-principle pruning under the same token budget.
 
 ## Remaining
 
-- The next submitted job expands the controlled benchmark with a 15% retained-token setting; if it passes, the workspace reaches `core_claim_plus`.
 - Higher milestones would require integrating the pruning module into a full Video LLM inference stack and running at least one real video QA benchmark such as MVBench, VideoMME, or LongVideoBench.
 - Reproducing the paper's headline LLaVA-OneVision and Qwen2.5-VL tables would require downloading the corresponding large model weights and benchmark assets, then running VLLM-style inference.
 

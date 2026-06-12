@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU expansion job: rerun controlled FastVID at 10% and 15% retention, evaluate all six method/baseline outputs, and validate the expanded scores for core_claim_plus."
+action: done
+milestone: core_claim_plus
+notes: "Reached core_claim_plus: packaged FastVID controlled reproduction validated in the compute container at 9.375% and 14.0625% retention with baselines, constraints, and a method-independent evaluator."
