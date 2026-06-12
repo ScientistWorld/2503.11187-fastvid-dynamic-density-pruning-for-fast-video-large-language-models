@@ -2,17 +2,6 @@
   "experiments": {
     "controlled_token_pruning": {
       "results": {
-        "uniform": {
-          "semantic_retention_score": 68.8241610533392,
-          "salient_token_recall": 9.31045218562901,
-          "context_label_coverage": 99.85119047619048,
-          "transition_boundary_recall": 100.0,
-          "weighted_reconstruction_cosine": 0.5774315670132637,
-          "retained_token_ratio": 9.375,
-          "pruned_token_ratio": 90.625,
-          "relative_flops_proxy": 0.87890625,
-          "avg_retained_tokens": 192.0
-        },
         "attention_only": {
           "semantic_retention_score": 60.48349849383035,
           "salient_token_recall": 100.0,
@@ -30,6 +19,17 @@
           "context_label_coverage": 95.85689484126983,
           "transition_boundary_recall": 100.0,
           "weighted_reconstruction_cosine": 0.6435636679331461,
+          "retained_token_ratio": 9.375,
+          "pruned_token_ratio": 90.625,
+          "relative_flops_proxy": 0.87890625,
+          "avg_retained_tokens": 192.0
+        },
+        "uniform": {
+          "semantic_retention_score": 68.8241610533392,
+          "salient_token_recall": 9.31045218562901,
+          "context_label_coverage": 99.85119047619048,
+          "transition_boundary_recall": 100.0,
+          "weighted_reconstruction_cosine": 0.5774315670132637,
           "retained_token_ratio": 9.375,
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.87890625,
