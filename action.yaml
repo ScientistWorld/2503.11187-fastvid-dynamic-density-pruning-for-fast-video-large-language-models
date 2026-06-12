@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Post-continuation audit found scores stale after the DTM merge-candidate fix; run scripts/reproduce.sh and validation in the CPU test container to regenerate outputs and scores."
+notes: "Rerun CPU container validation after adding the dtm_only controlled-benchmark reference entry that caused job 5621c70d-c4e to fail."

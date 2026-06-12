@@ -12,6 +12,7 @@
 - CPU test job `5b718c6c-7ab` completed successfully in the packaged container: `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 - CPU test job `0f2cdad8-b67` completed successfully in the packaged container with an expanded 9.375% and 14.0625% retained-token sweep; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 - CPU audit job `d97599aa-930` completed successfully in the packaged container after restoring the controlled benchmark reference calibration; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
+- CPU validation job `5621c70d-c4e` ran the repaired pruning pipeline and generated the additional `dtm_only` component-ablation artifact. It failed only because `scoring/reference.json` did not yet declare that scored method. Added the missing reference entry and refreshed the controlled benchmark calibration; local `python validate.py --compare` and `python validate.py --post-reproducer` now pass.
 
 ## Results
 
@@ -22,7 +23,7 @@ python validate.py --reference-only
 python validate.py --compare
 ```
 
-Both structural checks pass on the login node and in the compute container. The latest verified compute job is `d97599aa-930`.
+Both structural checks pass on the login node. The latest fully successful compute job is `d97599aa-930`; a clean post-fix compute validation is pending after fixing the `dtm_only` reference entry found by job `5621c70d-c4e`.
 
 Controlled token-pruning results:
 
@@ -30,10 +31,11 @@ Controlled token-pruning results:
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 9.375% retained | uniform | 68.82 | 9.31 | 99.85 | 100.00 | 9.375 |
 | 9.375% retained | attention_only | 60.48 | 100.00 | 14.07 | 100.00 | 9.375 |
-| 9.375% retained | fastvid | 84.29 | 71.48 | 95.86 | 100.00 | 9.375 |
+| 9.375% retained | dtm_only | 57.45 | 28.07 | 99.87 | 13.04 | 9.375 |
+| 9.375% retained | fastvid | 84.34 | 71.48 | 95.86 | 100.00 | 9.375 |
 | 14.0625% retained | uniform_r15 | 69.93 | 14.70 | 97.16 | 100.00 | 14.0625 |
 | 14.0625% retained | attention_only_r15 | 91.88 | 100.00 | 96.99 | 100.00 | 14.0625 |
-| 14.0625% retained | fastvid_r15 | 93.45 | 100.00 | 98.91 | 100.00 | 14.0625 |
+| 14.0625% retained | fastvid_r15 | 93.53 | 100.00 | 98.91 | 100.00 | 14.0625 |
 
 The result supports the paper's core claim on a controlled benchmark and one additional retained-token setting: combining dynamic segmentation, density-aware merging, and attention selection preserves more semantic information than single-principle pruning under the same token budget. These are reproduced scores, not paper-reference values.
 
