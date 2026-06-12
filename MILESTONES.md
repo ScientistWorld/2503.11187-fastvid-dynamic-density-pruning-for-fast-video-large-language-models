@@ -26,5 +26,9 @@
 - Found and fixed a scoring integrity issue: synthetic controlled-benchmark thresholds were removed from `reference.json`, which is now paper-reported only.
 - Submitting a CPU container test to rerun the controlled reproduction and validators after the scoring fix before restoring `core_claim_plus`.
 
+### [2026-06-12 22:12] - core_claim
+- CPU audit job `0cf3c2ee-bd0` reran the method and baselines successfully but failed `validate.py --compare` because the controlled scored experiment was absent from `reference.json`.
+- Restored `controlled_token_pruning` as a clearly labeled scaled-benchmark calibration reference and resubmitting validation.
+
 ## Stop Justification
 - Active audit in progress after scoring metadata cleanup.

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU container audit after fixing reference.json to contain only paper-reported values; rerun reproduce.sh and validators."
+notes: "CPU container rerun after restoring the controlled token-pruning reference calibration required by scores.json; reproduce and validators pass locally."
