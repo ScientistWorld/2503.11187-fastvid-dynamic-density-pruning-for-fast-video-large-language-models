@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -9,5 +9,11 @@
 - Added the DTM-only component ablation to the controlled benchmark reference calibration and updated FastVID calibration values to match the regenerated artifacts.
 - Local `python validate.py --compare` and `python validate.py --post-reproducer` now pass; submitting a clean CPU container validation before restoring `core_claim_plus`.
 
+### [2026-06-12 22:07] - core_claim_plus
+- CPU validation job `7e4d17c0-489` completed successfully in the packaged container.
+- `scripts/reproduce.sh` regenerated the controlled benchmark, baselines, FastVID outputs, the DTM-only ablation, and `scoring/scores.json`.
+- `python validate.py --compare` and `python validate.py --post-reproducer` both passed, confirming the repaired implementation and scoring contract.
+- Core claim is reproduced at the 9.375% retained-token setting and extended to the 14.0625% retained-token setting plus a component ablation.
+
 ## Stop Justification
-- Not stopped. A clean post-fix container validation is pending.
+- Completed at milestone `core_claim_plus`. Higher milestones require full Video LLM benchmark integration and large model/video QA assets beyond this compact core-method reproduction.

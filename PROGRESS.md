@@ -13,6 +13,7 @@
 - CPU test job `0f2cdad8-b67` completed successfully in the packaged container with an expanded 9.375% and 14.0625% retained-token sweep; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 - CPU audit job `d97599aa-930` completed successfully in the packaged container after restoring the controlled benchmark reference calibration; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 - CPU validation job `5621c70d-c4e` ran the repaired pruning pipeline and generated the additional `dtm_only` component-ablation artifact. It failed only because `scoring/reference.json` did not yet declare that scored method. Added the missing reference entry and refreshed the controlled benchmark calibration; local `python validate.py --compare` and `python validate.py --post-reproducer` now pass.
+- CPU validation job `7e4d17c0-489` completed successfully in the packaged container after the DTM-only reference fix. It regenerated all default artifacts and both `python validate.py --compare` and `python validate.py --post-reproducer` passed.
 
 ## Results
 
@@ -23,7 +24,7 @@ python validate.py --reference-only
 python validate.py --compare
 ```
 
-Both structural checks pass on the login node. The latest fully successful compute job is `d97599aa-930`; a clean post-fix compute validation is pending after fixing the `dtm_only` reference entry found by job `5621c70d-c4e`.
+Both structural checks pass on the login node and in the packaged compute container. The latest fully successful compute job is `7e4d17c0-489`.
 
 Controlled token-pruning results:
 

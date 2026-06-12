@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Rerun CPU container validation after adding the dtm_only controlled-benchmark reference entry that caused job 5621c70d-c4e to fail."
+action: done
+milestone: core_claim_plus
+notes: "Clean CPU container validation passed in job 7e4d17c0-489; FastVID core method, retention sweep, and DTM-only ablation are packaged and scored."
