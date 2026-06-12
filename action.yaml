@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Even/odd video-id split; 70 train metrics, 70 test metrics; controlled semantic-retention gaps stay within about 1.01 points across methods; no nulls or method mismatches."
+notes: "Packager audit passed: synthetic benchmark is tracked/regenerable, download.sh has no external artifacts to fetch, and no shared paths remain."
