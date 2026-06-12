@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Packager audit passed: synthetic benchmark is tracked/regenerable, download.sh has no external artifacts to fetch, and no shared paths remain."
+notes: "CPU validation after scoring-contract repair: regenerate canonical scores, run validators, then train/test split checks."

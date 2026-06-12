@@ -15,5 +15,9 @@
 - `python validate.py --compare` and `python validate.py --post-reproducer` both passed, confirming the repaired implementation and scoring contract.
 - Core claim is reproduced at the 9.375% retained-token setting and extended to the 14.0625% retained-token setting plus a component ablation.
 
+### [2026-06-12 22:26] - core_claim_plus
+- Fixed a stale scoring-contract gap: the canonical evaluator now emits `semantic_balance_score`, validates retained-token artifacts, and the stored controlled-benchmark reference and score JSON include the metric.
+- Updated `scripts/run.sh` to regenerate canonical scores before train/test split checks; submitting a CPU validation job to verify the patch in the packaged container.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

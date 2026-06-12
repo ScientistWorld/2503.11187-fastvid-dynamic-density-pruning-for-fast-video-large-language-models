@@ -30,24 +30,41 @@ def _score_method(data: np.lib.npyio.NpzFile, outputs: dict) -> dict[str, float]
     context_labels = data["context_labels"]
     boundaries = data["boundaries"]
     salience = data["salience"]
-    video_scores = []
     retention = []
     salient_recalls = []
     context_coverages = []
     boundary_recalls = []
     reconstruction = []
+    actual_retained_tokens = []
 
     for video in outputs["videos"]:
         vid = int(video["video_id"])
         retained = np.array(video["retained_indices"], dtype=np.int64)
         retained_features = np.array(video["retained_features"], dtype=np.float32)
+
+        if retained.ndim != 2 or retained.shape[1] != 2:
+            raise ValueError(f"video_id {vid}: retained_indices must have shape [N, 2]")
+        if retained_features.ndim != 2 or retained_features.shape[0] != retained.shape[0]:
+            raise ValueError(f"video_id {vid}: retained_features must align with retained_indices")
+
         frames, tokens, dim = token_features[vid].shape
+        if retained_features.shape[1] != dim:
+            raise ValueError(f"video_id {vid}: retained_features have wrong feature dimension")
+        if np.any(retained[:, 0] < 0) or np.any(retained[:, 0] >= frames):
+            raise ValueError(f"video_id {vid}: retained frame index out of range")
+        if np.any(retained[:, 1] < 0) or np.any(retained[:, 1] >= tokens):
+            raise ValueError(f"video_id {vid}: retained token index out of range")
+
         flat_total = frames * tokens
         flat_retained = retained[:, 0] * tokens + retained[:, 1]
         ret_set = set(map(int, flat_retained))
+        if len(ret_set) != len(flat_retained):
+            raise ValueError(f"video_id {vid}: retained_indices must not contain duplicates")
+        actual_retained_tokens.append(float(len(ret_set)))
 
         important_flat = important[vid].reshape(-1)
-        salient_recalls.append(float(np.mean([idx in ret_set for idx in np.nonzero(important_flat)[0]])))
+        important_indices = np.nonzero(important_flat)[0]
+        salient_recalls.append(float(np.mean([idx in ret_set for idx in important_indices])) if len(important_indices) else 1.0)
 
         labels = context_labels[vid].reshape(-1)
         context_mask = ~important_flat
@@ -63,10 +80,13 @@ def _score_method(data: np.lib.npyio.NpzFile, outputs: dict) -> dict[str, float]
             boundary_hits.append(any(i in ret_set for i in before) and any(i in ret_set for i in after))
         boundary_recalls.append(float(np.mean(boundary_hits)) if boundary_hits else 1.0)
 
-        original_flat = token_features[vid].reshape(-1, dim)
-        sims = _normalize(original_flat) @ _normalize(retained_features).T
-        weights = 0.25 + salience[vid].reshape(-1)
-        reconstruction.append(float(np.average(np.max(sims, axis=1), weights=weights)))
+        if len(ret_set) == 0:
+            reconstruction.append(0.0)
+        else:
+            original_flat = token_features[vid].reshape(-1, dim)
+            sims = _normalize(original_flat) @ _normalize(retained_features).T
+            weights = 0.25 + salience[vid].reshape(-1)
+            reconstruction.append(float(np.average(np.max(sims, axis=1), weights=weights)))
         retention.append(len(ret_set) / flat_total)
 
     salient = float(np.mean(salient_recalls))
@@ -75,9 +95,11 @@ def _score_method(data: np.lib.npyio.NpzFile, outputs: dict) -> dict[str, float]
     recon = float(np.mean(reconstruction))
     retained_ratio = float(np.mean(retention))
     semantic_retention = 100.0 * (0.25 * salient + 0.35 * context + 0.20 * boundary + 0.20 * recon)
+    semantic_balance = 100.0 * min(salient, context, boundary, recon)
 
     return {
         "semantic_retention_score": semantic_retention,
+        "semantic_balance_score": semantic_balance,
         "salient_token_recall": 100.0 * salient,
         "context_label_coverage": 100.0 * context,
         "transition_boundary_recall": 100.0 * boundary,
@@ -85,7 +107,7 @@ def _score_method(data: np.lib.npyio.NpzFile, outputs: dict) -> dict[str, float]
         "retained_token_ratio": 100.0 * retained_ratio,
         "pruned_token_ratio": 100.0 * (1.0 - retained_ratio),
         "relative_flops_proxy": 100.0 * retained_ratio * retained_ratio,
-        "avg_retained_tokens": float(np.mean([v["retained_tokens"] for v in outputs["videos"]])),
+        "avg_retained_tokens": float(np.mean(actual_retained_tokens)),
     }
 
 

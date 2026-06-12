@@ -157,7 +157,8 @@
           "retained_token_ratio": 9.375,
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.87890625,
-          "avg_retained_tokens": 192.0
+          "avg_retained_tokens": 192.0,
+          "semantic_balance_score": 14.066220238095237
         },
         "attention_only_r15": {
           "type": "baseline",
@@ -169,7 +170,8 @@
           "retained_token_ratio": 14.0625,
           "pruned_token_ratio": 85.9375,
           "relative_flops_proxy": 1.9775390625,
-          "avg_retained_tokens": 288.0
+          "avg_retained_tokens": 288.0,
+          "semantic_balance_score": 64.67561051249504
         },
         "fastvid": {
           "type": "proposed",
@@ -181,7 +183,8 @@
           "retained_token_ratio": 9.375,
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.87890625,
-          "avg_retained_tokens": 192.0
+          "avg_retained_tokens": 192.0,
+          "semantic_balance_score": 64.612095306317
         },
         "fastvid_r15": {
           "type": "proposed",
@@ -193,7 +196,8 @@
           "retained_token_ratio": 14.0625,
           "pruned_token_ratio": 85.9375,
           "relative_flops_proxy": 1.9775390625,
-          "avg_retained_tokens": 288.0
+          "avg_retained_tokens": 288.0,
+          "semantic_balance_score": 69.56236362457275
         },
         "dtm_only": {
           "type": "proposed",
@@ -205,7 +209,8 @@
           "retained_token_ratio": 9.375,
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.87890625,
-          "avg_retained_tokens": 192.0
+          "avg_retained_tokens": 192.0,
+          "semantic_balance_score": 13.035714285714285
         },
         "uniform": {
           "type": "baseline",
@@ -217,7 +222,8 @@
           "retained_token_ratio": 9.375,
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.87890625,
-          "avg_retained_tokens": 192.0
+          "avg_retained_tokens": 192.0,
+          "semantic_balance_score": 9.31045218562901
         },
         "uniform_r15": {
           "type": "baseline",
@@ -229,7 +235,8 @@
           "retained_token_ratio": 14.0625,
           "pruned_token_ratio": 85.9375,
           "relative_flops_proxy": 1.9775390625,
-          "avg_retained_tokens": 288.0
+          "avg_retained_tokens": 288.0,
+          "semantic_balance_score": 14.698729494477913
         }
       }
     }

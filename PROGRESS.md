@@ -14,6 +14,8 @@
 - CPU audit job `d97599aa-930` completed successfully in the packaged container after restoring the controlled benchmark reference calibration; `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 - CPU validation job `5621c70d-c4e` ran the repaired pruning pipeline and generated the additional `dtm_only` component-ablation artifact. It failed only because `scoring/reference.json` did not yet declare that scored method. Added the missing reference entry and refreshed the controlled benchmark calibration; local `python validate.py --compare` and `python validate.py --post-reproducer` now pass.
 - CPU validation job `7e4d17c0-489` completed successfully in the packaged container after the DTM-only reference fix. It regenerated all default artifacts and both `python validate.py --compare` and `python validate.py --post-reproducer` passed.
+- Audited the scoring contract again and fixed a stale default evaluator gap: `semantic_balance_score` is now emitted by `eval/evaluate_pruning.py`, present in `scoring/reference.json` and `scoring/scores.json`, and the canonical evaluator validates artifact shape, range, and duplicate indices like the train/test split evaluators.
+- Updated `scripts/run.sh` so submitted CPU validation jobs regenerate the canonical `scoring/scores.json` through `scripts/reproduce.sh` before running the train/test split checks.
 
 ## Results
 
@@ -25,6 +27,7 @@ python validate.py --compare
 ```
 
 Both structural checks pass on the login node and in the packaged compute container. The latest fully successful compute job is `7e4d17c0-489`.
+Local validation of the latest scoring-contract patch was limited to syntax and JSON checks because the login-node Python does not currently have NumPy installed; the next CPU submission runs the full reproduction in the packaged container.
 
 Controlled token-pruning results:
 
