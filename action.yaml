@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim_plus
-notes: "Reached core_claim_plus: packaged FastVID controlled reproduction validated in the compute container at 9.375% and 14.0625% retention with baselines, constraints, and a method-independent evaluator."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
