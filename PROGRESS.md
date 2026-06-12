@@ -8,6 +8,7 @@
 - Built `eval/evaluate_pruning.py` so evaluation reads method artifacts from `outputs/` and does not import `method/`.
 - `scripts/reproduce.sh` regenerates data if needed, runs baselines, runs FastVID, and writes `scoring/scores.json`.
 - Audited the inherited workspace and fixed deliverable issues: `reference.json` now separates paper-reported LLaVA-OneVision numbers from controlled benchmark targets, `scripts/evaluate.sh` accepts arbitrary output JSON artifacts, and scoring docs no longer contain scaffold comments.
+- CPU test job `5b718c6c-7ab` completed successfully in the packaged container: `scripts/reproduce.sh`, `python validate.py --compare`, and `python validate.py --post-reproducer` all passed.
 
 ## Results
 
@@ -18,7 +19,7 @@ python validate.py --reference-only
 python validate.py --compare
 ```
 
-Both structural checks pass on the login node. A full local `scripts/reproduce.sh` run could not be repeated because the login-node Python lacks `numpy`; dependencies are installed through `environment/setup.sh`, so the full smoke run is being submitted to the compute container.
+Both structural checks pass on the login node. The full reproduction path also passes in the compute container.
 
 Controlled token-pruning results at 9.375% retained tokens:
 
@@ -32,7 +33,7 @@ The result supports the paper's core claim on a controlled benchmark: combining 
 
 ## Remaining
 
-- Run inside the compute container through the scheduler and inspect job logs.
+- The next submitted job expands the controlled benchmark with a 15% retained-token setting; if it passes, the workspace reaches `core_claim_plus`.
 - Higher milestones would require integrating the pruning module into a full Video LLM inference stack and running at least one real video QA benchmark such as MVBench, VideoMME, or LongVideoBench.
 - Reproducing the paper's headline LLaVA-OneVision and Qwen2.5-VL tables would require downloading the corresponding large model weights and benchmark assets, then running VLLM-style inference.
 

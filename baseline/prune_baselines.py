@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 
-def run(input_path: Path, output_path: Path, method: str, retention_ratio: float) -> None:
+def run(input_path: Path, output_path: Path, method: str, retention_ratio: float, name: str | None = None) -> None:
     data = np.load(input_path, allow_pickle=True)
     token_features = data["token_features"]
     salience = data["salience"]
@@ -40,7 +40,9 @@ def run(input_path: Path, output_path: Path, method: str, retention_ratio: float
             }
         )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps({"method": method, "config": {"retention_ratio": retention_ratio}, "videos": videos}))
+    output_path.write_text(
+        json.dumps({"method": name or method, "config": {"retention_ratio": retention_ratio}, "videos": videos})
+    )
     print(output_path)
 
 
@@ -50,8 +52,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--method", choices=["uniform", "attention_only"], required=True)
     parser.add_argument("--retention-ratio", type=float, default=0.10)
+    parser.add_argument("--name", type=str, default=None)
     args = parser.parse_args()
-    run(args.input, args.output, args.method, args.retention_ratio)
+    run(args.input, args.output, args.method, args.retention_ratio, args.name)
 
 
 if __name__ == "__main__":

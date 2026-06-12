@@ -23,5 +23,7 @@ if [ ! -f "$DATA" ]; then
   python data/token_benchmark.py --output "$DATA"
 fi
 
-python baseline/prune_baselines.py --input "$DATA" --output outputs/uniform.json --method uniform --retention-ratio 0.10
-python baseline/prune_baselines.py --input "$DATA" --output outputs/attention_only.json --method attention_only --retention-ratio 0.10
+python baseline/prune_baselines.py --input "$DATA" --output outputs/uniform.json --method uniform --name uniform --retention-ratio 0.10
+python baseline/prune_baselines.py --input "$DATA" --output outputs/attention_only.json --method attention_only --name attention_only --retention-ratio 0.10
+python baseline/prune_baselines.py --input "$DATA" --output outputs/uniform_r15.json --method uniform --name uniform_r15 --retention-ratio 0.15
+python baseline/prune_baselines.py --input "$DATA" --output outputs/attention_only_r15.json --method attention_only --name attention_only_r15 --retention-ratio 0.15

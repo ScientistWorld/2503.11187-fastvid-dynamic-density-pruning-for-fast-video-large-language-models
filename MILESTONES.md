@@ -22,4 +22,9 @@
 - Fixed scoring deliverable issues by adding paper-reported LLaVA-OneVision reference numbers, clearly labeling the controlled benchmark target values, making evaluation accept arbitrary output JSON artifacts, and cleaning scaffold text from scoring docs.
 - Local structural validation passes; a CPU container smoke job is being submitted to rerun reproduction and validation with the packaged dependencies.
 
+### [2026-06-12 21:37] - core_claim
+- CPU test job `5b718c6c-7ab` completed with exit code 0.
+- The packaged container reran `scripts/reproduce.sh`, wrote fresh outputs and `scoring/scores.json`, and passed both `python validate.py --compare` and `python validate.py --post-reproducer`.
+- Added a second controlled retention setting at 15% for the next job; the milestone remains `core_claim` until that expanded run finishes.
+
 ## Stop Justification

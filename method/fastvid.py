@@ -155,11 +155,11 @@ def prune_video(token_features: np.ndarray, frame_features: np.ndarray, salience
     }
 
 
-def run(input_path: Path, output_path: Path, cfg: FastVIDConfig) -> None:
+def run(input_path: Path, output_path: Path, cfg: FastVIDConfig, name: str = "fastvid") -> None:
     data = np.load(input_path, allow_pickle=True)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     results = {
-        "method": "fastvid",
+        "method": name,
         "config": cfg.__dict__,
         "videos": [],
     }
@@ -186,9 +186,10 @@ def main() -> None:
     parser.add_argument("--p", type=int, default=4)
     parser.add_argument("--beta", type=float, default=0.60)
     parser.add_argument("--knn-k", type=int, default=4)
+    parser.add_argument("--name", type=str, default="fastvid")
     args = parser.parse_args()
     cfg = FastVIDConfig(args.retention_ratio, args.c, args.tau, args.d, args.p, args.beta, args.knn_k)
-    run(args.input, args.output, cfg)
+    run(args.input, args.output, cfg, args.name)
     print(args.output)
 
 

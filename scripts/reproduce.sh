@@ -18,6 +18,8 @@ set -e
 
 cd /home/user
 
+mkdir -p outputs
+rm -f outputs/*.json
 python data/token_benchmark.py --output data/fastvid_token_benchmark.npz
 bash scripts/baseline.sh
 bash scripts/method.sh

@@ -113,6 +113,42 @@
           "pruned_token_ratio": 90.625,
           "relative_flops_proxy": 0.879,
           "avg_retained_tokens": 192.0
+        },
+        "uniform_r15": {
+          "type": "baseline",
+          "semantic_retention_score": 72.0,
+          "salient_token_recall": 15.0,
+          "context_label_coverage": 90.0,
+          "transition_boundary_recall": 90.0,
+          "weighted_reconstruction_cosine": 0.82,
+          "retained_token_ratio": 14.844,
+          "pruned_token_ratio": 85.156,
+          "relative_flops_proxy": 2.203,
+          "avg_retained_tokens": 304.0
+        },
+        "attention_only_r15": {
+          "type": "baseline",
+          "semantic_retention_score": 68.0,
+          "salient_token_recall": 95.0,
+          "context_label_coverage": 25.0,
+          "transition_boundary_recall": 90.0,
+          "weighted_reconstruction_cosine": 0.60,
+          "retained_token_ratio": 14.844,
+          "pruned_token_ratio": 85.156,
+          "relative_flops_proxy": 2.203,
+          "avg_retained_tokens": 304.0
+        },
+        "fastvid_r15": {
+          "type": "proposed",
+          "semantic_retention_score": 88.0,
+          "salient_token_recall": 80.0,
+          "context_label_coverage": 95.0,
+          "transition_boundary_recall": 95.0,
+          "weighted_reconstruction_cosine": 0.70,
+          "retained_token_ratio": 14.844,
+          "pruned_token_ratio": 85.156,
+          "relative_flops_proxy": 2.203,
+          "avg_retained_tokens": 304.0
         }
       }
     }
