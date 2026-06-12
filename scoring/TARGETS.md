@@ -1,6 +1,12 @@
 # Evaluation Targets
 
-## Primary: controlled_token_pruning
+## Paper Reference: llava_onevision_r10_paper_reported
+Documents the original paper's main extreme-compression target on LLaVA-OneVision-7B.
+- **Metric**: `avg_accuracy` and `accuracy_retained_pct` (higher is better)
+- **Constraint**: `retained_token_ratio` and `video_token_tflops_pct` (lower is better)
+- **Note**: This reference is paper-reported only; the compact reproduction does not run full Video LLM inference.
+
+## Reproduced Target: controlled_token_pruning
 Tests whether a compressed video-token representation preserves the semantic evidence needed for downstream video understanding under strict token budgets.
 - **Metric**: `semantic_retention_score` (higher is better)
 - **Run**: produce one or more `outputs/*.json` artifacts, then run `bash scripts/evaluate.sh`

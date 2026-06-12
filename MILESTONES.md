@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -21,5 +21,10 @@
 - Added a second retained-token setting at 14.0625%.
 - Confirmed FastVID remains above both comparison baselines on the controlled semantic-retention score while preserving the token-budget constraint.
 
+### [2026-06-12 22:05] - core_claim
+- Continuing audit reset the active milestone to `core_claim`.
+- Found and fixed a scoring integrity issue: synthetic controlled-benchmark thresholds were removed from `reference.json`, which is now paper-reported only.
+- Submitting a CPU container test to rerun the controlled reproduction and validators after the scoring fix before restoring `core_claim_plus`.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require full Video LLM inference on large video QA benchmarks and model weights, which is beyond the lightweight core-claim environment completed here.
+- Active audit in progress after scoring metadata cleanup.
