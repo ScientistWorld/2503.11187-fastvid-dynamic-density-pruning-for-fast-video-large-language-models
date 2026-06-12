@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh on existing output artifacts; write scores_train.json and scores_test.json."
+notes: "Even/odd video-id split; 70 train metrics, 70 test metrics; controlled semantic-retention gaps stay within about 1.01 points across methods; no nulls or method mismatches."
