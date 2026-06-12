@@ -103,6 +103,8 @@ def _score_method(data: np.lib.npyio.NpzFile, outputs: dict, video_ids: tuple[in
         flat_total = frames * tokens
         flat_retained = retained[:, 0] * tokens + retained[:, 1]
         ret_set = set(map(int, flat_retained))
+        if len(ret_set) != len(flat_retained):
+            raise ValueError(f"video_id {vid}: retained_indices must not contain duplicates")
         actual_retained_tokens.append(float(len(ret_set)))
 
         important_flat = important[vid].reshape(-1)
@@ -138,9 +140,11 @@ def _score_method(data: np.lib.npyio.NpzFile, outputs: dict, video_ids: tuple[in
     recon = float(np.mean(reconstruction))
     retained_ratio = float(np.mean(retention))
     semantic_retention = 100.0 * (0.25 * salient + 0.35 * context + 0.20 * boundary + 0.20 * recon)
+    semantic_balance = 100.0 * min(salient, context, boundary, recon)
 
     return {
         "semantic_retention_score": semantic_retention,
+        "semantic_balance_score": semantic_balance,
         "salient_token_recall": 100.0 * salient,
         "context_label_coverage": 100.0 * context,
         "transition_boundary_recall": 100.0 * boundary,
