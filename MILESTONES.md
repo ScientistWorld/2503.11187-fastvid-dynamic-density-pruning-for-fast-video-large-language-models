@@ -16,4 +16,4 @@
 - Core claim is reproduced at the 9.375% retained-token setting and extended to the 14.0625% retained-token setting plus a component ablation.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones require full Video LLM benchmark integration and large model/video QA assets beyond this compact core-method reproduction.
+- Completed at milestone `core_claim_plus`.
