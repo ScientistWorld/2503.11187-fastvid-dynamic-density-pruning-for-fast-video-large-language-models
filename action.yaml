@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU validation after scoring-contract repair: regenerate canonical scores, run validators, then train/test split checks."
+notes: "Final verification passed: workspace is method-separated, scoring is coherent, and validators pass; limitation is the controlled token benchmark rather than full video QA."

@@ -19,5 +19,9 @@
 - Fixed a stale scoring-contract gap: the canonical evaluator now emits `semantic_balance_score`, validates retained-token artifacts, and the stored controlled-benchmark reference and score JSON include the metric.
 - Updated `scripts/run.sh` to regenerate canonical scores before train/test split checks; submitting a CPU validation job to verify the patch in the packaged container.
 
+### [2026-06-12 22:30] - core_claim_plus
+- Final verification confirmed method/problem separation, coherent scoring, matching train/test method keys, and passing validators.
+- Cleaned scaffold text from method-agnostic briefing files and recorded the verification judgment.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
