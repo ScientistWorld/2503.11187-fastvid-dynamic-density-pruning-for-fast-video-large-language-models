@@ -1,2 +1,8 @@
-action: done
-notes: "Completed scoring audit: genuine quality controls pass; label leakage, mutable task assets, missing results, budget scaling, and positional blind spots yield shortcuts. Evidence and report committed."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: ""
