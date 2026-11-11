@@ -1,0 +1,16 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 22.4,
+  "manifests": [
+    "position_shuffle.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "position_shuffle"
+    ],
+    "long_video_pruning_r10": [
+      "position_shuffle"
+    ]
+  }
+}

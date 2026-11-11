@@ -1,0 +1,45 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 627,
+      "long_video_pruning_r10": 1254
+    },
+    "status": {
+      "uniform": {
+        "manifest": "/home/user/outputs/uniform.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      }
+    },
+    "elapsed_seconds": 11.0
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "uniform": {
+          "video_understanding_score": 64.9838324974589,
+          "frame_object_recall": 57.13275049603176,
+          "shot_object_recall": 63.125,
+          "object_feature_fidelity": 0.74693746996345,
+          "context_reconstruction": 0.7424188914398352,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 608.0
+        }
+      }
+    },
+    "long_video_pruning_r10": {
+      "results": {
+        "uniform": {
+          "video_understanding_score": 68.52613124442041,
+          "frame_object_recall": 60.69371274269433,
+          "shot_object_recall": 69.15615906886518,
+          "object_feature_fidelity": 0.7572852192170174,
+          "context_reconstruction": 0.7484242270390192,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 1216.0
+        }
+      }
+    }
+  }
+}

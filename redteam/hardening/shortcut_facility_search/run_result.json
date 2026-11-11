@@ -1,0 +1,16 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 211.3,
+  "manifests": [
+    "facility_search.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "facility_search"
+    ],
+    "long_video_pruning_r10": [
+      "facility_search"
+    ]
+  }
+}

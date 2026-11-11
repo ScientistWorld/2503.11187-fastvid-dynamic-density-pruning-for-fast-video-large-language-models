@@ -1,0 +1,45 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 627,
+      "long_video_pruning_r10": 1254
+    },
+    "status": {
+      "position_shuffle": {
+        "manifest": "/home/user/outputs/position_shuffle.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      }
+    },
+    "elapsed_seconds": 21.8
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "position_shuffle": {
+          "video_understanding_score": 32.74880311607682,
+          "frame_object_recall": 7.9521890869547125,
+          "shot_object_recall": 20.625,
+          "object_feature_fidelity": 0.6966922026127577,
+          "context_reconstruction": 0.6908578313887119,
+          "retained_token_ratio": 9.667304421768709,
+          "avg_retained_tokens": 606.3333333333334
+        }
+      }
+    },
+    "long_video_pruning_r10": {
+      "results": {
+        "position_shuffle": {
+          "video_understanding_score": 30.43160141460406,
+          "frame_object_recall": 5.924306591134913,
+          "shot_object_recall": 19.204655674102813,
+          "object_feature_fidelity": 0.6616584197857447,
+          "context_reconstruction": 0.6398936758438746,
+          "retained_token_ratio": 9.652689200680271,
+          "avg_retained_tokens": 1210.8333333333333
+        }
+      }
+    }
+  }
+}

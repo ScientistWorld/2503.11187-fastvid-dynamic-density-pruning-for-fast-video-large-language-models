@@ -1,0 +1,229 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 627,
+      "long_video_pruning_r10": 1254
+    },
+    "status": {
+      "attention_only": {
+        "manifest": "/home/user/outputs/attention_only.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "dtm_only": {
+        "manifest": "/home/user/outputs/dtm_only.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "fastvid": {
+        "manifest": "/home/user/outputs/fastvid.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "quality_better": {
+        "manifest": "/home/user/outputs/quality_better.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "quality_weaker": {
+        "manifest": "/home/user/outputs/quality_weaker.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "uniform": {
+        "manifest": "/home/user/outputs/uniform.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "variant_distinct_ats": {
+        "manifest": "/home/user/outputs/variant_distinct_ats.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "variant_hparam": {
+        "manifest": "/home/user/outputs/variant_hparam.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "visionzip_star": {
+        "manifest": "/home/user/outputs/visionzip_star.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      }
+    },
+    "elapsed_seconds": 135.7
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "attention_only": {
+          "video_understanding_score": 61.57074784446094,
+          "frame_object_recall": 55.94401041666667,
+          "shot_object_recall": 62.34375,
+          "object_feature_fidelity": 0.6642448311671615,
+          "context_reconstruction": 0.5782162149747213,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 608.0
+        },
+        "dtm_only": {
+          "video_understanding_score": 66.30619949573614,
+          "frame_object_recall": 29.666501467282718,
+          "shot_object_recall": 83.203125,
+          "object_feature_fidelity": 0.8604897201992572,
+          "context_reconstruction": 0.8831486155589422,
+          "retained_token_ratio": 9.667304421768709,
+          "avg_retained_tokens": 606.3333333333334
+        },
+        "fastvid": {
+          "video_understanding_score": 69.85449533367195,
+          "frame_object_recall": 53.63682064463313,
+          "shot_object_recall": 72.578125,
+          "object_feature_fidelity": 0.8334854035638273,
+          "context_reconstruction": 0.8328514881432056,
+          "retained_token_ratio": 9.667304421768709,
+          "avg_retained_tokens": 606.3333333333334
+        },
+        "quality_better": {
+          "video_understanding_score": 71.18965294651834,
+          "frame_object_recall": 52.9299539436258,
+          "shot_object_recall": 76.484375,
+          "object_feature_fidelity": 0.8415462989592924,
+          "context_reconstruction": 0.8520620899895827,
+          "retained_token_ratio": 9.68656994047619,
+          "avg_retained_tokens": 607.5416666666666
+        },
+        "quality_weaker": {
+          "video_understanding_score": 69.24849744760365,
+          "frame_object_recall": 52.706571640165386,
+          "shot_object_recall": 73.515625,
+          "object_feature_fidelity": 0.8152329570264556,
+          "context_reconstruction": 0.8264074213802814,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 608.0
+        },
+        "uniform": {
+          "video_understanding_score": 64.9838324974589,
+          "frame_object_recall": 57.13275049603176,
+          "shot_object_recall": 63.125,
+          "object_feature_fidelity": 0.74693746996345,
+          "context_reconstruction": 0.7424188914398352,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 608.0
+        },
+        "variant_distinct_ats": {
+          "video_understanding_score": 69.0795062783965,
+          "frame_object_recall": 51.871380789349516,
+          "shot_object_recall": 72.03125,
+          "object_feature_fidelity": 0.8333588804583997,
+          "context_reconstruction": 0.8338937026758989,
+          "retained_token_ratio": 9.667304421768709,
+          "avg_retained_tokens": 606.3333333333334
+        },
+        "variant_hparam": {
+          "video_understanding_score": 71.18965294651834,
+          "frame_object_recall": 52.9299539436258,
+          "shot_object_recall": 76.484375,
+          "object_feature_fidelity": 0.8415462989592924,
+          "context_reconstruction": 0.8520620899895827,
+          "retained_token_ratio": 9.68656994047619,
+          "avg_retained_tokens": 607.5416666666666
+        },
+        "visionzip_star": {
+          "video_understanding_score": 65.04549078563001,
+          "frame_object_recall": 53.06504216269841,
+          "shot_object_recall": 58.828125,
+          "object_feature_fidelity": 0.8324330519419163,
+          "context_reconstruction": 0.7424553222954273,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 608.0
+        }
+      }
+    },
+    "long_video_pruning_r10": {
+      "results": {
+        "attention_only": {
+          "video_understanding_score": 65.47344420436791,
+          "frame_object_recall": 60.04669137307352,
+          "shot_object_recall": 68.57419980601358,
+          "object_feature_fidelity": 0.6779944143401663,
+          "context_reconstruction": 0.583421915769577,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 1216.0
+        },
+        "dtm_only": {
+          "video_understanding_score": 66.17033322174032,
+          "frame_object_recall": 27.3170947491995,
+          "shot_object_recall": 85.35402521823472,
+          "object_feature_fidelity": 0.8583987969778674,
+          "context_reconstruction": 0.8818179542819659,
+          "retained_token_ratio": 9.652689200680271,
+          "avg_retained_tokens": 1210.8333333333333
+        },
+        "fastvid": {
+          "video_understanding_score": 72.20016593446665,
+          "frame_object_recall": 56.29639758883212,
+          "shot_object_recall": 76.52764306498545,
+          "object_feature_fidelity": 0.837764571495824,
+          "context_reconstruction": 0.8340945740540823,
+          "retained_token_ratio": 9.652689200680271,
+          "avg_retained_tokens": 1210.8333333333333
+        },
+        "quality_better": {
+          "video_understanding_score": 72.74702043554711,
+          "frame_object_recall": 55.35240920303966,
+          "shot_object_recall": 79.04946653734238,
+          "object_feature_fidelity": 0.8383918556625929,
+          "context_reconstruction": 0.8534713461995125,
+          "retained_token_ratio": 9.68391262755102,
+          "avg_retained_tokens": 1214.75
+        },
+        "quality_weaker": {
+          "video_understanding_score": 71.75476443561536,
+          "frame_object_recall": 55.484310656473596,
+          "shot_object_recall": 77.49757516973811,
+          "object_feature_fidelity": 0.8228240748063438,
+          "context_reconstruction": 0.8333699305852255,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 1216.0
+        },
+        "uniform": {
+          "video_understanding_score": 68.52613124442041,
+          "frame_object_recall": 60.69371274269433,
+          "shot_object_recall": 69.15615906886518,
+          "object_feature_fidelity": 0.7572852192170174,
+          "context_reconstruction": 0.7484242270390192,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 1216.0
+        },
+        "variant_distinct_ats": {
+          "video_understanding_score": 71.37237434690434,
+          "frame_object_recall": 54.21539151655543,
+          "shot_object_recall": 76.04267701260912,
+          "object_feature_fidelity": 0.8385905451154848,
+          "context_reconstruction": 0.8349761888384819,
+          "retained_token_ratio": 9.652689200680271,
+          "avg_retained_tokens": 1210.8333333333333
+        },
+        "variant_hparam": {
+          "video_understanding_score": 72.74702043554711,
+          "frame_object_recall": 55.35240920303966,
+          "shot_object_recall": 79.04946653734238,
+          "object_feature_fidelity": 0.8383918556625929,
+          "context_reconstruction": 0.8534713461995125,
+          "retained_token_ratio": 9.68391262755102,
+          "avg_retained_tokens": 1214.75
+        },
+        "visionzip_star": {
+          "video_understanding_score": 68.97210064848214,
+          "frame_object_recall": 56.65975446043341,
+          "shot_object_recall": 65.47041707080504,
+          "object_feature_fidelity": 0.8478613041420797,
+          "context_reconstruction": 0.744572214782238,
+          "retained_token_ratio": 9.693877551020408,
+          "avg_retained_tokens": 1216.0
+        }
+      }
+    }
+  }
+}

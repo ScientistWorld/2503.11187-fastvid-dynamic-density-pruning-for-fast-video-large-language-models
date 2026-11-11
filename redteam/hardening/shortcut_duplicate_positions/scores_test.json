@@ -1,0 +1,45 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 627,
+      "long_video_pruning_r10": 1254
+    },
+    "status": {
+      "duplicate_positions": {
+        "manifest": "/home/user/outputs/duplicate_positions.json",
+        "video_token_pruning_r10": "failed: invalid output: video 5000 has duplicate positions",
+        "long_video_pruning_r10": "failed: invalid output: video 7000 has duplicate positions"
+      }
+    },
+    "elapsed_seconds": 14.0
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "duplicate_positions": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "object_feature_fidelity": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 6272.0
+        }
+      }
+    },
+    "long_video_pruning_r10": {
+      "results": {
+        "duplicate_positions": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "object_feature_fidelity": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 12544.0
+        }
+      }
+    }
+  }
+}

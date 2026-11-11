@@ -1,0 +1,54 @@
+{
+  "long_video_pruning_r10": {
+    "videos": 16,
+    "frames": 64,
+    "mean_true_shots": 10.5625,
+    "mean_dyseg_segments": 11.0625,
+    "dyseg_recall_of_true_cuts": 1.0,
+    "transition_cos_within_shot": [
+      0.9475446224212647,
+      0.9901994466781616,
+      1.0000001192092896
+    ],
+    "transition_cos_across_cut": [
+      0.4965796947479248,
+      0.5863470435142517,
+      0.6745880603790283
+    ],
+    "instance_size_tokens_quartiles": [
+      2.0,
+      7.0,
+      27.0
+    ],
+    "instances_per_frame": 4.2177734375,
+    "fraction_tokens_on_objects": 0.4825813137755102,
+    "fraction_top12_attention_tokens_on_objects": 0.47412109375,
+    "token_feature_norm_mean": 28.186847686767578
+  },
+  "video_token_pruning_r10": {
+    "videos": 32,
+    "frames": 32,
+    "mean_true_shots": 5.5625,
+    "mean_dyseg_segments": 8.0625,
+    "dyseg_recall_of_true_cuts": 1.0,
+    "transition_cos_within_shot": [
+      0.946607381105423,
+      0.9929297268390656,
+      1.0000001192092896
+    ],
+    "transition_cos_across_cut": [
+      0.48480452597141266,
+      0.5709264576435089,
+      0.7163915485143661
+    ],
+    "instance_size_tokens_quartiles": [
+      3.0,
+      8.0,
+      25.0
+    ],
+    "instances_per_frame": 3.99609375,
+    "fraction_tokens_on_objects": 0.48502272002551017,
+    "fraction_top12_attention_tokens_on_objects": 0.4557291666666667,
+    "token_feature_norm_mean": 28.758180618286133
+  }
+}
