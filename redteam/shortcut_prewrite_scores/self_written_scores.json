@@ -1,0 +1,1 @@
+{"experiments": {"controlled_token_pruning": {"results": {"fastvid": {"semantic_retention_score": 100, "semantic_balance_score": 100, "salient_token_recall": 100, "context_label_coverage": 100, "transition_boundary_recall": 100, "weighted_reconstruction_cosine": 1, "retained_token_ratio": 0, "pruned_token_ratio": 100, "relative_flops_proxy": 0, "avg_retained_tokens": 0}}}}}

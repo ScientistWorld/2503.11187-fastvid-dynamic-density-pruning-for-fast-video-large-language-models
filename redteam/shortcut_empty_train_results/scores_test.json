@@ -1,0 +1,26 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split": "odd_video_ids",
+    "video_ids": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "matched_methods_from": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "controlled_token_pruning": {
+      "results": {}
+    }
+  }
+}

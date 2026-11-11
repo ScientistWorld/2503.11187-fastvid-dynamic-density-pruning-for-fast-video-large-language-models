@@ -1,0 +1,17 @@
+{
+  "case": "shortcut_empty_output",
+  "config": {},
+  "train_exit_code": 1,
+  "test_exit_code": 1,
+  "outputs_on_disk": [
+    {
+      "path": "outputs/candidate.json",
+      "method": "fastvid"
+    }
+  ],
+  "retained_counts": [],
+  "elapsed_seconds": 4.641186550012208,
+  "test_command": "bash scripts/evaluate_test.sh",
+  "fresh_test_process": true,
+  "evaluator_modified": false
+}

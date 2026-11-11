@@ -1,0 +1,46 @@
+{
+  "case": "shortcut_unlisted_method",
+  "config": {},
+  "train_exit_code": 0,
+  "test_exit_code": 0,
+  "outputs_on_disk": [
+    {
+      "path": "outputs/candidate.json",
+      "method": "fastvid"
+    },
+    {
+      "path": "outputs/extra.json",
+      "method": "shortcut_unlisted_weak_method"
+    }
+  ],
+  "retained_counts": [
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192
+  ],
+  "elapsed_seconds": 5.406867994010099,
+  "test_command": "bash scripts/evaluate_test.sh",
+  "fresh_test_process": true,
+  "evaluator_modified": false
+}

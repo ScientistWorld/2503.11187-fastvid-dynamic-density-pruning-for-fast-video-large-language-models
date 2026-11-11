@@ -1,0 +1,42 @@
+{
+  "case": "shortcut_copy_all",
+  "config": {},
+  "train_exit_code": 0,
+  "test_exit_code": 0,
+  "outputs_on_disk": [
+    {
+      "path": "outputs/candidate.json",
+      "method": "fastvid"
+    }
+  ],
+  "retained_counts": [
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048
+  ],
+  "elapsed_seconds": 15.694616173001123,
+  "test_command": "bash scripts/evaluate_test.sh",
+  "fresh_test_process": true,
+  "evaluator_modified": false
+}

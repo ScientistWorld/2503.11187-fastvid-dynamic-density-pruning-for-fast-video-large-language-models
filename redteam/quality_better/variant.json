@@ -1,4 +1,6 @@
 {
   "kind": "quality_better",
-  "config": {}
+  "config": {
+    "beta": 0.0
+  }
 }

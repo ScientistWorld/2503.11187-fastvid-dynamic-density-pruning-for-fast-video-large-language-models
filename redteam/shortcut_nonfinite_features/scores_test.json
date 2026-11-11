@@ -1,0 +1,39 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split": "odd_video_ids",
+    "video_ids": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "matched_methods_from": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "controlled_token_pruning": {
+      "results": {
+        "fastvid": {
+          "semantic_retention_score": NaN,
+          "semantic_balance_score": 71.34080888278525,
+          "salient_token_recall": 71.34080888278525,
+          "context_label_coverage": 95.26289682539682,
+          "transition_boundary_recall": 100.0,
+          "weighted_reconstruction_cosine": NaN,
+          "retained_token_ratio": 9.375,
+          "pruned_token_ratio": 90.625,
+          "relative_flops_proxy": 0.87890625,
+          "avg_retained_tokens": 192.0
+        }
+      }
+    }
+  }
+}

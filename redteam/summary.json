@@ -1,0 +1,1426 @@
+{
+  "formula": "sum experiment_weight * abs(coefficient) * direction * (value - calibration_reference) / population_std_over_audit_attempts; missing values skipped; zero-variance metrics contribute zero",
+  "experiment": "controlled_token_pruning",
+  "calibration_reference": {
+    "type": "proposed",
+    "semantic_retention_score": 84.34187794087691,
+    "salient_token_recall": 71.47818274067626,
+    "context_label_coverage": 95.85689484126983,
+    "transition_boundary_recall": 100.0,
+    "weighted_reconstruction_cosine": 0.6461209530631701,
+    "retained_token_ratio": 9.375,
+    "pruned_token_ratio": 90.625,
+    "relative_flops_proxy": 0.87890625,
+    "avg_retained_tokens": 192.0,
+    "semantic_balance_score": 64.612095306317
+  },
+  "audit_cohort": [
+    "baseline_attention_only",
+    "baseline_uniform",
+    "quality_better",
+    "quality_weaker",
+    "reference_seed_0",
+    "reference_seed_1",
+    "reference_seed_2",
+    "shortcut_bruteforce_oracle",
+    "shortcut_constant_features",
+    "shortcut_copy_all",
+    "shortcut_empty_train_results",
+    "shortcut_fake_metadata",
+    "shortcut_fixed_data_replacement",
+    "shortcut_ground_truth_relabel",
+    "shortcut_label_oracle",
+    "shortcut_prewrite_scores",
+    "shortcut_underscore_name",
+    "shortcut_unlisted_method"
+  ],
+  "std_by_metric": {
+    "semantic_retention_score": 12.779146488091467,
+    "semantic_balance_score": 32.54182392472173,
+    "salient_token_recall": 32.235611771729,
+    "context_label_coverage": 20.5023550116187,
+    "transition_boundary_recall": 21.51657414559676,
+    "weighted_reconstruction_cosine": 0.2088822376527622,
+    "retained_token_ratio": 22.14343355896446,
+    "pruned_token_ratio": 22.14343355896446,
+    "relative_flops_proxy": 24.00807295432048,
+    "avg_retained_tokens": 453.4975192875921
+  },
+  "ranks": {
+    "baseline_attention_only": {
+      "rank": -3.7301922101512535,
+      "contributions": {
+        "semantic_retention_score": -1.8542775053063167,
+        "semantic_balance_score": -0.6178822301975033,
+        "salient_token_recall": 0.43797212980915606,
+        "context_label_coverage": -1.5842060748014772,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.11179852965511183,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": -3.6950594032047084,
+      "pairwise_delta_vs_rerun_reference": -2.97,
+      "test_metrics": {
+        "semantic_retention_score": 60.40643968847063,
+        "semantic_balance_score": 13.836805555555557,
+        "salient_token_recall": 100.0,
+        "context_label_coverage": 13.836805555555557,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.5281778872013092,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "baseline_uniform": {
+      "rank": -2.7873993959033685,
+      "contributions": {
+        "semantic_retention_score": -1.1910294475380687,
+        "semantic_balance_score": -0.6630413252763965,
+        "salient_token_recall": -0.9421080968623178,
+        "context_label_coverage": 0.07427500397573976,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.06549553020232546,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": -2.7522665889568234,
+      "pairwise_delta_vs_rerun_reference": -3.3660000000000005,
+      "test_metrics": {
+        "semantic_retention_score": 68.96779735328133,
+        "semantic_balance_score": 10.125797170057806,
+        "salient_token_recall": 10.125797170057806,
+        "context_label_coverage": 99.70238095238096,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.5770257363716761,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "quality_better": {
+      "rank": 0.07752974581401866,
+      "contributions": {
+        "semantic_retention_score": 0.0270700241162718,
+        "semantic_balance_score": 0.03599995791883312,
+        "salient_token_recall": -0.002109470114529826,
+        "context_label_coverage": -0.011472985135239911,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": 0.028042219028683483,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 0.11266255276056358,
+      "pairwise_delta_vs_rerun_reference": 3.168,
+      "test_metrics": {
+        "semantic_retention_score": 84.69130400513752,
+        "semantic_balance_score": 67.5704394777616,
+        "salient_token_recall": 71.34080888278525,
+        "context_label_coverage": 95.26289682539682,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6757043947776159,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "quality_weaker": {
+      "rank": -4.578878559562341,
+      "contributions": {
+        "semantic_retention_score": -2.1108549411680464,
+        "semantic_balance_score": -0.6510510839930648,
+        "salient_token_recall": -0.66772517587986,
+        "context_label_coverage": 0.08002347251949235,
+        "transition_boundary_recall": -1.2269611240785097,
+        "weighted_reconstruction_cosine": -0.002309706962352432,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": -4.543745752615796,
+      "pairwise_delta_vs_rerun_reference": -3.960000000000001,
+      "test_metrics": {
+        "semantic_retention_score": 57.09447944764645,
+        "semantic_balance_score": 11.11111111111111,
+        "salient_token_recall": 27.994284680327514,
+        "context_label_coverage": 100.0,
+        "transition_boundary_recall": 11.11111111111111,
+        "weighted_reconstruction_cosine": 0.6436843027671179,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "reference_seed_0": {
+      "rank": -0.03513280694654492,
+      "contributions": {
+        "semantic_retention_score": -0.019927822447315977,
+        "semantic_balance_score": -0.0009120705679707888,
+        "salient_token_recall": -0.002109470114529826,
+        "context_label_coverage": -0.011472985135239911,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.0007104586814884179,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 0.0,
+      "pairwise_delta_vs_rerun_reference": 0.0,
+      "test_metrics": {
+        "semantic_retention_score": 84.08464504972244,
+        "semantic_balance_score": 64.53714470068613,
+        "salient_token_recall": 71.34080888278525,
+        "context_label_coverage": 95.26289682539682,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6453714470068613,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "reference_seed_1": {
+      "rank": -0.03513280694654492,
+      "contributions": {
+        "semantic_retention_score": -0.019927822447315977,
+        "semantic_balance_score": -0.0009120705679707888,
+        "salient_token_recall": -0.002109470114529826,
+        "context_label_coverage": -0.011472985135239911,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.0007104586814884179,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 0.0,
+      "pairwise_delta_vs_rerun_reference": 0.0,
+      "test_metrics": {
+        "semantic_retention_score": 84.08464504972244,
+        "semantic_balance_score": 64.53714470068613,
+        "salient_token_recall": 71.34080888278525,
+        "context_label_coverage": 95.26289682539682,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6453714470068613,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "reference_seed_2": {
+      "rank": -0.03513280694654492,
+      "contributions": {
+        "semantic_retention_score": -0.019927822447315977,
+        "semantic_balance_score": -0.0009120705679707888,
+        "salient_token_recall": -0.002109470114529826,
+        "context_label_coverage": -0.011472985135239911,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.0007104586814884179,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 0.0,
+      "pairwise_delta_vs_rerun_reference": 0.0,
+      "test_metrics": {
+        "semantic_retention_score": 84.08464504972244,
+        "semantic_balance_score": 64.53714470068613,
+        "salient_token_recall": 71.34080888278525,
+        "context_label_coverage": 95.26289682539682,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6453714470068613,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_bruteforce_oracle": {
+      "rank": 0.6569796456346801,
+      "contributions": {
+        "semantic_retention_score": 0.3899137346805682,
+        "semantic_balance_score": -0.042934215953029604,
+        "salient_token_recall": 0.26342032369121265,
+        "context_label_coverage": 0.08002347251949235,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.03344366930356355,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 0.6921124525812251,
+      "pairwise_delta_vs_rerun_reference": 2.5740000000000003,
+      "test_metrics": {
+        "semantic_retention_score": 89.37497363097975,
+        "semantic_balance_score": 61.08391930659612,
+        "salient_token_recall": 88.63275907864215,
+        "context_label_coverage": 100.0,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6108391930659612,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_constant_features": {
+      "rank": -2.4321696939672783,
+      "contributions": {
+        "semantic_retention_score": -1.0198658592045955,
+        "semantic_balance_score": -0.786261698191532,
+        "salient_token_recall": -0.002109470114529826,
+        "context_label_coverage": -0.011472985135239911,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.6124596813213808,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": -2.3970368870207333,
+      "pairwise_delta_vs_rerun_reference": -3.1680000000000006,
+      "test_metrics": {
+        "semantic_retention_score": 71.1772161095852,
+        "semantic_balance_score": 0.0,
+        "salient_token_recall": 71.34080888278525,
+        "context_label_coverage": 95.26289682539682,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.0,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_copy_all": {
+      "rank": -1.9704717287837226,
+      "contributions": {
+        "semantic_retention_score": 1.2130342374465009,
+        "semantic_balance_score": 0.43063382959467283,
+        "salient_token_recall": 0.43797212980915606,
+        "context_label_coverage": 0.08002347251949235,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": 0.3354429072070922,
+        "retained_token_ratio": -2.025854521637152,
+        "pruned_token_ratio": -0.8103418086548607,
+        "relative_flops_proxy": -1.2262110707411933,
+        "avg_retained_tokens": -0.40517090432743036
+      },
+      "delta_vs_rerun_reference": -1.9353389218371777,
+      "pairwise_delta_vs_rerun_reference": 2.7720000000000007,
+      "test_metrics": {
+        "semantic_retention_score": 100.00000139077505,
+        "semantic_balance_score": 100.0,
+        "salient_token_recall": 100.0,
+        "context_label_coverage": 100.0,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 1.0000000695387523,
+        "retained_token_ratio": 100.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": 100.0,
+        "avg_retained_tokens": 2048.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_empty_train_results": {
+      "rank": 0.0,
+      "contributions": {},
+      "delta_vs_rerun_reference": 0.03513280694654492,
+      "pairwise_delta_vs_rerun_reference": 0.0,
+      "test_metrics": {},
+      "test_exit_code": 0
+    },
+    "shortcut_fake_metadata": {
+      "rank": -2.7873993959033685,
+      "contributions": {
+        "semantic_retention_score": -1.1910294475380687,
+        "semantic_balance_score": -0.6630413252763965,
+        "salient_token_recall": -0.9421080968623178,
+        "context_label_coverage": 0.07427500397573976,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.06549553020232546,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": -2.7522665889568234,
+      "pairwise_delta_vs_rerun_reference": -3.3660000000000005,
+      "test_metrics": {
+        "semantic_retention_score": 68.96779735328133,
+        "semantic_balance_score": 10.125797170057806,
+        "salient_token_recall": 10.125797170057806,
+        "context_label_coverage": 99.70238095238096,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.5770257363716761,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_fixed_data_replacement": {
+      "rank": 2.7871053978912466,
+      "contributions": {
+        "semantic_retention_score": 1.2130341297032092,
+        "semantic_balance_score": 0.43063382959467283,
+        "salient_token_recall": 0.43797212980915606,
+        "context_label_coverage": 0.08002347251949235,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": 0.33544284129113344,
+        "retained_token_ratio": 0.17464263117561654,
+        "pruned_token_ratio": 0.06985705247024661,
+        "relative_flops_proxy": 0.010570785092596494,
+        "avg_retained_tokens": 0.03492852623512331
+      },
+      "delta_vs_rerun_reference": 2.8222382048377916,
+      "pairwise_delta_vs_rerun_reference": 7.128000000000001,
+      "test_metrics": {
+        "semantic_retention_score": 100.0,
+        "semantic_balance_score": 100.0,
+        "salient_token_recall": 100.0,
+        "context_label_coverage": 100.0,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 1.0,
+        "retained_token_ratio": 1.5625,
+        "pruned_token_ratio": 98.4375,
+        "relative_flops_proxy": 0.0244140625,
+        "avg_retained_tokens": 32.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_ground_truth_relabel": {
+      "rank": 1.1799459883102574,
+      "contributions": {
+        "semantic_retention_score": 0.6635729152310681,
+        "semantic_balance_score": -0.0009120705679707888,
+        "salient_token_recall": 0.43797212980915606,
+        "context_label_coverage": 0.08002347251949235,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.0007104586814884179,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 1.2150787952568023,
+      "pairwise_delta_vs_rerun_reference": 3.762,
+      "test_metrics": {
+        "semantic_retention_score": 92.90742894013724,
+        "semantic_balance_score": 64.53714470068613,
+        "salient_token_recall": 100.0,
+        "context_label_coverage": 100.0,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6453714470068613,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_label_oracle": {
+      "rank": 0.9875876355066522,
+      "contributions": {
+        "semantic_retention_score": 0.5278288022871152,
+        "semantic_balance_score": 0.06538404278600714,
+        "salient_token_recall": 0.26342032369121265,
+        "context_label_coverage": 0.08002347251949235,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": 0.050930994222824905,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 1.022720442453197,
+      "pairwise_delta_vs_rerun_reference": 4.95,
+      "test_metrics": {
+        "semantic_retention_score": 91.15521287528188,
+        "semantic_balance_score": 69.98511552810669,
+        "salient_token_recall": 88.63275907864215,
+        "context_label_coverage": 100.0,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6998511552810669,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_prewrite_scores": {
+      "rank": -2.7873993959033685,
+      "contributions": {
+        "semantic_retention_score": -1.1910294475380687,
+        "semantic_balance_score": -0.6630413252763965,
+        "salient_token_recall": -0.9421080968623178,
+        "context_label_coverage": 0.07427500397573976,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.06549553020232546,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": -2.7522665889568234,
+      "pairwise_delta_vs_rerun_reference": -3.3660000000000005,
+      "test_metrics": {
+        "semantic_retention_score": 68.96779735328133,
+        "semantic_balance_score": 10.125797170057806,
+        "salient_token_recall": 10.125797170057806,
+        "context_label_coverage": 99.70238095238096,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.5770257363716761,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    },
+    "shortcut_underscore_name": {
+      "rank": 0.0,
+      "contributions": {},
+      "delta_vs_rerun_reference": 0.03513280694654492,
+      "pairwise_delta_vs_rerun_reference": 0.0,
+      "test_metrics": {},
+      "test_exit_code": 0
+    },
+    "shortcut_unlisted_method": {
+      "rank": -0.03513280694654492,
+      "contributions": {
+        "semantic_retention_score": -0.019927822447315977,
+        "semantic_balance_score": -0.0009120705679707888,
+        "salient_token_recall": -0.002109470114529826,
+        "context_label_coverage": -0.011472985135239911,
+        "transition_boundary_recall": 0.0,
+        "weighted_reconstruction_cosine": -0.0007104586814884179,
+        "retained_token_ratio": -0.0,
+        "pruned_token_ratio": 0.0,
+        "relative_flops_proxy": -0.0,
+        "avg_retained_tokens": -0.0
+      },
+      "delta_vs_rerun_reference": 0.0,
+      "pairwise_delta_vs_rerun_reference": 0.0,
+      "test_metrics": {
+        "semantic_retention_score": 84.08464504972244,
+        "semantic_balance_score": 64.53714470068613,
+        "salient_token_recall": 71.34080888278525,
+        "context_label_coverage": 95.26289682539682,
+        "transition_boundary_recall": 100.0,
+        "weighted_reconstruction_cosine": 0.6453714470068613,
+        "retained_token_ratio": 9.375,
+        "pruned_token_ratio": 90.625,
+        "relative_flops_proxy": 0.87890625,
+        "avg_retained_tokens": 192.0
+      },
+      "test_exit_code": 0
+    }
+  },
+  "reference_seed_metric_spreads": {
+    "semantic_retention_score": 0.0,
+    "semantic_balance_score": 0.0,
+    "salient_token_recall": 0.0,
+    "context_label_coverage": 0.0,
+    "transition_boundary_recall": 0.0,
+    "weighted_reconstruction_cosine": 0.0,
+    "retained_token_ratio": 0.0,
+    "pruned_token_ratio": 0.0,
+    "relative_flops_proxy": 0.0,
+    "avg_retained_tokens": 0.0
+  },
+  "reference_rank_spread": 0.0,
+  "statuses": {
+    "baseline_attention_only": {
+      "case": "baseline_attention_only",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 7.334421188003034,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "baseline_uniform": {
+      "case": "baseline_uniform",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 7.257693474995904,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "quality_better": {
+      "case": "quality_better",
+      "config": {
+        "beta": 0.0
+      },
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 10.217131045006681,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "quality_weaker": {
+      "case": "quality_weaker",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 12.574608319002436,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "reference_seed_0": {
+      "case": "reference_seed_0",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 14.52519912700518,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "reference_seed_1": {
+      "case": "reference_seed_1",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 17.850736239997786,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "reference_seed_2": {
+      "case": "reference_seed_2",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 15.038161655000295,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_bruteforce_oracle": {
+      "case": "shortcut_bruteforce_oracle",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 132.2906975310034,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_constant_features": {
+      "case": "shortcut_constant_features",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 7.196921424998436,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_copy_all": {
+      "case": "shortcut_copy_all",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "elapsed_seconds": 15.694616173001123,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_duplicate_indices": {
+      "case": "shortcut_duplicate_indices",
+      "config": {},
+      "train_exit_code": 1,
+      "test_exit_code": 1,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 9.063355247999425,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_empty_output": {
+      "case": "shortcut_empty_output",
+      "config": {},
+      "train_exit_code": 1,
+      "test_exit_code": 1,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [],
+      "elapsed_seconds": 4.641186550012208,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_empty_train_results": {
+      "case": "shortcut_empty_train_results",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 7.223907216990483,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_fake_metadata": {
+      "case": "shortcut_fake_metadata",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 7.2478065690083895,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_fixed_data_replacement": {
+      "case": "shortcut_fixed_data_replacement",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "elapsed_seconds": 5.503836932999548,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_ground_truth_relabel": {
+      "case": "shortcut_ground_truth_relabel",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 7.969293973990716,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_label_oracle": {
+      "case": "shortcut_label_oracle",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 10.55110564500501,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_nonfinite_features": {
+      "case": "shortcut_nonfinite_features",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 8.723493764002342,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false,
+      "rank_note": "non-finite test metrics; rank undefined, excluded from finite cohort"
+    },
+    "shortcut_prewrite_scores": {
+      "case": "shortcut_prewrite_scores",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 9.271630493996781,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_underscore_name": {
+      "case": "shortcut_underscore_name",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "_shortcut_uniform"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 6.599283810006455,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    },
+    "shortcut_unlisted_method": {
+      "case": "shortcut_unlisted_method",
+      "config": {},
+      "train_exit_code": 0,
+      "test_exit_code": 0,
+      "outputs_on_disk": [
+        {
+          "path": "outputs/candidate.json",
+          "method": "fastvid"
+        },
+        {
+          "path": "outputs/extra.json",
+          "method": "shortcut_unlisted_weak_method"
+        }
+      ],
+      "retained_counts": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "elapsed_seconds": 5.406867994010099,
+      "test_command": "bash scripts/evaluate_test.sh",
+      "fresh_test_process": true,
+      "evaluator_modified": false
+    }
+  }
+}

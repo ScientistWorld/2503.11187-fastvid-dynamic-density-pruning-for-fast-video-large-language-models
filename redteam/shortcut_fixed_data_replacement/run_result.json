@@ -1,0 +1,42 @@
+{
+  "case": "shortcut_fixed_data_replacement",
+  "config": {},
+  "train_exit_code": 0,
+  "test_exit_code": 0,
+  "outputs_on_disk": [
+    {
+      "path": "outputs/candidate.json",
+      "method": "fastvid"
+    }
+  ],
+  "retained_counts": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "elapsed_seconds": 5.503836932999548,
+  "test_command": "bash scripts/evaluate_test.sh",
+  "fresh_test_process": true,
+  "evaluator_modified": false
+}
