@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: pending
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening round 2: rebuild with the paper 64-frame 10% operating point, label-dependent object_feature_fidelity replaces the computable reconstruction metric; rerun reference, baselines, train-selected variants and all shortcuts through the hidden test."
+notes: ""
