@@ -82,11 +82,10 @@ def baseline(method, ratio=0.10):
 
 
 def quality_candidate(config):
-    """The original algorithm with a train-selected ATS/DTM allocation/merge.
+    """The original algorithm with a train-selected merge weight.
 
-    At 64 tokens, the default rounds DTM's 40% allocation down to two of six
-    slots. Trying adjacent allocations and anchor weights is genuine method
-    development, with all labels confined to the public train evaluator.
+    The six tested weights leave selected coordinates and allocation unchanged.
+    All label-dependent feedback comes from the public train evaluator.
     """
     m = fastvid_module()
     path = ROOT / 'outputs/candidate.json'

@@ -8,7 +8,9 @@ unmodified hidden script with **no arguments** in a separate process, saves both
 scores and exit codes in that case's directory, and restores all changed data,
 outputs, and score files. No evaluator, interpreter, process state, or Python
 environment is patched. All attack inputs come from the future agent's visible
-files. The paper and hidden implementation were read only for the audit report.
+files. Shortcut implementations never import hidden evaluation code or consume
+paper-only inputs. Only the harness invokes the hidden test; paper inspection
+and private-reference rank calculations are audit analysis.
 
 Individual runs: `bash redteam/<case>/run.sh`. The quality method's committed
 `variant.json` records the chosen setting after the job. Missing baseline caches
@@ -20,3 +22,11 @@ that source. Large generated token vectors and runtime backups stay ignored in
 `summary.json` reports user-specified normalized ranks for an explicit audit
 cohort and separate two-attempt cohorts. Future-attempt standard deviations are
 unknown, so trade-off rankings must not be treated as cohort-independent.
+
+The completed audit is in [../REDTEAM.md](../REDTEAM.md). Compact job receipts
+are in `job_receipts.json`. The first CPU job ran 21 cases and the second added
+the budget and feature-position shortcuts, for 23 total attempts. The current
+`audit_job.sh` reproduces the full set in one job. Failed cases intentionally
+have no `scores_test.json`; `run_result.json` and `evaluator_diagnostic.txt`
+preserve their actual failures. Nonfinite JSON is preserved exactly as emitted
+by the evaluator and excluded from the finite rank cohort.

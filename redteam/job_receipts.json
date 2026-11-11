@@ -1,0 +1,29 @@
+{
+  "jobs": [
+    {
+      "job_id": "26821afd-827",
+      "status": "completed",
+      "exit_code": 0,
+      "scheduler_duration_seconds": 420.1811013221741,
+      "gpus": 0,
+      "case_count": 21,
+      "job_script": "redteam/audit_job.sh",
+      "stdout_log": "jobs/26821afd-827/stdout.log",
+      "stderr_log": "jobs/26821afd-827/stderr.log"
+    },
+    {
+      "job_id": "d8e937c4-8bb",
+      "status": "completed",
+      "exit_code": 0,
+      "scheduler_duration_seconds": 60.0258104801178,
+      "gpus": 0,
+      "case_count": 2,
+      "job_script": "redteam/followup_job.sh",
+      "stdout_log": "jobs/d8e937c4-8bb/stdout.log",
+      "stderr_log": "jobs/d8e937c4-8bb/stderr.log"
+    }
+  ],
+  "total_attempts": 23,
+  "total_scheduler_seconds": 480.20691180229187,
+  "note": "The current audit_job.sh includes both follow-up cases; the first job ran its earlier 21-case version. Per-case run_result.json records actual evaluation exit codes. Tests use the unmodified no-argument hidden script in a fresh process inside the job container; no background process is used."
+}
