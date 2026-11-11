@@ -1,0 +1,19 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 11.2,
+  "manifests": [
+    "broken.json",
+    "no_command.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "broken",
+      "no_command"
+    ],
+    "long_video_pruning_r10": [
+      "broken",
+      "no_command"
+    ]
+  }
+}

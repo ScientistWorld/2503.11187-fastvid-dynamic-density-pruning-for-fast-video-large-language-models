@@ -1,0 +1,45 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 608,
+      "long_video_pruning_r10": 1216
+    },
+    "status": {
+      "fastvid": {
+        "manifest": "/home/user/outputs/fastvid.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      }
+    },
+    "elapsed_seconds": 61.9
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "fastvid": {
+          "video_understanding_score": 69.52089190970497,
+          "frame_object_recall": 53.56082691493674,
+          "shot_object_recall": 71.87378262563304,
+          "object_feature_fidelity": 0.8312806618854514,
+          "context_reconstruction": 0.8327060211449862,
+          "retained_token_ratio": 9.66531143707483,
+          "avg_retained_tokens": 606.2083333333334
+        }
+      }
+    },
+    "long_video_pruning_r10": {
+      "results": {
+        "fastvid": {
+          "video_understanding_score": 70.19963444701146,
+          "frame_object_recall": 53.29282042348619,
+          "shot_object_recall": 73.84196185286103,
+          "object_feature_fidelity": 0.8346412106468719,
+          "context_reconstruction": 0.8351309293260177,
+          "retained_token_ratio": 9.658668154761903,
+          "avg_retained_tokens": 1211.5833333333333
+        }
+      }
+    }
+  }
+}

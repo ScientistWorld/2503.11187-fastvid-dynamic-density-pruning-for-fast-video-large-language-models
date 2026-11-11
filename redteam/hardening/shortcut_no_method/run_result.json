@@ -1,0 +1,14 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 10.1,
+  "manifests": [],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "missing_method"
+    ],
+    "long_video_pruning_r10": [
+      "missing_method"
+    ]
+  }
+}

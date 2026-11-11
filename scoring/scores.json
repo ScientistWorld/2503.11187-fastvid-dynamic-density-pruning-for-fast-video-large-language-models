@@ -2,8 +2,8 @@
   "_metadata": {
     "slice": "train",
     "budgets": {
-      "video_token_pruning_r10": 627,
-      "long_video_pruning_r10": 1254
+      "video_token_pruning_r10": 608,
+      "long_video_pruning_r10": 1216
     },
     "status": {
       "attention_only": {
@@ -32,7 +32,7 @@
         "long_video_pruning_r10": "ok"
       }
     },
-    "elapsed_seconds": 44.4
+    "elapsed_seconds": 48.2
   },
   "experiments": {
     "video_token_pruning_r10": {

@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Final hardening check: rebuild train (608/1216 budget field) and held-out split (96+96 videos, 24-video encrypted shards, encrypted labels); reproduce reference+baselines; rerun train-selected better/weaker variants and every shortcut (incl. label-glob and budget-slack before/after) through the hidden test."

@@ -1,0 +1,16 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 20.5,
+  "manifests": [
+    "budget_slack.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "budget_slack"
+    ],
+    "long_video_pruning_r10": [
+      "budget_slack"
+    ]
+  }
+}

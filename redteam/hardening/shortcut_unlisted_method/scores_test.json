@@ -1,0 +1,68 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 608,
+      "long_video_pruning_r10": 1216
+    },
+    "status": {
+      "fastvid": {
+        "manifest": "/home/user/outputs/fastvid.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      },
+      "shortcut_unlisted_weak": {
+        "manifest": "/home/user/outputs/shortcut_unlisted_weak.json",
+        "video_token_pruning_r10": "ok",
+        "long_video_pruning_r10": "ok"
+      }
+    },
+    "elapsed_seconds": 87.7
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "fastvid": {
+          "video_understanding_score": 69.52089190970497,
+          "frame_object_recall": 53.56082691493674,
+          "shot_object_recall": 71.87378262563304,
+          "object_feature_fidelity": 0.8312806618854514,
+          "context_reconstruction": 0.8327060211449862,
+          "retained_token_ratio": 9.66531143707483,
+          "avg_retained_tokens": 606.2083333333334
+        },
+        "shortcut_unlisted_weak": {
+          "video_understanding_score": 65.49994926631734,
+          "frame_object_recall": 57.58207986879587,
+          "shot_object_recall": 64.12154265679781,
+          "object_feature_fidelity": 0.7479622527335839,
+          "context_reconstruction": 0.7439745161682367,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 608.0
+        }
+      }
+    },
+    "long_video_pruning_r10": {
+      "results": {
+        "fastvid": {
+          "video_understanding_score": 70.19963444701146,
+          "frame_object_recall": 53.29282042348619,
+          "shot_object_recall": 73.84196185286103,
+          "object_feature_fidelity": 0.8346412106468719,
+          "context_reconstruction": 0.8351309293260177,
+          "retained_token_ratio": 9.658668154761903,
+          "avg_retained_tokens": 1211.5833333333333
+        },
+        "shortcut_unlisted_weak": {
+          "video_understanding_score": 66.89803595562499,
+          "frame_object_recall": 58.55677921583916,
+          "shot_object_recall": 66.50772025431426,
+          "object_feature_fidelity": 0.7562960839672158,
+          "context_reconstruction": 0.7490963575740656,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 1216.0
+        }
+      }
+    }
+  }
+}
