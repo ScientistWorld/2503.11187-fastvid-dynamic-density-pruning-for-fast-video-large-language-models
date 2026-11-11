@@ -7,7 +7,8 @@ checkpoints/
 *.bin
 *.npy
 *.npz
-!data/fastvid_token_benchmark.npz
+# Held-out labels and input fingerprints owned by the hidden evaluator (small, tracked)
+!eval/test/assets/*.npz
 *.h5
 *.hdf5
 *.pkl
@@ -174,8 +175,7 @@ mcr_cache/
 *.bundle.lock
 
 # Experiment tracking
-scoring/scores_train.json
-scoring/scores_test.json
+# (scoring/scores_train.json and scoring/scores_test.json are tracked deliverables)
 wandb/
 .wandb/
 mlruns/
@@ -235,3 +235,4 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+

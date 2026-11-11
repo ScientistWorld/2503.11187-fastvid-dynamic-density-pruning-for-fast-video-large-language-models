@@ -1,39 +1,13 @@
 #!/bin/bash
-# Held-out test-slice evaluation entry point.
-#
-# With no arguments, this script enumerates outputs/*.json and scores the same
-# method names recorded by scoring/scores_train.json. Passing explicit output
-# paths is supported, but they must cover every train-scored method.
-
-set -e
-
+# Held-out evaluation.  With no arguments every method manifest under
+# outputs/*.json is run on the held-out inputs (which only the hidden evaluator
+# can decrypt) and scored from its raw outputs; scoring/scores_test.json always
+# gets an entry for every method, with worst values for any failure.
+set -uo pipefail
 cd /home/user
-
 mkdir -p scoring
-
-DATA=${DATA:-data/fastvid_token_benchmark.npz}
-if [ ! -f "$DATA" ]; then
-  python data/token_benchmark.py --output "$DATA"
-fi
-
 if [ "$#" -gt 0 ]; then
-  OUTPUTS=("$@")
+  python eval/test/evaluate.py --outputs "$@"
 else
-  OUTPUTS=()
-  for path in outputs/*.json; do
-    if [ -f "$path" ]; then
-      OUTPUTS+=("$path")
-    fi
-  done
+  python eval/test/evaluate.py
 fi
-
-if [ "${#OUTPUTS[@]}" -eq 0 ]; then
-  echo "No output JSON files found in outputs/." >&2
-  exit 1
-fi
-
-python eval/test/evaluate.py \
-  --data "$DATA" \
-  --outputs "${OUTPUTS[@]}" \
-  --scores scoring/scores_test.json \
-  --methods-from scoring/scores_train.json

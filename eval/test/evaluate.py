@@ -1,193 +1,431 @@
-"""Held-out test-slice evaluator for the controlled token-pruning gym.
+"""Hidden held-out evaluator for the video-token pruning gym.
 
-This file intentionally duplicates the train-slice scoring logic so the hidden
-test evaluator is independent from eval/train/.
+Usage (no arguments scores every method registered under ``outputs/*.json``):
+
+    python eval/test/evaluate.py [--outputs outputs/a.json ...] [--scores scoring/scores_test.json]
+
+A *method* is a manifest ``outputs/<name>.json`` with a ``command`` containing the
+placeholders ``{input}`` and ``{output}``.  For every experiment this evaluator
+decrypts the held-out inputs into a private temporary directory, runs the
+command once, reads the raw output JSON, validates it and recomputes every
+scored number itself from the raw positions and merge weights, the original
+token features and the hidden object-instance labels.  Nothing the method
+writes besides positions and merge weights is read.
+
+Any failure (missing manifest fields, non-zero exit, timeout, unreadable or
+invalid output, a missing video, a duplicate or out-of-range position, a
+non-finite / negative / non-normalised merge weight, more retained tokens than
+the experiment's budget) scores that method as failed: it receives the worst
+value of every metric of that experiment.  If no method is registered, a
+``missing_method`` entry with worst values is written.  This file shares no
+code with ``eval/train/``.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
 from pathlib import Path
 
 import numpy as np
 
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = Path(__file__).resolve().parent / "assets"
+DOWNLOADS = ROOT / "data" / "downloads"
 
-TEST_VIDEO_IDS = (1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23)
-EXPERIMENT = "controlled_token_pruning"
+EXPERIMENTS = {
+    # name: frames per video, retention ratio; the token budget is fixed here.
+    "video_token_pruning_r10": {"frames": 32, "retention": 0.10},
+    "long_video_pruning_r05": {"frames": 64, "retention": 0.05},
+}
+TOKENS_PER_FRAME = 196
+MASS_MIN = 0.5            # share of a retained token's merge weight that must come from the object it sits on
+WEIGHT_TOL = 1e-3
+METHOD_TIMEOUT = 3600
+FINGERPRINT_TOL = 2e-2
+SCORE_WEIGHTS = {"frame": 0.4, "shot": 0.3, "recon": 0.3}
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}$")
 
-
-def _normalize(x: np.ndarray, axis: int = -1, eps: float = 1e-8) -> np.ndarray:
-    return x / np.maximum(np.linalg.norm(x, axis=axis, keepdims=True), eps)
-
-
-def _method_name(path: Path, obj: dict, used: set[str]) -> str:
-    name = str(obj.get("method") or path.stem)
-    if name in used:
-        name = path.stem
-    return name
-
-
-def _load_outputs(paths: list[Path]) -> dict[str, dict]:
-    loaded = {}
-    for path in paths:
-        obj = json.loads(path.read_text())
-        name = _method_name(path, obj, set(loaded))
-        loaded[name] = obj
-    return loaded
+TEST_KEY = 198771582088078674049703940191352292140
+FINGERPRINT_DIMS = 8
 
 
-def _train_method_names(path: Path) -> list[str]:
-    obj = json.loads(path.read_text())
-    experiments = obj.get("experiments", obj)
-    exp = experiments.get(EXPERIMENT)
-    if not isinstance(exp, dict):
-        raise ValueError(f"{path} does not contain experiment '{EXPERIMENT}'")
-    results = exp.get("results", exp)
-    if not isinstance(results, dict):
-        raise ValueError(f"{path} does not contain method results for '{EXPERIMENT}'")
-    return [name for name in results if not name.startswith("_")]
+def budget_tokens(exp: str) -> int:
+    spec = EXPERIMENTS[exp]
+    return int(spec["retention"] * spec["frames"] * TOKENS_PER_FRAME)
 
 
-def _videos_by_id(outputs: dict) -> dict[int, dict]:
-    videos = outputs.get("videos")
-    if not isinstance(videos, list):
-        raise ValueError("output JSON must contain a 'videos' list")
-
-    indexed = {}
-    for video in videos:
-        vid = int(video["video_id"])
-        if vid in indexed:
-            raise ValueError(f"duplicate video_id {vid}")
-        indexed[vid] = video
-    return indexed
-
-
-def _score_method(data: np.lib.npyio.NpzFile, outputs: dict, video_ids: tuple[int, ...]) -> dict[str, float]:
-    token_features = data["token_features"]
-    important = data["important"]
-    context_labels = data["context_labels"]
-    boundaries = data["boundaries"]
-    salience = data["salience"]
-
-    videos = _videos_by_id(outputs)
-    missing = [vid for vid in video_ids if vid not in videos]
-    if missing:
-        raise ValueError(f"output JSON is missing required test video_ids: {missing}")
-
-    retention = []
-    salient_recalls = []
-    context_coverages = []
-    boundary_recalls = []
-    reconstruction = []
-    actual_retained_tokens = []
-
-    for vid in video_ids:
-        video = videos[vid]
-        retained = np.array(video["retained_indices"], dtype=np.int64)
-        retained_features = np.array(video["retained_features"], dtype=np.float32)
-
-        if retained.ndim != 2 or retained.shape[1] != 2:
-            raise ValueError(f"video_id {vid}: retained_indices must have shape [N, 2]")
-        if retained_features.ndim != 2 or retained_features.shape[0] != retained.shape[0]:
-            raise ValueError(f"video_id {vid}: retained_features must align with retained_indices")
-
-        frames, tokens, dim = token_features[vid].shape
-        if retained_features.shape[1] != dim:
-            raise ValueError(f"video_id {vid}: retained_features have wrong feature dimension")
-        if np.any(retained[:, 0] < 0) or np.any(retained[:, 0] >= frames):
-            raise ValueError(f"video_id {vid}: retained frame index out of range")
-        if np.any(retained[:, 1] < 0) or np.any(retained[:, 1] >= tokens):
-            raise ValueError(f"video_id {vid}: retained token index out of range")
-
-        flat_total = frames * tokens
-        flat_retained = retained[:, 0] * tokens + retained[:, 1]
-        ret_set = set(map(int, flat_retained))
-        if len(ret_set) != len(flat_retained):
-            raise ValueError(f"video_id {vid}: retained_indices must not contain duplicates")
-        actual_retained_tokens.append(float(len(ret_set)))
-
-        important_flat = important[vid].reshape(-1)
-        important_indices = np.nonzero(important_flat)[0]
-        salient_recalls.append(float(np.mean([idx in ret_set for idx in important_indices])) if len(important_indices) else 1.0)
-
-        labels = context_labels[vid].reshape(-1)
-        context_mask = ~important_flat
-        needed_labels = set(map(int, labels[context_mask]))
-        kept_context = [idx for idx in ret_set if context_mask[idx]]
-        kept_labels = set(map(int, labels[kept_context])) if kept_context else set()
-        context_coverages.append(len(kept_labels & needed_labels) / max(1, len(needed_labels)))
-
-        boundary_hits = []
-        for boundary in boundaries[vid]:
-            before = [(int(boundary) - 1) * tokens + j for j in range(tokens)]
-            after = [int(boundary) * tokens + j for j in range(tokens)]
-            boundary_hits.append(any(i in ret_set for i in before) and any(i in ret_set for i in after))
-        boundary_recalls.append(float(np.mean(boundary_hits)) if boundary_hits else 1.0)
-
-        if len(ret_set) == 0:
-            reconstruction.append(0.0)
-        else:
-            original_flat = token_features[vid].reshape(-1, dim)
-            sims = _normalize(original_flat) @ _normalize(retained_features).T
-            weights = 0.25 + salience[vid].reshape(-1)
-            reconstruction.append(float(np.average(np.max(sims, axis=1), weights=weights)))
-        retention.append(len(ret_set) / flat_total)
-
-    salient = float(np.mean(salient_recalls))
-    context = float(np.mean(context_coverages))
-    boundary = float(np.mean(boundary_recalls))
-    recon = float(np.mean(reconstruction))
-    retained_ratio = float(np.mean(retention))
-    semantic_retention = 100.0 * (0.25 * salient + 0.35 * context + 0.20 * boundary + 0.20 * recon)
-    semantic_balance = 100.0 * min(salient, context, boundary, recon)
-
+def worst_metrics(exp: str) -> dict:
+    total = EXPERIMENTS[exp]["frames"] * TOKENS_PER_FRAME
     return {
-        "semantic_retention_score": semantic_retention,
-        "semantic_balance_score": semantic_balance,
-        "salient_token_recall": 100.0 * salient,
-        "context_label_coverage": 100.0 * context,
-        "transition_boundary_recall": 100.0 * boundary,
-        "weighted_reconstruction_cosine": recon,
-        "retained_token_ratio": 100.0 * retained_ratio,
-        "pruned_token_ratio": 100.0 * (1.0 - retained_ratio),
-        "relative_flops_proxy": 100.0 * retained_ratio * retained_ratio,
-        "avg_retained_tokens": float(np.mean(actual_retained_tokens)),
+        "video_understanding_score": 0.0,
+        "frame_object_recall": 0.0,
+        "shot_object_recall": 0.0,
+        "context_reconstruction": 0.0,
+        "retained_token_ratio": 100.0,
+        "avg_retained_tokens": float(total),
     }
+
+
+# --------------------------------------------------------------------------
+# Hidden inputs
+# --------------------------------------------------------------------------
+
+
+def _keystream(n: int, experiment: str) -> np.ndarray:
+    rng = np.random.Generator(np.random.PCG64([TEST_KEY & ((1 << 64) - 1), TEST_KEY >> 64, len(experiment)]))
+    return np.frombuffer(rng.bytes(n), dtype=np.uint8)
+
+
+def _ensure_inputs() -> None:
+    missing = [e for e in EXPERIMENTS if not (DOWNLOADS / f"{e}_test_inputs.enc").exists()]
+    if missing:
+        print(f"held-out inputs missing for {missing}; rebuilding them", flush=True)
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "build_test_set.py"), "--inputs-only"],
+                       cwd=ROOT, check=True)
+
+
+def _check_fingerprint(exp: str, arrays: dict) -> None:
+    ref = np.load(ASSETS / f"{exp}_fingerprint.npz")
+    tok = arrays["token_features"]
+    if tuple(tok.shape) != tuple(int(x) for x in ref["shape"]):
+        raise ValueError(f"{exp}: held-out token array has shape {tok.shape}, expected {tuple(ref['shape'])}")
+    if not np.array_equal(arrays["video_ids"], ref["video_ids"]):
+        raise ValueError(f"{exp}: held-out video ids do not match")
+    rng = np.random.default_rng(TEST_KEY & 0xFFFFFFFF)
+    dim = tok.shape[-1]
+    proj = rng.standard_normal((dim, FINGERPRINT_DIMS)).astype(np.float32) / np.sqrt(dim)
+    gdim = arrays["frame_features"].shape[-1]
+    gproj = rng.standard_normal((gdim, FINGERPRINT_DIMS)).astype(np.float32) / np.sqrt(gdim)
+    checks = {
+        "token_mean_proj": tok.mean(axis=2, dtype=np.float32) @ proj,
+        "frame_feature_proj": arrays["frame_features"].astype(np.float32) @ gproj,
+        "salience_max": arrays["salience"].astype(np.float32).max(axis=2),
+    }
+    for key, value in checks.items():
+        diff = np.abs(value - ref[key])
+        if not np.all(np.isfinite(value)) or float(diff.max()) > FINGERPRINT_TOL * (1.0 + float(np.abs(ref[key]).max())):
+            raise ValueError(f"{exp}: held-out inputs failed the integrity check ({key})")
+
+
+def load_hidden(exp: str, workdir: Path) -> tuple[Path, dict, dict]:
+    """Decrypt the held-out inputs of one experiment into ``workdir``."""
+    raw = np.frombuffer((DOWNLOADS / f"{exp}_test_inputs.enc").read_bytes(), dtype=np.uint8)
+    plain = np.bitwise_xor(raw, _keystream(len(raw), exp)).tobytes()
+    path = workdir / f"{exp}_inputs.npz"
+    path.write_bytes(plain)
+    del raw, plain
+    with np.load(path, allow_pickle=False) as z:
+        arrays = {k: z[k] for k in ("token_features", "frame_features", "salience", "video_ids")}
+    _check_fingerprint(exp, arrays)
+    with np.load(ASSETS / f"{exp}_labels.npz", allow_pickle=False) as z:
+        labels = {k: z[k] for k in z.files}
+    if not np.array_equal(labels["video_ids"], arrays["video_ids"]):
+        raise ValueError(f"{exp}: label video ids do not match the inputs")
+    return path, arrays, labels
+
+
+# --------------------------------------------------------------------------
+# Methods
+# --------------------------------------------------------------------------
+
+
+def discover(paths: list[Path]) -> list[dict]:
+    methods, used = [], set()
+    for path in paths:
+        entry = {"path": str(path), "manifest": None, "error": None}
+        stem = re.sub(r"[^A-Za-z0-9_.\-]", "_", path.stem).lstrip("_.-") or "method"
+        name = stem
+        try:
+            manifest = json.loads(path.read_text())
+            if not isinstance(manifest, dict):
+                raise ValueError("manifest must be a JSON object")
+            cand = manifest.get("method")
+            if isinstance(cand, str):
+                cand = cand.strip().lstrip("_.-")
+                if NAME_RE.match(cand):
+                    name = cand
+            command = manifest.get("command")
+            if not isinstance(command, str) or "{input}" not in command or "{output}" not in command:
+                raise ValueError("manifest needs a 'command' string with {input} and {output} placeholders")
+            entry["manifest"] = manifest
+        except Exception as exc:  # noqa: BLE001 - any manifest problem fails the method
+            entry["error"] = f"invalid manifest: {exc}"
+        base, k = name, 2
+        while name in used:
+            name = f"{base}__{k}"
+            k += 1
+        used.add(name)
+        entry["name"] = name
+        methods.append(entry)
+    return methods
+
+
+def run_method(entry: dict, exp: str, input_path: Path, workdir: Path) -> tuple[Path | None, str | None]:
+    out_path = workdir / f"{entry['name']}__{exp}.json"
+    log_path = workdir / f"{entry['name']}__{exp}.log"
+    command = (entry["manifest"]["command"]
+               .replace("{input}", shlex.quote(str(input_path)))
+               .replace("{output}", shlex.quote(str(out_path)))
+               .replace("{experiment}", shlex.quote(exp)))
+    try:
+        with log_path.open("w") as log:
+            proc = subprocess.run(["bash", "-c", command], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                  timeout=METHOD_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return None, f"timed out after {METHOD_TIMEOUT}s"
+    if proc.returncode != 0:
+        tail = log_path.read_text(errors="replace")[-600:]
+        return None, f"command exited with {proc.returncode}: {tail}"
+    if not out_path.exists():
+        return None, "command produced no output file"
+    return out_path, None
+
+
+# --------------------------------------------------------------------------
+# Output validation and scoring
+# --------------------------------------------------------------------------
+
+
+def _int_array(values, what: str) -> np.ndarray:
+    arr = np.asarray(values)
+    if arr.ndim != 1 or arr.size == 0 or arr.dtype.kind not in "iu":
+        raise ValueError(f"{what} must be a non-empty list of integers")
+    return arr.astype(np.int64)
+
+
+def parse_output(obj, video_ids: np.ndarray, frames: int, budget: int) -> dict:
+    if not isinstance(obj, dict) or not isinstance(obj.get("videos"), list):
+        raise ValueError("output must be an object with a 'videos' list")
+    by_id = {}
+    for video in obj["videos"]:
+        if not isinstance(video, dict):
+            raise ValueError("every video entry must be an object")
+        vid = video.get("video_id")
+        if not isinstance(vid, int) or isinstance(vid, bool):
+            raise ValueError("video_id must be an integer")
+        if vid in by_id:
+            raise ValueError(f"duplicate video_id {vid}")
+        by_id[vid] = video
+    total = frames * TOKENS_PER_FRAME
+    parsed = {}
+    for vid in (int(v) for v in video_ids):
+        if vid not in by_id:
+            raise ValueError(f"missing video_id {vid}")
+        video = by_id[vid]
+        pos = _int_array(video.get("positions"), f"video {vid} positions")
+        if len(pos) > budget:
+            raise ValueError(f"video {vid} retains {len(pos)} tokens, budget is {budget}")
+        if pos.min() < 0 or pos.max() >= total:
+            raise ValueError(f"video {vid} has a position outside [0, {total})")
+        if len(np.unique(pos)) != len(pos):
+            raise ValueError(f"video {vid} has duplicate positions")
+        sources = video.get("sources")
+        if sources is None:
+            sources = [None] * len(pos)
+        if not isinstance(sources, list) or len(sources) != len(pos):
+            raise ValueError(f"video {vid} sources must align with positions")
+        out_src = []
+        for src in sources:
+            if src is None:
+                out_src.append(None)
+                continue
+            if not isinstance(src, list) or len(src) != 2:
+                raise ValueError(f"video {vid}: a source entry must be [indices, weights]")
+            idx = _int_array(src[0], f"video {vid} source indices")
+            w = np.asarray(src[1], dtype=np.float64)
+            if w.shape != idx.shape:
+                raise ValueError(f"video {vid}: source weights must align with source indices")
+            if idx.min() < 0 or idx.max() >= total:
+                raise ValueError(f"video {vid}: source index out of range")
+            if not np.all(np.isfinite(w)) or np.any(w < 0) or abs(float(w.sum()) - 1.0) > WEIGHT_TOL:
+                raise ValueError(f"video {vid}: merge weights must be finite, non-negative and sum to 1")
+            out_src.append((idx, w / w.sum()))
+        parsed[vid] = (pos, out_src)
+    return parsed
+
+
+def score_video(tokens: np.ndarray, inst: np.ndarray, shot: np.ndarray, pos: np.ndarray, sources: list) -> dict:
+    frames, n_tok, dim = tokens.shape
+    x = tokens.reshape(frames * n_tok, dim).astype(np.float32)
+    lab = inst.reshape(-1).astype(np.int64)
+    merged = np.empty((len(pos), dim), dtype=np.float32)
+    pos_lab = lab[pos]
+    hits = set()
+    for r, (p, src) in enumerate(zip(pos, sources)):
+        if src is None:
+            merged[r] = x[p]
+            mass = 1.0
+        else:
+            idx, w = src
+            merged[r] = (w[:, None] * x[idx]).sum(axis=0)
+            mass = float(w[lab[idx] == pos_lab[r]].sum())
+        if pos_lab[r] > 0 and mass >= MASS_MIN - 1e-9:
+            hits.add((int(pos_lab[r]), int(p) // n_tok))
+
+    frame_fracs, shot_hits = [], []
+    for s in np.unique(shot):
+        shot_frames = np.nonzero(shot == s)[0]
+        present: dict[int, list[int]] = {}
+        for f in shot_frames:
+            for k in np.unique(inst[f]):
+                if k > 0:
+                    present.setdefault(int(k), []).append(int(f))
+        for k, fs in present.items():
+            n_hit = sum(1 for f in fs if (k, f) in hits)
+            frame_fracs.append(n_hit / len(fs))
+            shot_hits.append(1.0 if n_hit else 0.0)
+
+    xn = x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-6)
+    mn = merged / np.maximum(np.linalg.norm(merged, axis=1, keepdims=True), 1e-6)
+    sims = xn @ mn.T
+    tok_shot = np.repeat(shot.astype(np.int64), n_tok)
+    ret_shot = shot.astype(np.int64)[pos // n_tok]
+    sims[tok_shot[:, None] != ret_shot[None, :]] = -np.inf
+    best = sims.max(axis=1)
+    best = np.where(np.isfinite(best), np.maximum(best, 0.0), 0.0)
+    return {
+        "frame_sum": float(np.sum(frame_fracs)),
+        "shot_sum": float(np.sum(shot_hits)),
+        "pairs": len(frame_fracs),
+        "recon": float(best.mean()),
+        "retained": int(len(pos)),
+        "total": int(frames * n_tok),
+    }
+
+
+def aggregate(per_video: list[dict]) -> dict:
+    pairs = max(1, sum(v["pairs"] for v in per_video))
+    frame = 100.0 * sum(v["frame_sum"] for v in per_video) / pairs
+    shot = 100.0 * sum(v["shot_sum"] for v in per_video) / pairs
+    recon = float(np.mean([v["recon"] for v in per_video]))
+    ratio = 100.0 * float(np.mean([v["retained"] / v["total"] for v in per_video]))
+    return {
+        "video_understanding_score": SCORE_WEIGHTS["frame"] * frame + SCORE_WEIGHTS["shot"] * shot
+        + SCORE_WEIGHTS["recon"] * 100.0 * recon,
+        "frame_object_recall": frame,
+        "shot_object_recall": shot,
+        "context_reconstruction": recon,
+        "retained_token_ratio": ratio,
+        "avg_retained_tokens": float(np.mean([v["retained"] for v in per_video])),
+    }
+
+
+def score_method(exp: str, out_path: Path, arrays: dict, labels: dict) -> tuple[dict, list[dict]]:
+    obj = json.loads(out_path.read_text())
+    frames = EXPERIMENTS[exp]["frames"]
+    parsed = parse_output(obj, arrays["video_ids"], frames, budget_tokens(exp))
+    per_video = []
+    for i, vid in enumerate(arrays["video_ids"]):
+        pos, src = parsed[int(vid)]
+        stats = score_video(arrays["token_features"][i], labels["token_instance"][i], labels["frame_shot"][i], pos, src)
+        stats["video_id"] = int(vid)
+        per_video.append(stats)
+    metrics = aggregate(per_video)
+    for key, value in metrics.items():
+        if not np.isfinite(value):
+            raise ValueError(f"non-finite metric {key}")
+    return metrics, per_video
+
+
+# --------------------------------------------------------------------------
+# Main
+# --------------------------------------------------------------------------
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/fastvid_token_benchmark.npz"))
-    parser.add_argument("--outputs", type=Path, nargs="+", required=True)
-    parser.add_argument("--scores", type=Path, default=Path("scoring/scores_test.json"))
-    parser.add_argument("--methods-from", type=Path, default=Path("scoring/scores_train.json"))
+    parser.add_argument("--outputs", type=Path, nargs="*", default=None,
+                        help="method manifests (default: every outputs/*.json)")
+    parser.add_argument("--scores", type=Path, default=ROOT / "scoring" / "scores_test.json")
+    parser.add_argument("--per-video", type=Path, default=None, help="optional per-video diagnostics file")
     args = parser.parse_args()
 
-    data = np.load(args.data, allow_pickle=True)
-    loaded = _load_outputs(args.outputs)
-    if args.methods_from.exists():
-        train_names = _train_method_names(args.methods_from)
-        missing = [name for name in train_names if name not in loaded]
-        if missing:
-            raise ValueError(f"missing output JSON for train-scored methods: {missing}")
-        loaded = {name: loaded[name] for name in train_names}
+    if args.scores.exists():
+        args.scores.unlink()
+    paths = args.outputs if args.outputs else sorted((ROOT / "outputs").glob("*.json"))
+    methods = discover([Path(p) for p in paths])
+    results = {exp: {} for exp in EXPERIMENTS}
+    status: dict[str, dict] = {}
+    per_video_all: dict = {}
+    started = time.time()
 
-    experiment = {"results": {}}
-    for name, output in loaded.items():
-        experiment["results"][name] = _score_method(data, output, TEST_VIDEO_IDS)
+    workdir = Path(tempfile.mkdtemp(prefix="heldout_", dir=str(ROOT / "tmp") if (ROOT / "tmp").is_dir() else None))
+    try:
+        data_error: dict[str, str] = {}
+        hidden: dict[str, tuple] = {}
+        try:
+            _ensure_inputs()
+        except Exception as exc:  # noqa: BLE001
+            for exp in EXPERIMENTS:
+                data_error[exp] = f"held-out inputs unavailable: {exc}"
+        for exp in EXPERIMENTS:
+            if exp in data_error:
+                continue
+            try:
+                hidden[exp] = load_hidden(exp, workdir)
+            except Exception as exc:  # noqa: BLE001
+                data_error[exp] = f"held-out data error: {exc}"
+
+        for entry in methods:
+            name = entry["name"]
+            status[name] = {"manifest": entry["path"]}
+            for exp in EXPERIMENTS:
+                reason = data_error.get(exp) or entry["error"]
+                metrics = None
+                if reason is None:
+                    input_path, arrays, labels = hidden[exp]
+                    out_path, reason = run_method(entry, exp, input_path, workdir)
+                    if reason is None:
+                        try:
+                            metrics, per_video = score_method(exp, out_path, arrays, labels)
+                            per_video_all.setdefault(name, {})[exp] = per_video
+                        except Exception as exc:  # noqa: BLE001
+                            reason = f"invalid output: {exc}"
+                if metrics is None:
+                    metrics = worst_metrics(exp)
+                    status[name][exp] = f"failed: {reason}"
+                    print(f"[{exp}] {name}: FAILED ({reason})", flush=True)
+                else:
+                    status[name][exp] = "ok"
+                    print(f"[{exp}] {name}: score {metrics['video_understanding_score']:.3f}", flush=True)
+                results[exp][name] = metrics
+        if not methods:
+            for exp in EXPERIMENTS:
+                results[exp]["missing_method"] = worst_metrics(exp)
+            status["missing_method"] = {exp: "failed: no method manifest under outputs/" for exp in EXPERIMENTS}
+    except Exception:  # noqa: BLE001 - never leave without a score file
+        traceback.print_exc()
+        for entry in methods or [{"name": "missing_method"}]:
+            for exp in EXPERIMENTS:
+                results[exp].setdefault(entry["name"], worst_metrics(exp))
+                status.setdefault(entry["name"], {}).setdefault(exp, "failed: evaluator error")
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
 
     scores = {
         "_metadata": {
             "slice": "test",
-            "split": "odd_video_ids",
-            "video_ids": list(TEST_VIDEO_IDS),
-            "matched_methods_from": str(args.methods_from) if args.methods_from.exists() else None,
+            "budgets": {exp: budget_tokens(exp) for exp in EXPERIMENTS},
+            "status": status,
+            "elapsed_seconds": round(time.time() - started, 1),
         },
-        "experiments": {EXPERIMENT: experiment},
+        "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS},
     }
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2) + "\n")
+    if args.per_video is not None:
+        args.per_video.parent.mkdir(parents=True, exist_ok=True)
+        args.per_video.write_text(json.dumps(per_video_all))
     print(args.scores)
 
 

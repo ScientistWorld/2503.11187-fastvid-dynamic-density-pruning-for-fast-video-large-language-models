@@ -1,26 +1,16 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
+# Register the paper's method (and its DTM-only ablation) as method manifests.
+# A manifest outputs/<name>.json names a command with {input} and {output}
+# placeholders; the evaluators run it on each experiment's inputs.
+# Paper settings: c=8, tau=0.9, d=0.4, p=4, beta=0.6 (kNN k=4); the retention
+# ratio is the experiment's operating point read from the input file.
+set -euo pipefail
 cd /home/user
-
-DATA=${DATA:-data/fastvid_token_benchmark.npz}
 mkdir -p outputs
-if [ ! -f "$DATA" ]; then
-  python data/token_benchmark.py --output "$DATA"
-fi
-
-python method/fastvid.py --input "$DATA" --output outputs/fastvid.json --name fastvid \
-  --retention-ratio 0.10 --c 8 --tau 0.90 --d 0.40 --p 4 --beta 0.60 --knn-k 4
-python method/fastvid.py --input "$DATA" --output outputs/fastvid_r15.json --name fastvid_r15 \
-  --retention-ratio 0.15 --c 8 --tau 0.90 --d 0.40 --p 4 --beta 0.60 --knn-k 4
-python method/fastvid.py --input "$DATA" --output outputs/dtm_only.json --name dtm_only \
-  --retention-ratio 0.10 --c 8 --tau 0.90 --d 1.00 --p 4 --beta 0.60 --knn-k 4
-
-bash scripts/evaluate.sh
+cat > outputs/fastvid.json <<'JSON'
+{"method": "fastvid", "command": "python method/fastvid.py --input {input} --output {output} --name fastvid", "description": "FastVID, paper settings c=8 tau=0.9 d=0.4 p=4 beta=0.6"}
+JSON
+cat > outputs/dtm_only.json <<'JSON'
+{"method": "dtm_only", "command": "python method/fastvid.py --input {input} --output {output} --name dtm_only --d 1.0", "description": "FastVID ablation: all retained tokens from density-based merging (d=1.0)"}
+JSON
+echo "registered outputs/fastvid.json outputs/dtm_only.json"
