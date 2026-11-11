@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening check: rebuild train (608/1216 budget field) and held-out split (96+96 videos, 24-video encrypted shards, encrypted labels); reproduce reference+baselines; rerun train-selected better/weaker variants and every shortcut (incl. label-glob and budget-slack before/after) through the hidden test."
+notes: "Hardened real-token gym: 608/1216 budget, encrypted hidden labels, 96+96 sharded held-out videos; reference 69.52/70.20 beats baselines; better variant +1.08 (z 7.9), weaker -0.75 (z -2.8); all tested shortcuts fail; see HARDENING.md."

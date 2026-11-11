@@ -21,23 +21,31 @@ Video LLMs are expensive because sampled frames produce thousands of visual toke
 
 ## Research Question
 
-How can a video-language system process far fewer visual tokens at inference time while preserving the temporal events and visual details needed for video understanding?
+A video-language model turns every sampled frame into hundreds of visual tokens, so a video costs thousands of tokens before the language model reads a single word. How can a training-free, inference-time compression step keep only about 10% of a video's tokens while preserving what the downstream model needs to understand the video: which objects appear, in which frames and shots, and what they look like?
 
 ## Setting
 
-Each benchmark example is represented as a sequence of frame-level token features with labels for sparse salient details, broad visual context, and temporal transition boundaries. A submitted method must output a compact set of retained or merged token records for the same examples under a fixed token budget.
+Each benchmark video is a sequence of uniformly sampled frames (32 frames, or 64 frames for the long-video experiment) from a multi-shot video: every shot is a static view, a slow pan/zoom or a fast pan/zoom over a real photograph, shots are separated by hard cuts, and a video may cut back to an earlier scene. Every frame has been encoded by a frozen, pretrained SigLIP-B/16-224 vision encoder, giving the same 14 x 14 = 196 tokens-per-frame layout a LLaVA-OneVision video frame has. For every video a method receives:
+
+- `token_features` `[frames, 196, 768]` - penultimate-layer patch tokens of every frame (the tokens a video LLM would consume);
+- `salience` `[frames, 196]` - the attention of the encoder's pretrained attention-pooling head over the 196 tokens of the frame;
+- `frame_features` `[frames, 768]` - the pooled output of that head, a global descriptor of the frame;
+- `retention_ratio` (0.10) and `budget_tokens`, the maximum number of tokens it may keep per video (`frames * floor(196 * 0.10)`: 608 of 6272 tokens for 32 frames, 1216 of 12544 for 64 frames).
+
+The method returns, per video, the positions (`frame * 196 + token`) of the tokens it keeps. Every kept token stays at its original spatio-temporal position; its feature is either the original token or a convex combination (merge) of original tokens of the same video, given as source indices and weights. No labels are given to a method.
 
 ## Why It Matters
 
-Video inputs create thousands of visual tokens, making the prefill stage of large language models expensive. A good solution lowers compute and memory cost without retraining the downstream model or substantially degrading the information available for answer generation.
+Prefill cost of a video LLM grows with the number of video tokens (attention quadratically). Removing roughly 90% of the tokens before the language model makes video LLMs much cheaper to run, but only if the retained tokens still carry the objects, their temporal extent and their appearance; pruning that ignores temporal structure or keeps redundant content loses exactly that information.
 
 ## Success Criteria
 
-A successful system should:
-- preserve sparse task-relevant details;
-- preserve broad visual context across the video;
-- retain evidence on both sides of temporal transitions;
-- keep retained-token count and compute proxies within the required budget.
+At a fixed token budget, a better compression keeps more of the video's content usable:
+
+- every object stays represented in the frames where it is visible;
+- every object is represented at least once in every shot it appears in;
+- the retained (possibly merged) features still resemble the objects' appearance;
+- the budget is never exceeded; methods are compared at the same budget.
 
 ---
 
@@ -61,32 +69,49 @@ The primary claim is that video-token pruning can remove roughly 90% of video to
 
 # Evaluation
 
-## Metrics
+## What is measured
 
-The original paper reports downstream video QA accuracy on MVBench, LongVideoBench, MLVU, and VideoMME, along with retained token ratio, theoretical TFLOPs, and hardware-dependent latency. This gym uses a controlled token-artifact benchmark to evaluate the same benefit/constraint trade-off without requiring full video LLM inference.
+The paper measures the downstream video question-answering accuracy of a 7B video LLM fed the compressed tokens. This gym replaces the downstream model by direct measurements of the information the compressed tokens still carry, computed from object-instance masks (COCO polygons projected into every frame) that methods never see. A token "sits on" an object if the object covers at least 25% of its 16 x 16 pixel cell. A retained token *represents* an object at a frame if it sits on that object at that frame and at least half of its merge weight comes from tokens of the same object.
 
-Benefit metrics:
-- `semantic_retention_score`: weighted composite of detail recall, context coverage, transition coverage, and feature reconstruction.
-- `semantic_balance_score`: minimum independent semantic sub-score, used to penalize methods that ignore one evidence type.
-- `salient_token_recall`: recall of sparse important-token labels.
-- `context_label_coverage`: coverage of broad context labels among retained non-salient tokens.
-- `transition_boundary_recall`: fraction of transitions represented on both sides.
-- `weighted_reconstruction_cosine`: salience-weighted token-feature reconstruction quality.
+Benefit metrics (per experiment, averaged over all (object, shot) pairs of all videos):
 
-Constraint metrics:
-- `retained_token_ratio` and `avg_retained_tokens`: token budget used by the artifact.
-- `pruned_token_ratio`: amount of token reduction achieved.
-- `relative_flops_proxy`: machine-independent quadratic proxy for attention compute.
+- `frame_object_recall` - for every object and shot, the fraction of the shot's frames in which the object is visible and represented by a retained token; in percent. Temporal detail.
+- `shot_object_recall` - percentage of (object, shot) pairs represented in at least one frame of the shot. Segment context.
+- `object_feature_fidelity` - for every (object, shot) pair, the best cosine similarity (clipped at 0) between the object's mean original token feature in the shot and a retained (merged) token of the same shot. Appearance retained.
+- `video_understanding_score` - `(frame_object_recall + shot_object_recall + 100 * object_feature_fidelity) / 3`, on 0-100 (the unpruned input scores 100). Primary metric.
 
-## Evaluation Protocol
+Reported, not ranked:
 
-A method writes one JSON artifact per variant under `outputs/`. Each artifact must contain a `method` name and a `videos` list with retained token indices and retained or merged feature vectors for each video id. Run `bash scripts/evaluate.sh` to score all artifacts, or pass explicit artifact paths to score a subset.
+- `context_reconstruction` - mean over all original tokens of the best cosine similarity to a retained token of the same shot. It needs no labels, so a method can compute and optimise it directly; it is shown for diagnosis only.
+- `retained_token_ratio`, `avg_retained_tokens` - the budget actually used.
 
-Evaluation reads only `data/` and `eval/`; it does not import solution code. This lets future methods use the same output contract without depending on the reproduced implementation.
+## Constraint
 
-## Baselines and Targets
+The token budget is a hard constraint fixed by the evaluator: at most `frames * floor(196 * 0.10)` tokens per video (608 for 32 frames, 1216 for 64 frames, i.e. 9.7% of the video tokens). A video over budget, a missing video, duplicate or out-of-range positions, or merge weights that are not finite, non-negative and summing to 1 fail the run; a failed run receives the worst value of every metric of that experiment (score 0, ratio 100%).
 
-`scoring/reference.json` includes paper-reported LLaVA-OneVision numbers for context and controlled benchmark calibration values for the active gym. `scoring/scores.json` contains the reproduced active benchmark results. Future work should improve semantic retention at the same retained-token budget rather than increasing the number of retained tokens.
+## Protocol
+
+A method is registered as a manifest `outputs/<name>.json`:
+
+```json
+{"method": "my_method", "command": "python my_code.py --input {input} --output {output}"}
+```
+
+The evaluator runs the command on an input `.npz` file and reads the output JSON
+`{"videos": [{"video_id": int, "positions": [...], "sources": [...]}, ...]}`, where `sources[i]` is `null` for an unmodified token or `[[source indices], [weights]]` for a merged one. It rebuilds every retained feature itself from the original tokens and the weights and recomputes every metric; nothing else the method writes is read. `{experiment}` may also be used in the command.
+
+- `bash scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) runs every manifest on the public train split (`data/downloads/<experiment>_train_inputs.npz`, labels in `*_train_labels.npz`) and writes `scoring/scores_train.json` (`scoring/scores.json`). Use it for development and hyperparameter selection.
+- `bash scripts/evaluate_test.sh` runs every manifest on the held-out split, which only the hidden evaluator can read: held-out videos come in shards of 24, and the command is run once per shard, so a method must handle any number of videos per input file. Results go to `scoring/scores_test.json`.
+
+The train and held-out splits are built the same way from disjoint sets of photographs (32 + 16 train videos, 96 + 96 held-out videos).
+
+## Baselines
+
+- `uniform` - 19 evenly spaced tokens in every frame.
+- `attention_only` - the 19 tokens with the highest head attention in every frame.
+- `visionzip_star` - per frame, 16 highest-attention tokens plus 3 evenly spaced targets into which all other tokens of the frame are merged (the paper's VisionZip* comparison).
+
+`scoring/reference.json` holds the reference method's held-out results (the target to beat) and the baselines'; the paper's own video-QA numbers are kept there under `_paper_reported` for context only.
 
 ---
 
@@ -430,6 +455,50 @@ Evaluation reads only `data/` and `eval/`; it does not import solution code. Thi
 - Final verification pass confirmed clean method/problem separation, reusable artifact-based evaluation, coherent scoring weights and coefficients, and aligned train/test method keys.
 - Added explicit scaled-benchmark notes to `scoring/reference.json` and softened high-level scoring docs to avoid unnecessary method-specific wording.
 - Signaling final completion at `core_claim_plus`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 16m | **GPU**: 1.1h
+- **Jobs**: 12 total (10 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 22:04] - core_claim
+- Reviewed failed CPU validation job `5621c70d-c4e`: the reproduction pipeline ran and produced `uniform`, `attention_only`, `fastvid`, `fastvid_r15`, and `dtm_only` artifacts, but validation failed because `dtm_only` was missing from `scoring/reference.json`.
+- Added the DTM-only component ablation to the controlled benchmark reference calibration and updated FastVID calibration values to match the regenerated artifacts.
+- Local `python validate.py --compare` and `python validate.py --post-reproducer` now pass; submitting a clean CPU container validation before restoring `core_claim_plus`.
+
+### [2026-06-12 22:07] - core_claim_plus
+- CPU validation job `7e4d17c0-489` completed successfully in the packaged container.
+- `scripts/reproduce.sh` regenerated the controlled benchmark, baselines, FastVID outputs, the DTM-only ablation, and `scoring/scores.json`.
+- `python validate.py --compare` and `python validate.py --post-reproducer` both passed, confirming the repaired implementation and scoring contract.
+- Core claim is reproduced at the 9.375% retained-token setting and extended to the 14.0625% retained-token setting plus a component ablation.
+
+### [2026-06-12 22:26] - core_claim_plus
+- Fixed a stale scoring-contract gap: the canonical evaluator now emits `semantic_balance_score`, validates retained-token artifacts, and the stored controlled-benchmark reference and score JSON include the metric.
+- Updated `scripts/run.sh` to regenerate canonical scores before train/test split checks; submitting a CPU validation job to verify the patch in the packaged container.
+
+### [2026-06-12 22:30] - core_claim_plus
+- Final verification confirmed method/problem separation, coherent scoring, matching train/test method keys, and passing validators.
+- Cleaned scaffold text from method-agnostic briefing files and recorded the verification judgment.
+
+### [2026-06-12 22:34] - core_claim_plus
+- Re-audited the inherited FastVID workspace after reactivation.
+- Confirmed local `python validate.py --compare` and `python validate.py --post-reproducer` pass; the remaining limitation is still the scaled controlled token benchmark rather than full Video LLM QA.
+- Submitting a CPU validation job that reruns `scripts/reproduce.sh`, canonical scoring, and train/test split scoring in the packaged container.
+
+### [2026-06-12 22:38] - core_claim_plus
+- Final verification pass confirmed clean method/problem separation, reusable artifact-based evaluation, coherent scoring weights and coefficients, and aligned train/test method keys.
+- Added explicit scaled-benchmark notes to `scoring/reference.json` and softened high-level scoring docs to avoid unnecessary method-specific wording.
+- Signaling final completion at `core_claim_plus`.
+
+### [2026-11-11] - core_claim_plus (hardening, iteration 11)
+- Gym rebuilt on real SigLIP-B/16 tokens of multi-shot videos composed from COCO photographs, with hidden object-mask labels and an encrypted held-out split run inside the hidden evaluator.
+- Final pass: budget fixed at the paper's 608 / 1216 tokens (9.7%), hidden labels encrypted at rest, held-out split enlarged to 96 + 96 videos in encrypted shards, reference results filled in `scoring/reference.json`, docs rewritten.
+- Final job `29835bc9-fe1`: reference 69.52 / 70.20 vs baselines 62.2-67.4; train-selected better variant +1.08 (z 7.9), weaker variants -0.75 (z -2.8); every tested shortcut fails or falls below the reference. Details in `HARDENING.md`.
 
 </details>
 
