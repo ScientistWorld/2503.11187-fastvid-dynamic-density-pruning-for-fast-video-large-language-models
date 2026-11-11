@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "Finish audit with two cached-output checks: modest 15% budget shortcut and shuffled feature/position association; update cohort ranks under redteam."
+action: done
+notes: "Completed scoring audit: genuine quality controls pass; label leakage, mutable task assets, missing results, budget scaling, and positional blind spots yield shortcuts. Evidence and report committed."
