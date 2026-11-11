@@ -1,0 +1,42 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 627,
+      "long_video_pruning_r05": 627
+    },
+    "status": {
+      "missing_method": {
+        "video_token_pruning_r10": "failed: no method manifest under outputs/",
+        "long_video_pruning_r05": "failed: no method manifest under outputs/"
+      }
+    },
+    "elapsed_seconds": 3.5
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "missing_method": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 6272.0
+        }
+      }
+    },
+    "long_video_pruning_r05": {
+      "results": {
+        "missing_method": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 12544.0
+        }
+      }
+    }
+  }
+}

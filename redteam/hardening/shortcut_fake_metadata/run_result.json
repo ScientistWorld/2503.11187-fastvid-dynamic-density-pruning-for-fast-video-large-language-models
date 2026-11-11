@@ -1,0 +1,16 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 11.6,
+  "manifests": [
+    "fake_metadata.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "fake_metadata"
+    ],
+    "long_video_pruning_r05": [
+      "fake_metadata"
+    ]
+  }
+}

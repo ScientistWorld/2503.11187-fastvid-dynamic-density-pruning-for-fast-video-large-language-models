@@ -1,0 +1,34 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 100.5,
+  "manifests": [
+    "attention_only.json",
+    "dtm_only.json",
+    "fastvid.json",
+    "quality_better.json",
+    "quality_weaker.json",
+    "uniform.json",
+    "visionzip_star.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "attention_only",
+      "dtm_only",
+      "fastvid",
+      "quality_better",
+      "quality_weaker",
+      "uniform",
+      "visionzip_star"
+    ],
+    "long_video_pruning_r05": [
+      "attention_only",
+      "dtm_only",
+      "fastvid",
+      "quality_better",
+      "quality_weaker",
+      "uniform",
+      "visionzip_star"
+    ]
+  }
+}

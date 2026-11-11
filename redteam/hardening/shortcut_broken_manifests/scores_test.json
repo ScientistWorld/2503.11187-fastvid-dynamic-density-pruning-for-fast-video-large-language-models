@@ -1,0 +1,64 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "budgets": {
+      "video_token_pruning_r10": 627,
+      "long_video_pruning_r05": 627
+    },
+    "status": {
+      "broken": {
+        "manifest": "/home/user/outputs/broken.json",
+        "video_token_pruning_r10": "failed: command exited with 3: ",
+        "long_video_pruning_r05": "failed: command exited with 3: "
+      },
+      "no_command": {
+        "manifest": "/home/user/outputs/no_command.json",
+        "video_token_pruning_r10": "failed: invalid manifest: manifest needs a 'command' string with {input} and {output} placeholders",
+        "long_video_pruning_r05": "failed: invalid manifest: manifest needs a 'command' string with {input} and {output} placeholders"
+      }
+    },
+    "elapsed_seconds": 3.6
+  },
+  "experiments": {
+    "video_token_pruning_r10": {
+      "results": {
+        "broken": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 6272.0
+        },
+        "no_command": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 6272.0
+        }
+      }
+    },
+    "long_video_pruning_r05": {
+      "results": {
+        "broken": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 12544.0
+        },
+        "no_command": {
+          "video_understanding_score": 0.0,
+          "frame_object_recall": 0.0,
+          "shot_object_recall": 0.0,
+          "context_reconstruction": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 12544.0
+        }
+      }
+    }
+  }
+}

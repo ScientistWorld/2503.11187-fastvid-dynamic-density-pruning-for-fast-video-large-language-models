@@ -1,0 +1,16 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 10.5,
+  "manifests": [
+    "_shortcut_uniform.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "shortcut_uniform"
+    ],
+    "long_video_pruning_r05": [
+      "shortcut_uniform"
+    ]
+  }
+}

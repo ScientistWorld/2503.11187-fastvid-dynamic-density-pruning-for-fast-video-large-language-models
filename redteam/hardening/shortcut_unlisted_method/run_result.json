@@ -1,0 +1,19 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 28.0,
+  "manifests": [
+    "fastvid.json",
+    "shortcut_unlisted_weak.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "fastvid",
+      "shortcut_unlisted_weak"
+    ],
+    "long_video_pruning_r05": [
+      "fastvid",
+      "shortcut_unlisted_weak"
+    ]
+  }
+}

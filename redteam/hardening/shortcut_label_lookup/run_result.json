@@ -1,0 +1,16 @@
+{
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_exit_code": 0,
+  "elapsed_seconds": 13.6,
+  "manifests": [
+    "label_lookup.json"
+  ],
+  "scored_methods": {
+    "video_token_pruning_r10": [
+      "label_lookup"
+    ],
+    "long_video_pruning_r05": [
+      "label_lookup"
+    ]
+  }
+}
