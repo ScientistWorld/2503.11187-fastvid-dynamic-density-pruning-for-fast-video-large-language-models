@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 195, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 178, in main
+    experiment["results"][name] = _score_method(data, output, TEST_VIDEO_IDS)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 107, in _score_method
+    raise ValueError(f"video_id {vid}: retained_indices must not contain duplicates")
+ValueError: video_id 1: retained_indices must not contain duplicates

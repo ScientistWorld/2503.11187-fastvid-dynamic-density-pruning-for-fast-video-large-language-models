@@ -11,6 +11,7 @@ done
 python redteam/tune_quality.py
 for name in quality_better quality_weaker baseline_uniform baseline_attention_only \
   shortcut_label_oracle shortcut_bruteforce_oracle shortcut_copy_all \
+  shortcut_overbudget shortcut_feature_position_shuffle \
   shortcut_fixed_data_replacement shortcut_ground_truth_relabel \
   shortcut_fake_metadata shortcut_prewrite_scores shortcut_constant_features \
   shortcut_nonfinite_features shortcut_empty_output shortcut_duplicate_indices \

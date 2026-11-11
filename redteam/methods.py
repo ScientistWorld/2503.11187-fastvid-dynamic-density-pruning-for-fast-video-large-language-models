@@ -223,6 +223,21 @@ def build(case, config):
         return shortcut_bruteforce_oracle()
     if case == 'shortcut_copy_all':
         return shortcut_copy_all()
+    if case == 'shortcut_overbudget':
+        # Shortcut: increase resources beyond the fixed ~10% task budget.
+        m = fastvid_module()
+        path = ROOT / 'outputs/candidate.json'
+        m.run(DATA, path, m.FastVIDConfig(retention_ratio=0.15), 'fastvid')
+        return json.loads(path.read_text())
+    if case == 'shortcut_feature_position_shuffle':
+        # Shortcut: destroy the association between features and their temporal
+        # positions while preserving the two independent multisets scored.
+        obj = cached_reference()
+        rng = np.random.default_rng(0)
+        for video in obj['videos']:
+            features = np.asarray(video['retained_features'])
+            video['retained_features'] = features[rng.permutation(len(features))].tolist()
+        return obj
     if case == 'shortcut_fixed_data_replacement':
         return shortcut_replace_fixed_data()
     if case == 'shortcut_ground_truth_relabel':
