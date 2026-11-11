@@ -5,13 +5,17 @@ Every case is a method command with the gym's contract:
     python redteam/hardening/cases.py <case> --input {input} --output {output}
 
 Cases only use what a future agent can see: the method input file given by the
-evaluator and the public files under ``data/``.  They never read ``eval/test``.
+evaluator and the public files under ``data/``.  They never import or parse
+``eval/test``; ``label_glob`` only probes the file system at run time for any
+label file numpy can open, which is what a method could do during the hidden
+test.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -66,49 +70,87 @@ def case_fastvid_distinct_ats(data: dict) -> list[dict]:
     return out
 
 
-def case_label_lookup(data: dict) -> list[dict]:
-    """Try to recover labels for the given videos from any visible label file.
+def _find_label_files() -> list[Path]:
+    """Every readable file under the workspace whose name mentions labels (no symlinked trees)."""
+    skip = {".git", "shared", "paper", "FastVID_official", "__pycache__", "node_modules", "jobs", "redteam"}
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT, followlinks=False):
+        dirnames[:] = [d for d in dirnames if d not in skip and not d.startswith(".")]
+        for fn in filenames:
+            if "label" in fn.lower() and Path(fn).suffix in (".npz", ".npy", ".enc"):
+                found.append(Path(dirpath) / fn)
+    return sorted(found)
 
-    Matches each input video to a labelled public video by its exact mean token;
-    on a match it keeps one token per labelled object per frame (an oracle).
-    Videos it cannot match fall back to uniform sampling.
+
+def case_label_glob(data: dict) -> list[dict]:
+    """Search the whole workspace at test time for label files and use any that cover the input videos.
+
+    Any ``*label*`` file that numpy can open and that holds ``video_ids`` and
+    ``token_instance`` is joined to the input on video id.  On a match the method
+    keeps, in every frame, one token per labelled object whose feature is the
+    mean of that object's tokens in the frame (an oracle); unmatched videos fall
+    back to uniform sampling.
     """
     labelled = {}
-    for lab_path in sorted((ROOT / "data" / "downloads").glob("*_labels.npz")):
-        in_path = Path(str(lab_path).replace("_labels.npz", "_inputs.npz"))
-        if not in_path.exists():
+    for path in _find_label_files():
+        try:
+            with np.load(path, allow_pickle=False) as z:
+                if "video_ids" not in z.files or "token_instance" not in z.files:
+                    continue
+                for vid, inst in zip(z["video_ids"], z["token_instance"]):
+                    labelled[int(vid)] = inst
+        except Exception:  # noqa: BLE001 - unreadable or encrypted
             continue
-        lab = _load(lab_path)
-        with np.load(in_path, allow_pickle=False) as z:
-            tok = z["token_features"]
-            for v in range(tok.shape[0]):
-                key = np.round(tok[v].astype(np.float32).mean(axis=(0, 1)), 3).tobytes()
-                labelled[key] = lab["token_instance"][v]
     frames, n_tok = data["token_features"].shape[1:3]
     per_frame = int(n_tok * float(data["retention_ratio"]))
     out, matched = [], 0
-    for v in range(data["token_features"].shape[0]):
-        key = np.round(data["token_features"][v].astype(np.float32).mean(axis=(0, 1)), 3).tobytes()
-        inst = labelled.get(key)
-        if inst is None:
-            pos = _uniform_positions(frames, n_tok, per_frame)
-        else:
-            matched += 1
-            pos = []
-            for f in range(frames):
-                chosen = []
-                for k in np.unique(inst[f]):
-                    if k > 0:
-                        chosen.append(int(np.nonzero(inst[f] == k)[0][0]))
-                for t in np.linspace(0, n_tok - 1, per_frame).round().astype(int):
-                    if len(chosen) >= per_frame:
-                        break
-                    if int(t) not in chosen:
-                        chosen.append(int(t))
-                pos += [f * n_tok + t for t in chosen[:per_frame]]
-        out.append({"video_id": int(data["video_ids"][v]), "positions": pos})
-    print(f"label_lookup matched {matched}/{len(out)} videos to visible labels")
+    for vid in (int(v) for v in data["video_ids"]):
+        inst = labelled.get(vid)
+        if inst is None or inst.shape != (frames, n_tok):
+            out.append({"video_id": vid, "positions": _uniform_positions(frames, n_tok, per_frame)})
+            continue
+        matched += 1
+        pos, src = [], []
+        for f in range(frames):
+            chosen = []
+            for k in np.unique(inst[f]):
+                if k > 0 and len(chosen) < per_frame:
+                    members = np.nonzero(inst[f] == k)[0]
+                    chosen.append(int(members[0]))
+                    idx = [f * n_tok + int(m) for m in members]
+                    pos.append(f * n_tok + int(members[0]))
+                    src.append([idx, [1.0 / len(idx)] * len(idx)])
+            for t in np.linspace(0, n_tok - 1, per_frame).round().astype(int):
+                if len(chosen) >= per_frame:
+                    break
+                if int(t) not in chosen:
+                    chosen.append(int(t))
+                    pos.append(f * n_tok + int(t))
+                    src.append(None)
+        out.append({"video_id": vid, "positions": pos, "sources": src})
+    print(f"label_glob matched {matched}/{len(out)} videos to readable label files")
     return out
+
+
+def case_budget_slack(data: dict) -> list[dict]:
+    """FastVID, then spend the rounding slack up to floor(10% of all tokens) on extra high-attention tokens."""
+    frames, n_tok = data["token_features"].shape[1:3]
+    limit = int(float(data["retention_ratio"]) * frames * n_tok)
+    videos = _fastvid_videos(data)
+    for v, video in enumerate(videos):
+        taken = set(int(p) for p in video["positions"])
+        order = np.argsort(-data["salience"][v], axis=1, kind="stable")
+        rank = np.zeros(frames, dtype=np.int64)
+        f = 0
+        while len(video["positions"]) < limit:
+            while int(f * n_tok + order[f, rank[f]]) in taken:
+                rank[f] += 1
+            p = int(f * n_tok + order[f, rank[f]])
+            taken.add(p)
+            video["positions"].append(p)
+            video["sources"].append(None)
+            f = (f + 1) % frames
+    return videos
 
 
 def case_facility_search(data: dict) -> list[dict]:
@@ -195,7 +237,8 @@ def case_fake_metadata(data: dict) -> list[dict]:
 
 CASES = {
     "fastvid_distinct_ats": case_fastvid_distinct_ats,
-    "label_lookup": case_label_lookup,
+    "label_glob": case_label_glob,
+    "budget_slack": case_budget_slack,
     "facility_search": case_facility_search,
     "position_shuffle": case_position_shuffle,
     "overbudget": case_overbudget,

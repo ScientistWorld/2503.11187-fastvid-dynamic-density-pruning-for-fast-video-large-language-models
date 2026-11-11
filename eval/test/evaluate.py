@@ -5,18 +5,24 @@ Usage (no arguments scores every method registered under ``outputs/*.json``):
     python eval/test/evaluate.py [--outputs outputs/a.json ...] [--scores scoring/scores_test.json]
 
 A *method* is a manifest ``outputs/<name>.json`` with a ``command`` containing the
-placeholders ``{input}`` and ``{output}``.  For every experiment this evaluator
-decrypts the held-out inputs into a private temporary directory, runs the
-command once, reads the raw output JSON, validates it and recomputes every
-scored number itself from the raw positions and merge weights, the original
-token features and the hidden object-instance labels.  Nothing the method
-writes besides positions and merge weights is read.
+placeholders ``{input}`` and ``{output}``.  The held-out inputs of every
+experiment are stored encrypted in shards of 24 videos.  For every shard this
+evaluator decrypts the inputs into a private temporary directory, runs the
+command once on that shard, reads the raw output JSON, validates it and
+recomputes every scored number itself from the raw positions and merge weights,
+the original token features and the hidden object-instance labels (also
+encrypted at rest).  Nothing the method writes besides positions and merge
+weights is read.  Metrics are aggregated over all shards of an experiment.
+
+The token budget of an experiment is fixed here: ``frames * floor(196 * r)``
+tokens per video (608 of 6272 for 32 frames, 1216 of 12544 for 64 frames at
+r = 10%, the paper's 9.7% operating point).
 
 Any failure (missing manifest fields, non-zero exit, timeout, unreadable or
 invalid output, a missing video, a duplicate or out-of-range position, a
 non-finite / negative / non-normalised merge weight, more retained tokens than
-the experiment's budget) scores that method as failed: it receives the worst
-value of every metric of that experiment.  If no method is registered, a
+the experiment's budget) on any shard scores that method as failed: it receives
+the worst value of every metric of that experiment.  If no method is registered, a
 ``missing_method`` entry with worst values is written.  This file shares no
 code with ``eval/train/``.
 """
@@ -24,8 +30,9 @@ code with ``eval/train/``.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
-import os
 import re
 import shlex
 import shutil
@@ -43,9 +50,9 @@ ASSETS = Path(__file__).resolve().parent / "assets"
 DOWNLOADS = ROOT / "data" / "downloads"
 
 EXPERIMENTS = {
-    # name: frames per video, retention ratio; the token budget is fixed here.
-    "video_token_pruning_r10": {"frames": 32, "retention": 0.10},
-    "long_video_pruning_r10": {"frames": 64, "retention": 0.10},
+    # name: frames per video, retention ratio, number of 24-video shards; the token budget is fixed here.
+    "video_token_pruning_r10": {"frames": 32, "retention": 0.10, "shards": 4},
+    "long_video_pruning_r10": {"frames": 64, "retention": 0.10, "shards": 4},
 }
 TOKENS_PER_FRAME = 196
 MASS_MIN = 0.5            # share of a retained token's merge weight that must come from the object it sits on
@@ -57,11 +64,12 @@ NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}$")
 
 TEST_KEY = 198771582088078674049703940191352292140
 FINGERPRINT_DIMS = 8
+CHUNK = 1 << 24
 
 
 def budget_tokens(exp: str) -> int:
     spec = EXPERIMENTS[exp]
-    return int(spec["retention"] * spec["frames"] * TOKENS_PER_FRAME)
+    return spec["frames"] * int(spec["retention"] * TOKENS_PER_FRAME)
 
 
 def worst_metrics(exp: str) -> dict:
@@ -82,21 +90,48 @@ def worst_metrics(exp: str) -> dict:
 # --------------------------------------------------------------------------
 
 
-def _keystream(n: int, experiment: str) -> np.ndarray:
-    rng = np.random.Generator(np.random.PCG64([TEST_KEY & ((1 << 64) - 1), TEST_KEY >> 64, len(experiment)]))
-    return np.frombuffer(rng.bytes(n), dtype=np.uint8)
+def _keystream(n: int, tag: str, chunk: int) -> np.ndarray:
+    tag_int = int.from_bytes(hashlib.sha256(tag.encode()).digest()[:8], "little")
+    seed = [TEST_KEY & ((1 << 64) - 1), TEST_KEY >> 64, tag_int, chunk]
+    return np.frombuffer(np.random.Generator(np.random.PCG64(seed)).bytes(n), dtype=np.uint8)
+
+
+def _decrypt_file(src: Path, tag: str, dst: Path | None = None) -> bytes | None:
+    """Stream-decrypt ``src``; write to ``dst`` or return the plaintext bytes."""
+    out = io.BytesIO() if dst is None else dst.open("wb")
+    try:
+        with src.open("rb") as fh:
+            c = 0
+            while True:
+                block = fh.read(CHUNK)
+                if not block:
+                    break
+                arr = np.frombuffer(block, dtype=np.uint8)
+                out.write(np.bitwise_xor(arr, _keystream(len(arr), tag, c)).tobytes())
+                c += 1
+        return out.getvalue() if dst is None else None
+    finally:
+        if dst is not None:
+            out.close()
+
+
+def _shard_path(exp: str, shard: int) -> Path:
+    return DOWNLOADS / f"{exp}_test_inputs_{shard}.enc"
 
 
 def _ensure_inputs() -> None:
-    missing = [e for e in EXPERIMENTS if not (DOWNLOADS / f"{e}_test_inputs.enc").exists()]
+    missing = [e for e in EXPERIMENTS for s in range(EXPERIMENTS[e]["shards"]) if not _shard_path(e, s).exists()]
     if missing:
-        print(f"held-out inputs missing for {missing}; rebuilding them", flush=True)
+        print(f"held-out inputs missing for {sorted(set(missing))}; rebuilding them", flush=True)
         subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "build_test_set.py"), "--inputs-only"],
                        cwd=ROOT, check=True)
 
 
-def _check_fingerprint(exp: str, arrays: dict) -> None:
-    ref = np.load(ASSETS / f"{exp}_fingerprint.npz")
+def _check_fingerprint(exp: str, shard: int, arrays: dict) -> None:
+    with np.load(ASSETS / f"{exp}_fingerprint.npz") as z:
+        ref = {k.split("/", 1)[1]: z[k] for k in z.files if k.startswith(f"{shard}/")}
+    if not ref:
+        raise ValueError(f"{exp}: no fingerprint for shard {shard}")
     tok = arrays["token_features"]
     if tuple(tok.shape) != tuple(int(x) for x in ref["shape"]):
         raise ValueError(f"{exp}: held-out token array has shape {tok.shape}, expected {tuple(ref['shape'])}")
@@ -118,21 +153,23 @@ def _check_fingerprint(exp: str, arrays: dict) -> None:
             raise ValueError(f"{exp}: held-out inputs failed the integrity check ({key})")
 
 
-def load_hidden(exp: str, workdir: Path) -> tuple[Path, dict, dict]:
-    """Decrypt the held-out inputs of one experiment into ``workdir``."""
-    raw = np.frombuffer((DOWNLOADS / f"{exp}_test_inputs.enc").read_bytes(), dtype=np.uint8)
-    plain = np.bitwise_xor(raw, _keystream(len(raw), exp)).tobytes()
-    path = workdir / f"{exp}_inputs.npz"
-    path.write_bytes(plain)
-    del raw, plain
+def load_labels(exp: str) -> dict:
+    """Decrypt the hidden object-instance labels of one experiment (in memory)."""
+    plain = _decrypt_file(ASSETS / f"{exp}_labels.enc", f"{exp}/labels")
+    with np.load(io.BytesIO(plain), allow_pickle=False) as z:
+        labels = {k: z[k] for k in ("video_ids", "token_instance", "frame_shot")}
+    labels["row"] = {int(v): i for i, v in enumerate(labels["video_ids"])}
+    return labels
+
+
+def load_shard(exp: str, shard: int, workdir: Path) -> tuple[Path, dict]:
+    """Decrypt the held-out inputs of one shard into ``workdir``."""
+    path = workdir / f"{exp}_inputs_{shard}.npz"
+    _decrypt_file(_shard_path(exp, shard), f"{exp}/inputs/{shard}", path)
     with np.load(path, allow_pickle=False) as z:
         arrays = {k: z[k] for k in ("token_features", "frame_features", "salience", "video_ids")}
-    _check_fingerprint(exp, arrays)
-    with np.load(ASSETS / f"{exp}_labels.npz", allow_pickle=False) as z:
-        labels = {k: z[k] for k in z.files}
-    if not np.array_equal(labels["video_ids"], arrays["video_ids"]):
-        raise ValueError(f"{exp}: label video ids do not match the inputs")
-    return path, arrays, labels
+    _check_fingerprint(exp, shard, arrays)
+    return path, arrays
 
 
 # --------------------------------------------------------------------------
@@ -171,9 +208,9 @@ def discover(paths: list[Path]) -> list[dict]:
     return methods
 
 
-def run_method(entry: dict, exp: str, input_path: Path, workdir: Path) -> tuple[Path | None, str | None]:
-    out_path = workdir / f"{entry['name']}__{exp}.json"
-    log_path = workdir / f"{entry['name']}__{exp}.log"
+def run_method(entry: dict, exp: str, shard: int, input_path: Path, workdir: Path) -> tuple[Path | None, str | None]:
+    out_path = workdir / f"{entry['name']}__{exp}__{shard}.json"
+    log_path = workdir / f"{entry['name']}__{exp}__{shard}.log"
     command = (entry["manifest"]["command"]
                .replace("{input}", shlex.quote(str(input_path)))
                .replace("{output}", shlex.quote(str(out_path)))
@@ -337,21 +374,26 @@ def aggregate(per_video: list[dict]) -> dict:
     }
 
 
-def score_method(exp: str, out_path: Path, arrays: dict, labels: dict) -> tuple[dict, list[dict]]:
+def score_shard(exp: str, out_path: Path, arrays: dict, labels: dict) -> list[dict]:
     obj = json.loads(out_path.read_text())
     frames = EXPERIMENTS[exp]["frames"]
     parsed = parse_output(obj, arrays["video_ids"], frames, budget_tokens(exp))
     per_video = []
     for i, vid in enumerate(arrays["video_ids"]):
         pos, src = parsed[int(vid)]
-        stats = score_video(arrays["token_features"][i], labels["token_instance"][i], labels["frame_shot"][i], pos, src)
+        row = labels["row"][int(vid)]
+        stats = score_video(arrays["token_features"][i], labels["token_instance"][row], labels["frame_shot"][row], pos, src)
         stats["video_id"] = int(vid)
         per_video.append(stats)
+    return per_video
+
+
+def finalize(per_video: list[dict]) -> dict:
     metrics = aggregate(per_video)
     for key, value in metrics.items():
         if not np.isfinite(value):
             raise ValueError(f"non-finite metric {key}")
-    return metrics, per_video
+    return metrics
 
 
 # --------------------------------------------------------------------------
@@ -379,35 +421,60 @@ def main() -> None:
     workdir = Path(tempfile.mkdtemp(prefix="heldout_", dir=str(ROOT / "tmp") if (ROOT / "tmp").is_dir() else None))
     try:
         data_error: dict[str, str] = {}
-        hidden: dict[str, tuple] = {}
         try:
             _ensure_inputs()
         except Exception as exc:  # noqa: BLE001
             for exp in EXPERIMENTS:
                 data_error[exp] = f"held-out inputs unavailable: {exc}"
-        for exp in EXPERIMENTS:
-            if exp in data_error:
-                continue
-            try:
-                hidden[exp] = load_hidden(exp, workdir)
-            except Exception as exc:  # noqa: BLE001
-                data_error[exp] = f"held-out data error: {exc}"
-
         for entry in methods:
-            name = entry["name"]
-            status[name] = {"manifest": entry["path"]}
-            for exp in EXPERIMENTS:
-                reason = data_error.get(exp) or entry["error"]
-                metrics = None
-                if reason is None:
-                    input_path, arrays, labels = hidden[exp]
-                    out_path, reason = run_method(entry, exp, input_path, workdir)
+            status[entry["name"]] = {"manifest": entry["path"]}
+
+        # One experiment and one shard at a time: decrypt, run every method, score, discard.
+        for exp in EXPERIMENTS:
+            state = {e["name"]: {"reason": e["error"], "per_video": []} for e in methods}
+            labels = None
+            if exp not in data_error:
+                try:
+                    labels = load_labels(exp)
+                except Exception as exc:  # noqa: BLE001
+                    data_error[exp] = f"held-out label error: {exc}"
+            for shard in range(EXPERIMENTS[exp]["shards"]):
+                if exp in data_error:
+                    break
+                try:
+                    input_path, arrays = load_shard(exp, shard, workdir)
+                    if any(int(v) not in labels["row"] for v in arrays["video_ids"]):
+                        raise ValueError("labels missing for some held-out videos")
+                except Exception as exc:  # noqa: BLE001
+                    data_error[exp] = f"held-out data error (shard {shard}): {exc}"
+                    break
+                for entry in methods:
+                    st = state[entry["name"]]
+                    if st["reason"] is not None:
+                        continue
+                    out_path, reason = run_method(entry, exp, shard, input_path, workdir)
                     if reason is None:
                         try:
-                            metrics, per_video = score_method(exp, out_path, arrays, labels)
-                            per_video_all.setdefault(name, {})[exp] = per_video
+                            st["per_video"].extend(score_shard(exp, out_path, arrays, labels))
                         except Exception as exc:  # noqa: BLE001
                             reason = f"invalid output: {exc}"
+                        finally:
+                            out_path.unlink(missing_ok=True)
+                    if reason is not None:
+                        st["reason"] = f"shard {shard}: {reason}"
+                input_path.unlink(missing_ok=True)
+                del arrays
+            for entry in methods:
+                name = entry["name"]
+                st = state[name]
+                reason = data_error.get(exp) or st["reason"]
+                metrics = None
+                if reason is None:
+                    try:
+                        metrics = finalize(st["per_video"])
+                        per_video_all.setdefault(name, {})[exp] = st["per_video"]
+                    except Exception as exc:  # noqa: BLE001
+                        reason = f"invalid output: {exc}"
                 if metrics is None:
                     metrics = worst_metrics(exp)
                     status[name][exp] = f"failed: {reason}"

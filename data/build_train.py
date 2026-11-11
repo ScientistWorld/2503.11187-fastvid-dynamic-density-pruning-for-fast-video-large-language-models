@@ -52,7 +52,7 @@ def main() -> None:
         inputs, labels = build_split(coco, encoder, rng, pool, used, n, spec["frames"], spec["shots"],
                                      video_ids=list(range(n)))
         inputs["retention_ratio"] = np.asarray(spec["retention"], dtype=np.float64)
-        inputs["budget_tokens"] = np.asarray(int(spec["retention"] * spec["frames"] * 196), dtype=np.int64)
+        inputs["budget_tokens"] = np.asarray(spec["frames"] * int(spec["retention"] * 196), dtype=np.int64)
         inputs["experiment"] = np.asarray(name)
         in_path, lab_path = targets[name]
         in_path.parent.mkdir(parents=True, exist_ok=True)

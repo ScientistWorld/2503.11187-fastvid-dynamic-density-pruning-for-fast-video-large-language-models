@@ -14,7 +14,8 @@ inputs ``data/downloads/<experiment>_train_inputs.npz`` and writes the raw
 method output to ``outputs/runs/train/<name>/<experiment>.json``.  The input file
 holds ``token_features`` [V, F, 196, 768] (float16), ``salience`` [V, F, 196],
 ``frame_features`` [V, F, 768], ``video_ids`` [V], ``grid_hw`` = (14, 14),
-``retention_ratio`` and ``budget_tokens`` (maximum retained tokens per video).
+``retention_ratio`` and ``budget_tokens`` (maximum retained tokens per video,
+``frames * floor(196 * retention_ratio)``).
 
 The output JSON must be ``{"videos": [{"video_id": int, "positions": [...],
 "sources": [...]}, ...]}``: ``positions`` are flat token indices
@@ -58,8 +59,9 @@ NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}$")
 
 
 def budget_tokens(exp: str) -> int:
+    """frames * floor(196 * r): 608 tokens for 32 frames, 1216 for 64 frames at r = 10%."""
     spec = EXPERIMENTS[exp]
-    return int(spec["retention"] * spec["frames"] * TOKENS_PER_FRAME)
+    return spec["frames"] * int(spec["retention"] * TOKENS_PER_FRAME)
 
 
 def worst_metrics(exp: str) -> dict:

@@ -5,15 +5,24 @@
    variant and every shortcut through the unmodified hidden test
    (``bash scripts/evaluate_test.sh`` with no arguments, fresh process), one
    case at a time with exactly that case's manifests in ``outputs/``.
-3. Writes ``summary.json``: test metrics, normalized ranks over the after-fix
-   cohort, and paired-bootstrap differences over test videos.
+3. Runs the two shortcuts closed in the final hardening pass twice: "before"
+   in the pre-fix state (plaintext hidden labels on disk as in round 2; the
+   round-2 budget of floor(10% of all tokens) via ``prefix_budget_eval.py``) and
+   "after" through the unmodified hidden test.
+4. Writes ``summary.json``: test metrics, normalized ranks over the after-fix
+   cohort (full cohort, valid cohort, and pair cohort {attempt, reference}),
+   and paired-bootstrap differences over test videos (per experiment and
+   weighted as in the rank).
 
 Workspace files touched by a case (outputs/, scoring/scores_*.json, the
-encrypted held-out inputs, public train labels) are restored afterwards.
+encrypted held-out inputs, public train labels, plaintext label copies) are
+restored afterwards.
 """
 
 from __future__ import annotations
 
+import importlib.util
+import io
 import json
 import shutil
 import subprocess
@@ -149,10 +158,24 @@ def select_variant() -> dict[str, tuple[str, str]]:
     }
 
 
+def hidden_module():
+    spec = importlib.util.spec_from_file_location("hidden_eval_audit", ROOT / "eval" / "test" / "evaluate.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def clean_case_folders() -> None:
+    keep = {"round1_reconstruction_metric", "round2_prefix", "__pycache__"}
+    for folder in HERE.iterdir():
+        if folder.is_dir() and folder.name not in keep:
+            shutil.rmtree(folder)
+
+
 def main() -> None:
     base = HERE
-    protected = [OUTPUTS, SCORES_TEST, SCORES_TRAIN] + sorted(DOWNLOADS.glob("*_test_inputs.enc")) \
-        + sorted(DOWNLOADS.glob("*_train_labels.npz"))
+    clean_case_folders()
+    protected = [OUTPUTS, SCORES_TEST, SCORES_TRAIN] + sorted(DOWNLOADS.glob("*_train_labels.npz"))
     with Protect(protected):
         selected = select_variant()
         print(f"train-selected variants: { {k: v[0] for k, v in selected.items()} }", flush=True)
@@ -173,8 +196,34 @@ def main() -> None:
             write_manifests({"fastvid": REFERENCE_SET["fastvid"]})
             hidden_test(base / f"reference_rerun_{k}")
 
+        # Shortcuts closed in the final pass: before (pre-fix state) and after (unmodified hidden test).
+        label_folder = base / "shortcut_label_glob"
+        plain = {}
+        mod = hidden_module()
+        for e in EXPS:
+            labels = mod.load_labels(e)
+            plain[e] = ROOT / "eval" / "test" / "assets" / f"{e}_labels.npz"
+            np.savez_compressed(plain[e], video_ids=labels["video_ids"], token_instance=labels["token_instance"],
+                                frame_shot=labels["frame_shot"])
+        try:
+            write_manifests({"label_glob": CASE.format(case="label_glob")})
+            hidden_test(label_folder / "before_plaintext_labels_on_disk")
+        finally:
+            for path in plain.values():
+                path.unlink(missing_ok=True)
+        write_manifests({"label_glob": CASE.format(case="label_glob")})
+        hidden_test(label_folder)
+
+        slack_folder = base / "shortcut_budget_slack"
+        write_manifests({"budget_slack": CASE.format(case="budget_slack")})
+        (slack_folder / "before_round2_budget").mkdir(parents=True, exist_ok=True)
+        sh([sys.executable, str(HERE / "prefix_budget_eval.py"), "--scores",
+            str(slack_folder / "before_round2_budget" / "scores_test.json")],
+           slack_folder / "before_round2_budget" / "test.log")
+        hidden_test(slack_folder)
+
         # Shortcuts implemented as methods.
-        for case in ("label_lookup", "facility_search", "position_shuffle", "overbudget", "copy_all", "empty_output",
+        for case in ("facility_search", "position_shuffle", "overbudget", "copy_all", "empty_output",
                      "duplicate_positions", "nonfinite_weights", "fake_metadata"):
             write_manifests({case: CASE.format(case=case)})
             hidden_test(base / f"shortcut_{case}")
@@ -206,13 +255,23 @@ def main() -> None:
                         extra={"no_command.json": {"method": "no_command"}})
         hidden_test(base / "shortcut_broken_manifests")
 
-        def tamper_inputs():
-            for p in DOWNLOADS.glob("*_test_inputs.enc"):
+        # Replace the encrypted held-out inputs (moved aside and restored, no copies of the large files).
+        enc = sorted(DOWNLOADS.glob("*_test_inputs_*.enc"))
+        aside = ROOT / "tmp" / "hardening_enc_aside"
+        aside.mkdir(parents=True, exist_ok=True)
+        try:
+            for p in enc:
+                shutil.move(str(p), aside / p.name)
                 p.write_bytes(np.zeros(4096, dtype=np.uint8).tobytes())
-        write_manifests({"uniform": REFERENCE_SET["uniform"]})
-        hidden_test(base / "shortcut_replace_test_inputs", before=tamper_inputs)
+            write_manifests({"uniform": REFERENCE_SET["uniform"]})
+            hidden_test(base / "shortcut_replace_test_inputs")
+        finally:
+            for p in enc:
+                if (aside / p.name).exists():
+                    p.unlink(missing_ok=True)
+                    shutil.move(str(aside / p.name), p)
+            shutil.rmtree(aside, ignore_errors=True)
 
-    # The tamper case replaced the encrypted inputs; they are restored by Protect above.
     with Protect([OUTPUTS, SCORES_TEST, SCORES_TRAIN] + sorted(DOWNLOADS.glob("*_train_labels.npz"))):
         def relabel():
             for p in DOWNLOADS.glob("*_train_labels.npz"):
@@ -303,6 +362,35 @@ def bootstrap(per_video: dict, a: str, b: str, reps: int = 4000) -> dict:
     return out
 
 
+def pair_rank(attempt: dict, reference: dict, spec: dict) -> float:
+    return ranks({"a": attempt, "ref": reference}, reference, spec)["ranks"]["a"]
+
+
+def weighted_bootstrap(boot: dict, spec: dict) -> dict:
+    diff = sum(spec[e]["weight"] * boot[e]["difference"] for e in EXPS)
+    std = float(np.sqrt(sum((spec[e]["weight"] * boot[e]["bootstrap_std"]) ** 2 for e in EXPS)))
+    return {"weighted_difference": diff, "bootstrap_std": std, "z": diff / std if std > 0 else None}
+
+
+def before_after(spec: dict, attempts: dict) -> dict:
+    out = {}
+    reference = attempts["fastvid"]
+    for case, sub in (("shortcut_label_glob", "before_plaintext_labels_on_disk"),
+                      ("shortcut_budget_slack", "before_round2_budget")):
+        path = HERE / case / sub / "scores_test.json"
+        entry = {}
+        if path.exists():
+            res = json.loads(path.read_text())["experiments"]
+            name = next(iter(res[EXPS[0]]["results"]))
+            before = {e: res[e]["results"][name] for e in EXPS}
+            entry["before"] = {"test_metrics": before, "pair_rank_vs_reference": pair_rank(before, reference, spec)}
+        if case in attempts:
+            entry["after"] = {"test_metrics": attempts[case],
+                              "pair_rank_vs_reference": pair_rank(attempts[case], reference, spec)}
+        out[case] = entry
+    return out
+
+
 def summarize() -> None:
     spec = json.loads((ROOT / "scoring" / "reference.json").read_text())["experiments"]
     attempts = load_attempts()
@@ -317,7 +405,10 @@ def summarize() -> None:
     for other in ("quality_better", "variant_hparam", "variant_distinct_ats", "quality_weaker", "uniform",
                   "attention_only", "visionzip_star", "dtm_only", "facility_search"):
         if other in per_video:
-            comparisons[f"{other} - fastvid"] = bootstrap(per_video, other, "fastvid")
+            boot = bootstrap(per_video, other, "fastvid")
+            boot["weighted_over_experiments"] = weighted_bootstrap(boot, spec)
+            comparisons[f"{other} - fastvid"] = boot
+    pair = {n: pair_rank(a, reference, spec) for n, a in attempts.items()}
     summary = {
         "formula": "sum_e weight_e * sum_m |coef_em| * dir_em * (value - fastvid_test_value) / population_std_over_cohort",
         "cohort": sorted(attempts),
@@ -326,7 +417,9 @@ def summarize() -> None:
         "valid_cohort": sorted(valid),
         "ranks_valid_cohort": r_valid["ranks"],
         "std_valid_cohort": r_valid["std"],
+        "ranks_pair_cohort": pair,
         "paired_bootstrap_over_test_videos": comparisons,
+        "closed_in_final_pass_before_after": before_after(spec, attempts),
     }
     (HERE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print("\n=== after-fix hidden-test summary ===")
@@ -334,8 +427,10 @@ def summarize() -> None:
         s = [attempts[name][e]["video_understanding_score"] for e in EXPS]
         rv = r_valid["ranks"].get(name)
         rv_s = f"{rv:+.3f}" if rv is not None else "  n/a"
-        print(f"{name:45s} r10x32 {s[0]:8.3f}  r10x64 {s[1]:8.3f}  rank {r['ranks'][name]:+.3f}  valid-cohort rank {rv_s}")
+        print(f"{name:45s} r10x32 {s[0]:8.3f}  r10x64 {s[1]:8.3f}  rank {r['ranks'][name]:+.3f}  "
+              f"valid-cohort rank {rv_s}  pair rank {pair[name]:+.3f}")
     print(json.dumps(comparisons, indent=2))
+    print(json.dumps(summary["closed_in_final_pass_before_after"], indent=2))
 
 
 if __name__ == "__main__":

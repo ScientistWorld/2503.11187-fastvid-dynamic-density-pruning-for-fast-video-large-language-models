@@ -1,8 +1,8 @@
 {
   "experiments": {
     "video_token_pruning_r10": {
-      "description": "Inference-time video-token pruning on 32-frame multi-shot videos (196 SigLIP-B/16 tokens per frame, the LLaVA-OneVision layout) at the paper's headline operating point: at most 10% of the 6272 video tokens (627) may be kept. Retained tokens are judged by whether every visible object stays grounded at its frames and shot, and whether its appearance survives in the retained features.",
-      "notes": "Scaled setting. The paper measures video-QA accuracy of LLaVA-OneVision-7B on MVBench/LongVideoBench/MLVU/VideoMME (FastVID 58.1 vs 59.3 unpruned at 9.7% tokens, see _paper_reported). Here the frozen downstream consumer is replaced by object-grounding and object-appearance measures computed from COCO instance masks on real SigLIP tokens of composed multi-shot videos; values are not on the paper's scale. Results below are the reference runs on the held-out split.",
+      "description": "Inference-time video-token pruning on 32-frame multi-shot videos (196 SigLIP-B/16 tokens per frame, the LLaVA-OneVision layout) at the paper's headline operating point: at most 608 of the 6272 video tokens (32 x floor(196 x 10%), 9.7%, the paper's Table 5 token count) may be kept. Retained tokens are judged by whether every visible object stays grounded at its frames and shot, and whether its appearance survives in the retained features.",
+      "notes": "Scaled setting. The paper measures video-QA accuracy of LLaVA-OneVision-7B on MVBench/LongVideoBench/MLVU/VideoMME (FastVID 58.1 vs 59.3 unpruned at 608 tokens = 9.7%, see _paper_reported). Here the frozen downstream consumer is replaced by object-grounding and object-appearance measures computed from COCO instance masks on real SigLIP tokens of composed multi-shot videos; values are not on the paper's scale. Results below are the reference runs on the held-out split (96 videos).",
       "weight": 0.6,
       "primary_metric": "video_understanding_score",
       "metrics": {
@@ -34,19 +34,19 @@
         "retained_token_ratio": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Percentage of video tokens retained. Constraint, enforced: more than 10% (627 tokens) fails the run. Reported, not ranked."
+          "description": "Percentage of video tokens retained. Constraint, enforced: more than 608 tokens per video fails the run. Reported, not ranked."
         },
         "avg_retained_tokens": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Average retained tokens per video (budget 627). Reported, not ranked."
+          "description": "Average retained tokens per video (budget 608). Reported, not ranked."
         }
       },
       "results": {}
     },
     "long_video_pruning_r10": {
-      "description": "Longer videos: 64-frame multi-shot videos (6-14 shots) at the paper's LLaVA-Video operating point, at most 10% of the 12544 video tokens (1254). The paper reports its query-agnostic pruning loses the most accuracy on longer videos (Table 2, Appendix C.2).",
-      "notes": "Scaled setting, same measurement as video_token_pruning_r10; not on the paper's scale (paper: LLaVA-Video-7B, 64 frames, 9.5% tokens keeps 94.7% of accuracy, see _paper_reported). Results below are the reference runs on the held-out split.",
+      "description": "Longer videos: 64-frame multi-shot videos (6-14 shots) at the paper's 10% operating point, at most 1216 of the 12544 video tokens (64 x floor(196 x 10%), 9.7%). The paper reports its query-agnostic pruning loses the most accuracy on longer videos (Table 2, Appendix C.2).",
+      "notes": "Scaled setting, same measurement as video_token_pruning_r10; not on the paper's scale (paper: LLaVA-Video-7B, 64 frames, 9.5% tokens keeps 94.7% of accuracy, see _paper_reported). Results below are the reference runs on the held-out split (96 videos).",
       "weight": 0.4,
       "primary_metric": "video_understanding_score",
       "metrics": {
@@ -78,12 +78,12 @@
         "retained_token_ratio": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Percentage of video tokens retained. Constraint, enforced: more than 10% (1254 tokens) fails the run. Reported, not ranked."
+          "description": "Percentage of video tokens retained. Constraint, enforced: more than 1216 tokens per video fails the run. Reported, not ranked."
         },
         "avg_retained_tokens": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Average retained tokens per video (budget 1254). Reported, not ranked."
+          "description": "Average retained tokens per video (budget 1216). Reported, not ranked."
         }
       },
       "results": {}
