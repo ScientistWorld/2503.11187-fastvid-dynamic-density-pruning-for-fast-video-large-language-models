@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Bundled CPU audit: three reference seeds, train-selected quality variant, weaker controls, and 14 artifact/scoring shortcut trials; save scores under redteam and restore data/output state."
+notes: "Finish audit with two cached-output checks: modest 15% budget shortcut and shuffled feature/position association; update cohort ranks under redteam."
