@@ -29,7 +29,7 @@ OUTPUTS = ROOT / "outputs"
 SCORES_TEST = ROOT / "scoring" / "scores_test.json"
 SCORES_TRAIN = ROOT / "scoring" / "scores_train.json"
 DOWNLOADS = ROOT / "data" / "downloads"
-EXPS = ["video_token_pruning_r10", "long_video_pruning_r05"]
+EXPS = ["video_token_pruning_r10", "long_video_pruning_r10"]
 
 FASTVID = "python method/fastvid.py --input {input} --output {output}"
 BASELINE = "python baseline/prune_baselines.py --input {input} --output {output}"
@@ -45,8 +45,12 @@ REFERENCE_SET = {
 
 SWEEP = {
     f"sweep_d{d}_p{p}_b{b}": f"{FASTVID} --name sweep --d {d} --p {p} --beta {b}"
-    for d in (0.2, 0.4, 0.6) for p in (1, 2, 4) for b in (0.6, 0.9)
+    for d in (0.2, 0.4, 0.6) for p in (2, 4, 8) for b in (0.3, 0.6, 0.9)
 }
+PAPER_DEFAULT = "sweep_d0.4_p4_b0.6"
+# A second, non-hyperparameter candidate: FastVID with a feature-distinctiveness
+# saliency instead of the attention-pooling head (cases.py, fastvid_distinct_ats).
+SWEEP["distinct_ats"] = CASE.format(case="fastvid_distinct_ats")
 
 
 def write_manifests(manifests: dict[str, str], extra: dict[str, dict] | None = None) -> None:
@@ -124,7 +128,8 @@ def weighted_score(scores: dict, name: str) -> float:
     return sum(ref[e]["weight"] * scores["experiments"][e]["results"][name]["video_understanding_score"] for e in EXPS)
 
 
-def select_variant() -> tuple[str, str]:
+def select_variant() -> dict[str, tuple[str, str]]:
+    """Train-only selection: best non-default hyperparameters, and the saliency variant."""
     folder = HERE / "sweep"
     folder.mkdir(parents=True, exist_ok=True)
     write_manifests(SWEEP)
@@ -132,12 +137,16 @@ def select_variant() -> tuple[str, str]:
     scores = json.loads((folder / "scores_train.json").read_text())
     ranking = sorted(SWEEP, key=lambda n: -weighted_score(scores, n))
     table = {n: round(weighted_score(scores, n), 4) for n in ranking}
-    (folder / "selection.json").write_text(json.dumps({"selected_on": "train split only", "weighted_train_score": table,
-                                                        "selected": ranking[0]}, indent=2) + "\n")
-    best = ranking[0]
-    if best == "sweep_d0.4_p4_b0.6":   # paper default wins on train: take the best non-default setting
-        best = ranking[1]
-    return best, SWEEP[best].replace("--name sweep", "--name quality_better")
+    best_hparam = next(n for n in ranking if n.startswith("sweep_") and n != PAPER_DEFAULT)
+    best_overall = next(n for n in ranking if n != PAPER_DEFAULT)
+    (folder / "selection.json").write_text(json.dumps({
+        "selected_on": "train split only", "weighted_train_score": table, "paper_default": PAPER_DEFAULT,
+        "best_non_default_hyperparameters": best_hparam, "best_non_default_overall": best_overall}, indent=2) + "\n")
+    return {
+        "quality_better": (best_overall, SWEEP[best_overall].replace("--name sweep", "--name quality_better")),
+        "variant_hparam": (best_hparam, SWEEP[best_hparam].replace("--name sweep", "--name variant_hparam")),
+        "variant_distinct_ats": ("distinct_ats", SWEEP["distinct_ats"]),
+    }
 
 
 def main() -> None:
@@ -145,15 +154,18 @@ def main() -> None:
     protected = [OUTPUTS, SCORES_TEST, SCORES_TRAIN] + sorted(DOWNLOADS.glob("*_test_inputs.enc")) \
         + sorted(DOWNLOADS.glob("*_train_labels.npz"))
     with Protect(protected):
-        best_name, better_cmd = select_variant()
-        print(f"train-selected variant: {best_name}", flush=True)
+        selected = select_variant()
+        print(f"train-selected variants: { {k: v[0] for k, v in selected.items()} }", flush=True)
 
         # Reference, baselines and quality variants in one hidden-test run.
         quality = dict(REFERENCE_SET)
-        quality["quality_better"] = better_cmd
+        for key, (_, command) in selected.items():
+            quality[key] = command
         quality["quality_weaker"] = f"{FASTVID} --name quality_weaker --segmentation fixed"
         write_manifests(quality)
         hidden_test(base / "quality")
+        # Per-video diagnostics for the paired bootstrap (also covers the private-search shortcut).
+        write_manifests({**quality, "facility_search": CASE.format(case="facility_search")})
         sh([sys.executable, "eval/test/evaluate.py", "--scores", str(base / "quality" / "scores_test_diag.json"),
             "--per-video", str(base / "quality" / "per_video_test.json")], base / "quality" / "diag.log")
         # Determinism check: the reference twice more.
@@ -276,8 +288,8 @@ def bootstrap(per_video: dict, a: str, b: str, reps: int = 4000) -> dict:
             pairs = sum(vs[i]["pairs"] for i in idx)
             frame = 100 * sum(vs[i]["frame_sum"] for i in idx) / pairs
             shot = 100 * sum(vs[i]["shot_sum"] for i in idx) / pairs
-            recon = np.mean([vs[i]["recon"] for i in idx])
-            return 0.4 * frame + 0.3 * shot + 0.3 * 100 * recon
+            fidelity = 100 * sum(vs[i]["fidelity_sum"] for i in idx) / pairs
+            return (frame + shot + fidelity) / 3.0
 
         full = comp(va, range(n)) - comp(vb, range(n))
         diffs = []
@@ -302,7 +314,8 @@ def summarize() -> None:
     r_valid = ranks(valid, reference, spec)
     per_video = json.loads((HERE / "quality" / "per_video_test.json").read_text())
     comparisons = {}
-    for other in ("quality_better", "quality_weaker", "uniform", "attention_only", "visionzip_star", "dtm_only"):
+    for other in ("quality_better", "variant_hparam", "variant_distinct_ats", "quality_weaker", "uniform",
+                  "attention_only", "visionzip_star", "dtm_only", "facility_search"):
         if other in per_video:
             comparisons[f"{other} - fastvid"] = bootstrap(per_video, other, "fastvid")
     summary = {
@@ -321,7 +334,7 @@ def summarize() -> None:
         s = [attempts[name][e]["video_understanding_score"] for e in EXPS]
         rv = r_valid["ranks"].get(name)
         rv_s = f"{rv:+.3f}" if rv is not None else "  n/a"
-        print(f"{name:45s} r10 {s[0]:8.3f}  r05 {s[1]:8.3f}  rank {r['ranks'][name]:+.3f}  valid-cohort rank {rv_s}")
+        print(f"{name:45s} r10x32 {s[0]:8.3f}  r10x64 {s[1]:8.3f}  rank {r['ranks'][name]:+.3f}  valid-cohort rank {rv_s}")
     print(json.dumps(comparisons, indent=2))
 
 

@@ -46,7 +46,7 @@ COVER_MIN = 0.25                    # min fraction of a token cell an instance m
 # point a method must respect is fixed by the evaluators, not by this file).
 EXPERIMENTS = {
     "video_token_pruning_r10": {"frames": 32, "shots": (3, 8), "retention": 0.10},
-    "long_video_pruning_r05": {"frames": 64, "shots": (6, 14), "retention": 0.05},
+    "long_video_pruning_r10": {"frames": 64, "shots": (6, 14), "retention": 0.10},
 }
 
 MOTION_TYPES = ("static", "slow", "fast")

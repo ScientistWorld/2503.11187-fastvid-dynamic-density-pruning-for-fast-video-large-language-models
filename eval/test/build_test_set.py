@@ -32,9 +32,9 @@ from data.video_builder import DOWNLOADS, EXPERIMENTS, CocoIndex, SiglipEncoder,
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 TEST_KEY = 198771582088078674049703940191352292140
-TEST_SEEDS = {"video_token_pruning_r10": 7105222355957201470, "long_video_pruning_r05": 3539165070765859353}
-TEST_VIDEOS = {"video_token_pruning_r10": 48, "long_video_pruning_r05": 24}
-TEST_ID_OFFSET = {"video_token_pruning_r10": 5000, "long_video_pruning_r05": 7000}
+TEST_SEEDS = {"video_token_pruning_r10": 7105222355957201470, "long_video_pruning_r10": 3539165070765859353}
+TEST_VIDEOS = {"video_token_pruning_r10": 48, "long_video_pruning_r10": 24}
+TEST_ID_OFFSET = {"video_token_pruning_r10": 5000, "long_video_pruning_r10": 7000}
 FINGERPRINT_DIMS = 8
 
 

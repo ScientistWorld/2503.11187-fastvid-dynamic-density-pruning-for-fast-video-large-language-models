@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 from data.video_builder import DOWNLOADS, EXPERIMENTS, CocoIndex, SiglipEncoder, build_split  # noqa: E402
 
 TRAIN_SEED = 250311187
-TRAIN_VIDEOS = {"video_token_pruning_r10": 32, "long_video_pruning_r05": 16}
+TRAIN_VIDEOS = {"video_token_pruning_r10": 32, "long_video_pruning_r10": 16}
 
 
 def main() -> None:

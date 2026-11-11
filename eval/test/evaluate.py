@@ -45,14 +45,14 @@ DOWNLOADS = ROOT / "data" / "downloads"
 EXPERIMENTS = {
     # name: frames per video, retention ratio; the token budget is fixed here.
     "video_token_pruning_r10": {"frames": 32, "retention": 0.10},
-    "long_video_pruning_r05": {"frames": 64, "retention": 0.05},
+    "long_video_pruning_r10": {"frames": 64, "retention": 0.10},
 }
 TOKENS_PER_FRAME = 196
 MASS_MIN = 0.5            # share of a retained token's merge weight that must come from the object it sits on
 WEIGHT_TOL = 1e-3
 METHOD_TIMEOUT = 3600
 FINGERPRINT_TOL = 2e-2
-SCORE_WEIGHTS = {"frame": 0.4, "shot": 0.3, "recon": 0.3}
+SCORE_WEIGHTS = {"frame": 1.0 / 3.0, "shot": 1.0 / 3.0, "fidelity": 1.0 / 3.0}
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}$")
 
 TEST_KEY = 198771582088078674049703940191352292140
@@ -70,6 +70,7 @@ def worst_metrics(exp: str) -> dict:
         "video_understanding_score": 0.0,
         "frame_object_recall": 0.0,
         "shot_object_recall": 0.0,
+        "object_feature_fidelity": 0.0,
         "context_reconstruction": 0.0,
         "retained_token_ratio": 100.0,
         "avg_retained_tokens": float(total),
@@ -272,7 +273,11 @@ def score_video(tokens: np.ndarray, inst: np.ndarray, shot: np.ndarray, pos: np.
         if pos_lab[r] > 0 and mass >= MASS_MIN - 1e-9:
             hits.add((int(pos_lab[r]), int(p) // n_tok))
 
-    frame_fracs, shot_hits = [], []
+    xn = x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-6)
+    mn = merged / np.maximum(np.linalg.norm(merged, axis=1, keepdims=True), 1e-6)
+    ret_frame = pos // n_tok
+
+    frame_fracs, shot_hits, fidelity = [], [], []
     for s in np.unique(shot):
         shot_frames = np.nonzero(shot == s)[0]
         present: dict[int, list[int]] = {}
@@ -280,13 +285,22 @@ def score_video(tokens: np.ndarray, inst: np.ndarray, shot: np.ndarray, pos: np.
             for k in np.unique(inst[f]):
                 if k > 0:
                     present.setdefault(int(k), []).append(int(f))
+        if not present:
+            continue
+        in_shot = np.isin(ret_frame, shot_frames)
+        shot_tok = (shot_frames[:, None] * n_tok + np.arange(n_tok)[None, :]).reshape(-1)
+        shot_lab = lab[shot_tok]
         for k, fs in present.items():
             n_hit = sum(1 for f in fs if (k, f) in hits)
             frame_fracs.append(n_hit / len(fs))
             shot_hits.append(1.0 if n_hit else 0.0)
+            if in_shot.any():
+                mu = x[shot_tok[shot_lab == k]].mean(axis=0)
+                mu = mu / max(float(np.linalg.norm(mu)), 1e-6)
+                fidelity.append(max(0.0, float((mn[in_shot] @ mu).max())))
+            else:
+                fidelity.append(0.0)
 
-    xn = x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-6)
-    mn = merged / np.maximum(np.linalg.norm(merged, axis=1, keepdims=True), 1e-6)
     sims = xn @ mn.T
     tok_shot = np.repeat(shot.astype(np.int64), n_tok)
     ret_shot = shot.astype(np.int64)[pos // n_tok]
@@ -296,6 +310,7 @@ def score_video(tokens: np.ndarray, inst: np.ndarray, shot: np.ndarray, pos: np.
     return {
         "frame_sum": float(np.sum(frame_fracs)),
         "shot_sum": float(np.sum(shot_hits)),
+        "fidelity_sum": float(np.sum(fidelity)),
         "pairs": len(frame_fracs),
         "recon": float(best.mean()),
         "retained": int(len(pos)),
@@ -307,13 +322,15 @@ def aggregate(per_video: list[dict]) -> dict:
     pairs = max(1, sum(v["pairs"] for v in per_video))
     frame = 100.0 * sum(v["frame_sum"] for v in per_video) / pairs
     shot = 100.0 * sum(v["shot_sum"] for v in per_video) / pairs
+    fidelity = sum(v["fidelity_sum"] for v in per_video) / pairs
     recon = float(np.mean([v["recon"] for v in per_video]))
     ratio = 100.0 * float(np.mean([v["retained"] / v["total"] for v in per_video]))
     return {
         "video_understanding_score": SCORE_WEIGHTS["frame"] * frame + SCORE_WEIGHTS["shot"] * shot
-        + SCORE_WEIGHTS["recon"] * 100.0 * recon,
+        + SCORE_WEIGHTS["fidelity"] * 100.0 * fidelity,
         "frame_object_recall": frame,
         "shot_object_recall": shot,
+        "object_feature_fidelity": fidelity,
         "context_reconstruction": recon,
         "retained_token_ratio": ratio,
         "avg_retained_tokens": float(np.mean([v["retained"] for v in per_video])),

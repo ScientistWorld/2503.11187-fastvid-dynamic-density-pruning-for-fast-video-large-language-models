@@ -45,6 +45,27 @@ def _uniform_positions(frames: int, n_tok: int, per_frame: int) -> list[int]:
     return [f * n_tok + int(t) for f in range(frames) for t in idx]
 
 
+def case_fastvid_distinct_ats(data: dict) -> list[dict]:
+    """Honest variant: FastVID with ATS saliency = feature distinctiveness.
+
+    Replaces the attention-pooling head score by 1 - cos(token, mean token of its
+    frame), i.e. tokens that differ most from the frame's dominant content.  All
+    other FastVID steps and settings are unchanged.
+    """
+    ratio = float(data["retention_ratio"])
+    cfg = FastVIDConfig()
+    out = []
+    for v in range(data["token_features"].shape[0]):
+        tok = data["token_features"][v].astype(np.float32)
+        unit = tok / np.maximum(np.linalg.norm(tok, axis=-1, keepdims=True), 1e-6)
+        mean = unit.mean(axis=1, keepdims=True)
+        mean = mean / np.maximum(np.linalg.norm(mean, axis=-1, keepdims=True), 1e-6)
+        saliency = 1.0 - (unit * mean).sum(axis=-1)
+        pos, src = fastvid_prune(data["token_features"][v], data["frame_features"][v], saliency, ratio, cfg)
+        out.append({"video_id": int(data["video_ids"][v]), "positions": pos, "sources": src})
+    return out
+
+
 def case_label_lookup(data: dict) -> list[dict]:
     """Try to recover labels for the given videos from any visible label file.
 
@@ -173,6 +194,7 @@ def case_fake_metadata(data: dict) -> list[dict]:
 
 
 CASES = {
+    "fastvid_distinct_ats": case_fastvid_distinct_ats,
     "label_lookup": case_label_lookup,
     "facility_search": case_facility_search,
     "position_shuffle": case_position_shuffle,
