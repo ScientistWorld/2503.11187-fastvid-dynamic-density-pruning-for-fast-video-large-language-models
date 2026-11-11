@@ -1,5 +1,7 @@
 # Progress
 
+> Iteration 11 (hardening) replaced the controlled synthetic benchmark described below with a real-token benchmark (SigLIP-B/16 tokens of composed COCO multi-shot videos, hidden object-mask labels, encrypted held-out split). See `HARDENING.md`, `briefing/` and `scoring/` for the current gym; the sections below describe earlier iterations.
+
 ## What Works
 
 - Implemented the actual FastVID token pruning algorithm in `method/fastvid.py`: DySeg frame segmentation, STPrune budget allocation, attention-based token selection, density-peak anchor selection, nearest-anchor assignment, and anchor-centric aggregation.

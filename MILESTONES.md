@@ -33,5 +33,10 @@
 - Added explicit scaled-benchmark notes to `scoring/reference.json` and softened high-level scoring docs to avoid unnecessary method-specific wording.
 - Signaling final completion at `core_claim_plus`.
 
+### [2026-11-11] - core_claim_plus (hardening, iteration 11)
+- Gym rebuilt on real SigLIP-B/16 tokens of multi-shot videos composed from COCO photographs, with hidden object-mask labels and an encrypted held-out split run inside the hidden evaluator.
+- Final pass: budget fixed at the paper's 608 / 1216 tokens (9.7%), hidden labels encrypted at rest, held-out split enlarged to 96 + 96 videos in encrypted shards, reference results filled in `scoring/reference.json`, docs rewritten.
+- Final job `29835bc9-fe1`: reference 69.52 / 70.20 vs baselines 62.2-67.4; train-selected better variant +1.08 (z 7.9), weaker variants -0.75 (z -2.8); every tested shortcut fails or falls below the reference. Details in `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

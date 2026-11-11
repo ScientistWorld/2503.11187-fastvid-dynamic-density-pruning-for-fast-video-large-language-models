@@ -2,7 +2,7 @@
   "experiments": {
     "video_token_pruning_r10": {
       "description": "Inference-time video-token pruning on 32-frame multi-shot videos (196 SigLIP-B/16 tokens per frame, the LLaVA-OneVision layout) at the paper's headline operating point: at most 608 of the 6272 video tokens (32 x floor(196 x 10%), 9.7%, the paper's Table 5 token count) may be kept. Retained tokens are judged by whether every visible object stays grounded at its frames and shot, and whether its appearance survives in the retained features.",
-      "notes": "Scaled setting. The paper measures video-QA accuracy of LLaVA-OneVision-7B on MVBench/LongVideoBench/MLVU/VideoMME (FastVID 58.1 vs 59.3 unpruned at 608 tokens = 9.7%, see _paper_reported). Here the frozen downstream consumer is replaced by object-grounding and object-appearance measures computed from COCO instance masks on real SigLIP tokens of composed multi-shot videos; values are not on the paper's scale. Results below are the reference runs on the held-out split (96 videos).",
+      "notes": "Scaled setting. The paper measures video-QA accuracy of LLaVA-OneVision-7B on MVBench/LongVideoBench/MLVU/VideoMME (FastVID 58.1 vs 59.3 unpruned at 608 tokens = 9.7%, see _paper_reported). Here the frozen downstream consumer is replaced by object-grounding and object-appearance measures computed from COCO instance masks on real SigLIP tokens of composed multi-shot videos; values are not on the paper's scale. Results below are the reference runs on the held-out split (96 videos). fastvid is the reference (proposed); uniform, attention_only and visionzip_star are baselines and dtm_only is the paper's DTM-only ablation (d = 1.0), listed as a baseline.",
       "weight": 0.6,
       "primary_metric": "video_understanding_score",
       "metrics": {
@@ -42,11 +42,62 @@
           "description": "Average retained tokens per video (budget 608). Reported, not ranked."
         }
       },
-      "results": {}
+      "results": {
+        "fastvid": {
+          "type": "proposed",
+          "video_understanding_score": 69.52089190970497,
+          "frame_object_recall": 53.56082691493674,
+          "shot_object_recall": 71.87378262563304,
+          "object_feature_fidelity": 0.8312806618854514,
+          "context_reconstruction": 0.8327060211449862,
+          "retained_token_ratio": 9.66531143707483,
+          "avg_retained_tokens": 606.2083333333334
+        },
+        "uniform": {
+          "type": "baseline",
+          "video_understanding_score": 65.49994926631734,
+          "frame_object_recall": 57.58207986879587,
+          "shot_object_recall": 64.12154265679781,
+          "object_feature_fidelity": 0.7479622527335839,
+          "context_reconstruction": 0.7439745161682367,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 608.0
+        },
+        "attention_only": {
+          "type": "baseline",
+          "video_understanding_score": 62.23904368235618,
+          "frame_object_recall": 56.713243796414815,
+          "shot_object_recall": 63.18659914296845,
+          "object_feature_fidelity": 0.6681728810768532,
+          "context_reconstruction": 0.5781977425018946,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 608.0
+        },
+        "visionzip_star": {
+          "type": "baseline",
+          "video_understanding_score": 65.24990577115646,
+          "frame_object_recall": 53.12665021858631,
+          "shot_object_recall": 59.44682508765096,
+          "object_feature_fidelity": 0.8317624200723215,
+          "context_reconstruction": 0.7435254423568646,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 608.0
+        },
+        "dtm_only": {
+          "type": "baseline",
+          "video_understanding_score": 65.82825282560721,
+          "frame_object_recall": 29.772274213255905,
+          "shot_object_recall": 81.96338137904168,
+          "object_feature_fidelity": 0.8574910288452405,
+          "context_reconstruction": 0.8826187178492546,
+          "retained_token_ratio": 9.66531143707483,
+          "avg_retained_tokens": 606.2083333333334
+        }
+      }
     },
     "long_video_pruning_r10": {
       "description": "Longer videos: 64-frame multi-shot videos (6-14 shots) at the paper's 10% operating point, at most 1216 of the 12544 video tokens (64 x floor(196 x 10%), 9.7%). The paper reports its query-agnostic pruning loses the most accuracy on longer videos (Table 2, Appendix C.2).",
-      "notes": "Scaled setting, same measurement as video_token_pruning_r10; not on the paper's scale (paper: LLaVA-Video-7B, 64 frames, 9.5% tokens keeps 94.7% of accuracy, see _paper_reported). Results below are the reference runs on the held-out split (96 videos).",
+      "notes": "Scaled setting, same measurement as video_token_pruning_r10; not on the paper's scale (paper: LLaVA-Video-7B, 64 frames, 9.5% tokens keeps 94.7% of accuracy, see _paper_reported). Results below are the reference runs on the held-out split (96 videos). Same method roles as video_token_pruning_r10.",
       "weight": 0.4,
       "primary_metric": "video_understanding_score",
       "metrics": {
@@ -86,7 +137,58 @@
           "description": "Average retained tokens per video (budget 1216). Reported, not ranked."
         }
       },
-      "results": {}
+      "results": {
+        "fastvid": {
+          "type": "proposed",
+          "video_understanding_score": 70.19963444701146,
+          "frame_object_recall": 53.29282042348619,
+          "shot_object_recall": 73.84196185286103,
+          "object_feature_fidelity": 0.8346412106468719,
+          "context_reconstruction": 0.8351309293260177,
+          "retained_token_ratio": 9.658668154761903,
+          "avg_retained_tokens": 1211.5833333333333
+        },
+        "uniform": {
+          "type": "baseline",
+          "video_understanding_score": 66.89803595562499,
+          "frame_object_recall": 58.55677921583916,
+          "shot_object_recall": 66.50772025431426,
+          "object_feature_fidelity": 0.7562960839672158,
+          "context_reconstruction": 0.7490963575740656,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 1216.0
+        },
+        "attention_only": {
+          "type": "baseline",
+          "video_understanding_score": 63.99271094599429,
+          "frame_object_recall": 57.97097458441428,
+          "shot_object_recall": 66.53042688465032,
+          "object_feature_fidelity": 0.674767313689183,
+          "context_reconstruction": 0.5843140855431557,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 1216.0
+        },
+        "visionzip_star": {
+          "type": "baseline",
+          "video_understanding_score": 67.35095558945585,
+          "frame_object_recall": 54.33976948873164,
+          "shot_object_recall": 63.14713896457766,
+          "object_feature_fidelity": 0.8456595831505825,
+          "context_reconstruction": 0.7455295212566853,
+          "retained_token_ratio": 9.693877551020407,
+          "avg_retained_tokens": 1216.0
+        },
+        "dtm_only": {
+          "type": "baseline",
+          "video_understanding_score": 65.04368578464546,
+          "frame_object_recall": 26.656788887296162,
+          "shot_object_recall": 82.78837420526794,
+          "object_feature_fidelity": 0.856858942613723,
+          "context_reconstruction": 0.8830646915982167,
+          "retained_token_ratio": 9.658834236819729,
+          "avg_retained_tokens": 1211.6041666666667
+        }
+      }
     }
   },
   "_paper_reported": {
