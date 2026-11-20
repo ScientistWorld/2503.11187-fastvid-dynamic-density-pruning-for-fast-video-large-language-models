@@ -1,8 +1,6 @@
 #!/bin/bash
-# Standard evaluation on the public development split.
-# Runs every method manifest under outputs/*.json (or the manifests given as
-# arguments) on the train inputs, recomputes all metrics from the raw outputs
-# and writes scoring/scores.json.  Uses only eval/ and data/.
+# Standard evaluation on the public train split, written to scoring/scores.json
+# (same as scripts/evaluate_train.sh with a different output file).  Uses only eval/ and data/.
 set -euo pipefail
 cd /home/user
 mkdir -p scoring

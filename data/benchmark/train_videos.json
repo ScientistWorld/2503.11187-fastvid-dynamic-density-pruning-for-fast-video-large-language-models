@@ -1,0 +1,5832 @@
+[
+{
+"key": "mlvu/1",
+"bench": "mlvu",
+"file": "1.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/206",
+"bench": "mlvu",
+"file": "206.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/4",
+"bench": "mlvu",
+"file": "4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/AWA-4",
+"bench": "mlvu",
+"file": "AWA-4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_103",
+"bench": "mlvu",
+"file": "count_103.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_107",
+"bench": "mlvu",
+"file": "count_107.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_113",
+"bench": "mlvu",
+"file": "count_113.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_119",
+"bench": "mlvu",
+"file": "count_119.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_137",
+"bench": "mlvu",
+"file": "count_137.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_14",
+"bench": "mlvu",
+"file": "count_14.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_149",
+"bench": "mlvu",
+"file": "count_149.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_177",
+"bench": "mlvu",
+"file": "count_177.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_182",
+"bench": "mlvu",
+"file": "count_182.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_19",
+"bench": "mlvu",
+"file": "count_19.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_23",
+"bench": "mlvu",
+"file": "count_23.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_238",
+"bench": "mlvu",
+"file": "count_238.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_53",
+"bench": "mlvu",
+"file": "count_53.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_55",
+"bench": "mlvu",
+"file": "count_55.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_56",
+"bench": "mlvu",
+"file": "count_56.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_78",
+"bench": "mlvu",
+"file": "count_78.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_8",
+"bench": "mlvu",
+"file": "count_8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_82",
+"bench": "mlvu",
+"file": "count_82.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_88",
+"bench": "mlvu",
+"file": "count_88.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_94",
+"bench": "mlvu",
+"file": "count_94.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/count_98",
+"bench": "mlvu",
+"file": "count_98.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_0",
+"bench": "mlvu",
+"file": "ego_0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_10",
+"bench": "mlvu",
+"file": "ego_10.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_11",
+"bench": "mlvu",
+"file": "ego_11.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_12",
+"bench": "mlvu",
+"file": "ego_12.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_19",
+"bench": "mlvu",
+"file": "ego_19.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_41",
+"bench": "mlvu",
+"file": "ego_41.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_61",
+"bench": "mlvu",
+"file": "ego_61.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_7",
+"bench": "mlvu",
+"file": "ego_7.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/ego_78",
+"bench": "mlvu",
+"file": "ego_78.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/en_tv_12",
+"bench": "mlvu",
+"file": "en_tv_12.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/en_tv_14",
+"bench": "mlvu",
+"file": "en_tv_14.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/en_tv_4",
+"bench": "mlvu",
+"file": "en_tv_4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/game_14",
+"bench": "mlvu",
+"file": "game_14.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/game_17",
+"bench": "mlvu",
+"file": "game_17.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/game_22",
+"bench": "mlvu",
+"file": "game_22.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/game_23",
+"bench": "mlvu",
+"file": "game_23.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/game_24",
+"bench": "mlvu",
+"file": "game_24.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/game_38",
+"bench": "mlvu",
+"file": "game_38.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/haimian_10",
+"bench": "mlvu",
+"file": "haimian_10.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/haimian_2",
+"bench": "mlvu",
+"file": "haimian_2.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_10",
+"bench": "mlvu",
+"file": "movie101_10.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_101",
+"bench": "mlvu",
+"file": "movie101_101.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_102",
+"bench": "mlvu",
+"file": "movie101_102.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_109",
+"bench": "mlvu",
+"file": "movie101_109.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_13",
+"bench": "mlvu",
+"file": "movie101_13.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_18",
+"bench": "mlvu",
+"file": "movie101_18.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_25",
+"bench": "mlvu",
+"file": "movie101_25.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_29",
+"bench": "mlvu",
+"file": "movie101_29.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_3",
+"bench": "mlvu",
+"file": "movie101_3.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_5",
+"bench": "mlvu",
+"file": "movie101_5.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_54",
+"bench": "mlvu",
+"file": "movie101_54.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_70",
+"bench": "mlvu",
+"file": "movie101_70.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_71",
+"bench": "mlvu",
+"file": "movie101_71.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_72",
+"bench": "mlvu",
+"file": "movie101_72.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_8",
+"bench": "mlvu",
+"file": "movie101_8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/movie101_9",
+"bench": "mlvu",
+"file": "movie101_9.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_0",
+"bench": "mlvu",
+"file": "needle_0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_109",
+"bench": "mlvu",
+"file": "needle_109.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_111",
+"bench": "mlvu",
+"file": "needle_111.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_126",
+"bench": "mlvu",
+"file": "needle_126.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_149",
+"bench": "mlvu",
+"file": "needle_149.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_31",
+"bench": "mlvu",
+"file": "needle_31.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_32",
+"bench": "mlvu",
+"file": "needle_32.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_5",
+"bench": "mlvu",
+"file": "needle_5.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_52",
+"bench": "mlvu",
+"file": "needle_52.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_57",
+"bench": "mlvu",
+"file": "needle_57.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_59",
+"bench": "mlvu",
+"file": "needle_59.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_73",
+"bench": "mlvu",
+"file": "needle_73.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/needle_96",
+"bench": "mlvu",
+"file": "needle_96.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_10",
+"bench": "mlvu",
+"file": "order_10.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_100",
+"bench": "mlvu",
+"file": "order_100.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_124",
+"bench": "mlvu",
+"file": "order_124.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_126",
+"bench": "mlvu",
+"file": "order_126.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_128",
+"bench": "mlvu",
+"file": "order_128.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_19",
+"bench": "mlvu",
+"file": "order_19.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_202",
+"bench": "mlvu",
+"file": "order_202.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_206",
+"bench": "mlvu",
+"file": "order_206.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_210",
+"bench": "mlvu",
+"file": "order_210.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_22",
+"bench": "mlvu",
+"file": "order_22.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_223",
+"bench": "mlvu",
+"file": "order_223.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_227",
+"bench": "mlvu",
+"file": "order_227.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_241",
+"bench": "mlvu",
+"file": "order_241.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_242",
+"bench": "mlvu",
+"file": "order_242.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_26",
+"bench": "mlvu",
+"file": "order_26.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_265",
+"bench": "mlvu",
+"file": "order_265.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_269",
+"bench": "mlvu",
+"file": "order_269.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_272",
+"bench": "mlvu",
+"file": "order_272.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_287",
+"bench": "mlvu",
+"file": "order_287.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_295",
+"bench": "mlvu",
+"file": "order_295.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_309",
+"bench": "mlvu",
+"file": "order_309.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_331",
+"bench": "mlvu",
+"file": "order_331.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_335",
+"bench": "mlvu",
+"file": "order_335.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_41",
+"bench": "mlvu",
+"file": "order_41.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_64",
+"bench": "mlvu",
+"file": "order_64.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/order_76",
+"bench": "mlvu",
+"file": "order_76.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_111",
+"bench": "mlvu",
+"file": "surveil_111.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_12",
+"bench": "mlvu",
+"file": "surveil_12.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_121",
+"bench": "mlvu",
+"file": "surveil_121.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_124",
+"bench": "mlvu",
+"file": "surveil_124.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_146",
+"bench": "mlvu",
+"file": "surveil_146.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_15",
+"bench": "mlvu",
+"file": "surveil_15.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_150",
+"bench": "mlvu",
+"file": "surveil_150.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_16",
+"bench": "mlvu",
+"file": "surveil_16.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_171",
+"bench": "mlvu",
+"file": "surveil_171.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_172",
+"bench": "mlvu",
+"file": "surveil_172.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_174",
+"bench": "mlvu",
+"file": "surveil_174.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_191",
+"bench": "mlvu",
+"file": "surveil_191.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_197",
+"bench": "mlvu",
+"file": "surveil_197.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_2",
+"bench": "mlvu",
+"file": "surveil_2.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_28",
+"bench": "mlvu",
+"file": "surveil_28.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_44",
+"bench": "mlvu",
+"file": "surveil_44.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_56",
+"bench": "mlvu",
+"file": "surveil_56.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_70",
+"bench": "mlvu",
+"file": "surveil_70.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_84",
+"bench": "mlvu",
+"file": "surveil_84.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/surveil_98",
+"bench": "mlvu",
+"file": "surveil_98.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/tomjerry_2",
+"bench": "mlvu",
+"file": "tomjerry_2.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mlvu/tomjerry_8",
+"bench": "mlvu",
+"file": "tomjerry_8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_12_8039_8155.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_12_8039_8155.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_17_3643_3725.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_17_3643_3725.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_17_8120_8159.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_17_8120_8159.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_21_2648_2732.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_21_2648_2732.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_22_0147_0212.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_22_0147_0212.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_24_0623_0722.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_24_0623_0722.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_24_3028_3048.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_24_3028_3048.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_28_0548_0629.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_28_0548_0629.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_creative/C_KT_97_0730_0903.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_creative/C_KT_97_0730_0903.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_humor/H_H_127_1628_1761.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_humor/H_H_127_1628_1761.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_humor/H_H_95_0700_0801.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_humor/H_H_95_0700_0801.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_116_0000_0237.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_116_0000_0237.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_213_5030_5390.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_213_5030_5390.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_239_10927_11055.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_239_10927_11055.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_246_0000_0155.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_246_0000_0155.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_270_0000_0170.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_270_0000_0170.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_312_0000_0208.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_312_0000_0208.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_320_3788_4140.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_320_3788_4140.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/FunQA_test/test/test_magic/M_Z_3_4314_4512.mp4",
+"bench": "mvbench",
+"zip": "FunQA_test",
+"file": "FunQA_test/test/test_magic/M_Z_3_4314_4512.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/ascending/getty-girl-on-playground-video-id103846941_10.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/ascending/getty-girl-on-playground-video-id103846941_10.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/dining/getty-disappointed-woman-waiting-for-date-in-restaurant-video-id166104421_14.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/dining/getty-disappointed-woman-waiting-for-date-in-restaurant-video-id166104421_14.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/discussing/yt-OFAMPnVTb8E_608.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/discussing/yt-OFAMPnVTb8E_608.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/dragging/getty-ant-drags-something-to-the-anthill-video-id106892629_2.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/dragging/getty-ant-drags-something-to-the-anthill-video-id106892629_2.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/extinguishing/vb-BIO-Hesprides-A-33-Indian-Ocean-02-March-2011-Fire-drill-procedures-in-the-ship-A-33-Hesperides-4y7NkbNYxijzcmnj5_1.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/extinguishing/vb-BIO-Hesprides-A-33-Indian-Ocean-02-March-2011-Fire-drill-procedures-in-the-ship-A-33-Hesperides-4y7NkbNYxijzcmnj5_1.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/gambling/getty-german-boxer-playing-poker-video-id163958717_1.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/gambling/getty-german-boxer-playing-poker-video-id163958717_1.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/grinning/yt-9776f2sEjsI_256.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/grinning/yt-9776f2sEjsI_256.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/grooming/getty-woman-applies-concealerhighlighter-pen-to-under-eye-video-id646422955_3.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/grooming/getty-woman-applies-concealerhighlighter-pen-to-under-eye-video-id646422955_3.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/hitting/giphy-l2Je2O6LiNrNCLriM_0.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/hitting/giphy-l2Je2O6LiNrNCLriM_0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/paying/getty-sexy-attractive-good-looking-young-blonde-woman-in-black-dress-paying-video-id600203520_1.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/paying/getty-sexy-attractive-good-looking-young-blonde-woman-in-black-dress-paying-video-id600203520_1.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/pitching/flickr-8-3-1-7-0-1-4-1-2483170141_1.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/pitching/flickr-8-3-1-7-0-1-4-1-2483170141_1.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/raining/yt-82gy_eaK6N4_35.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/raining/yt-82gy_eaK6N4_35.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/sanding/getty-woodworking-video-id665430696_5.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/sanding/getty-woodworking-video-id665430696_5.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/sitting/giphy-l0HlBM7RDi6jyi59e_1.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/sitting/giphy-l0HlBM7RDi6jyi59e_1.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/skating/yt--MAYaJ5cyOE_70.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/skating/yt--MAYaJ5cyOE_70.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/sniffing/getty-grey-shorttailed-opossum-face-looking-to-camera-in-burrow-video-id143567341_13.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/sniffing/getty-grey-shorttailed-opossum-face-looking-to-camera-in-burrow-video-id143567341_13.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/swimming/getty-large-arapaima-under-water-video-id592036990_6.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/swimming/getty-large-arapaima-under-water-video-id592036990_6.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/swimming/yt-vceKCgkc9SE_124.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/swimming/yt-vceKCgkc9SE_124.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/tuning/vb-Radio-old-retro-tuning-detail-Detail-close-up-of-a-mans-hand-turning-the-dial-on-an-old-vintage-radio-Concept-look-for-good-music-find-a-station-listen-to-the-news-remember-the-past-Color-version-1J3UXTT_15.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/tuning/vb-Radio-old-retro-tuning-detail-Detail-close-up-of-a-mans-hand-turning-the-dial-on-an-old-vintage-radio-Concept-look-for-good-music-find-a-station-listen-to-the-news-remember-the-past-Color-version-1J3UXTT_15.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/Moments_in_Time_Raw/videos/validation/waxing/yt-LjJQ18JkyBY_186.mp4",
+"bench": "mvbench",
+"zip": "Moments_in_Time_Raw",
+"file": "Moments_in_Time_Raw/videos/validation/waxing/yt-LjJQ18JkyBY_186.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10032.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10032.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10039.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10039.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10041.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10041.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10051.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10051.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10082.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10082.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10197.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10197.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10234.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10234.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10245.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10245.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10290.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10290.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10312.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10312.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10321.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10321.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10384.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10384.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10400.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10400.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10498.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10498.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10504.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10504.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10515.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10515.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10553.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10553.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10569.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10569.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10600.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10600.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10615.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10615.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10765.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10765.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10834.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10834.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10844.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10844.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10908.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10908.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10909.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10909.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10942.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10942.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10947.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10947.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10955.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10955.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_10969.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_10969.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11006.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11006.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11081.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11081.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11123.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11123.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11171.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11171.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11222.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11222.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11281.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11281.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11354.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11354.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11371.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11371.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11436.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11436.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11458.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11458.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11477.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11477.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11514.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11514.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11605.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11605.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11825.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11825.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11859.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11859.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11865.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11865.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_11971.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_11971.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12027.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12027.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12056.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12056.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12175.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12175.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12404.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12404.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12468.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12468.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12477.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12477.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12484.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12484.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12537.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12537.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12588.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12588.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12645.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12645.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12674.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12674.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12721.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12721.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12729.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12729.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12816.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12816.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12823.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12823.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12878.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12878.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12955.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12955.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12980.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12980.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_12986.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_12986.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13019.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13019.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13107.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13107.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13196.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13196.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13304.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13304.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13344.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13344.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13355.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13355.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13463.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13463.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13496.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13496.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13566.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13566.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13686.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13686.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13709.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13709.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13714.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13714.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13739.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13739.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13752.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13752.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13763.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13763.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13854.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13854.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13870.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13870.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13877.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13877.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_13984.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_13984.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14007.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14007.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14056.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14056.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14101.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14101.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14143.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14143.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14330.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14330.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14506.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14506.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14541.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14541.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14551.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14551.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14577.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14577.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14644.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14644.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14746.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14746.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14776.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14776.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14868.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14868.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/clevrer/video_validation/video_14966.mp4",
+"bench": "mvbench",
+"zip": "clevrer",
+"file": "clevrer/video_validation/video_14966.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10328.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10328.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10484.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10484.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10590.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10590.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10623.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10623.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10762.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10762.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10879.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10879.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_10997.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_10997.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_11079.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_11079.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_11272.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_11272.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_11339.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_11339.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_11455.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_11455.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_1172.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_1172.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_1203.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_1203.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_1399.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_1399.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_1517.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_1517.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_1920.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_1920.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_205.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_205.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_2125.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_2125.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_246.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_246.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_2685.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_2685.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_2686.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_2686.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_2852.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_2852.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_2900.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_2900.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_3010.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_3010.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_3045.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_3045.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_3463.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_3463.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_3557.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_3557.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_37.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_37.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_3707.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_3707.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_3948.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_3948.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4085.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4085.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_421.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_421.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4244.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4244.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4415.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4415.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_45.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_45.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4506.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4506.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4507.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4507.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4598.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4598.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_4614.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_4614.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_477.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_477.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_5016.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_5016.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_5456.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_5456.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_5650.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_5650.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_5710.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_5710.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_5818.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_5818.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_593.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_593.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_6116.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_6116.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_612.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_612.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_632.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_632.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_6373.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_6373.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_6416.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_6416.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_6507.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_6507.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_6516.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_6516.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_6527.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_6527.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_682.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_682.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7142.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7142.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_722.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_722.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7233.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7233.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7376.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7376.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7379.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7379.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7791.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7791.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7845.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7845.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7869.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7869.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7880.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7880.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_7998.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_7998.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_8283.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_8283.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_8358.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_8358.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_8747.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_8747.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9023.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9023.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9234.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9234.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9327.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9327.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9397.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9397.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9427.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9427.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9428.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9428.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9491.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9491.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9530.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9530.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9717.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9717.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_977.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_977.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9770.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9770.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/perception/videos/video_9981.mp4",
+"bench": "mvbench",
+"zip": "perception",
+"file": "perception/videos/video_9981.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top016_04025.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top016_04025.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top023_04225.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top023_04225.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top034_00725.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top034_00725.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top038_01050.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top038_01050.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top039_05565.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top039_05565.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top040_02365.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top040_02365.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top040_05440.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top040_05440.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top043_01235.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top043_01235.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top046_05685.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top046_05685.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top064_05600.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top064_05600.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top069_07390.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top069_07390.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top075_05935.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top075_05935.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top077_01400.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top077_01400.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top079_02170.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top079_02170.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top084_00825.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top084_00825.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top084_01205.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top084_01205.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top090_05825.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top090_05825.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top090_06260.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top090_06260.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top090_06680.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top090_06680.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/scene_qa/video/Top091_06240.mp4",
+"bench": "mvbench",
+"zip": "scene_qa",
+"file": "scene_qa/video/Top091_06240.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/114154.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/114154.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/117779.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/117779.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/120180.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/120180.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/137016.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/137016.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/14384.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/14384.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/181760.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/181760.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/193554.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/193554.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/196343.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/196343.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/207257.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/207257.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/24902.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/24902.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/28142.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/28142.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/2931.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/2931.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/40597.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/40597.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/43350.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/43350.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/56901.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/56901.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/56951.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/56951.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/7213.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/7213.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/76215.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/76215.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/83918.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/83918.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/ssv2_video/93560.webm",
+"bench": "mvbench",
+"zip": "ssv2_video",
+"file": "ssv2_video/93560.webm",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/0KZYF.mp4@5.800-25.300",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/0KZYF.mp4",
+"kind": "video",
+"start": 5.8,
+"end": 25.300000000000004,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/1HZGH.mp4@16.700-32.200",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/1HZGH.mp4",
+"kind": "video",
+"start": 16.7,
+"end": 32.2,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/28BVI.mp4@19.000-34.200",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/28BVI.mp4",
+"kind": "video",
+"start": 19.0,
+"end": 34.2,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/3CLVI.mp4@3.200-26.900",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/3CLVI.mp4",
+"kind": "video",
+"start": 3.2,
+"end": 26.9,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/6IL0C.mp4@0.000-16.500",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/6IL0C.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 16.5,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/7LWW3.mp4@1.800-23.600",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/7LWW3.mp4",
+"kind": "video",
+"start": 1.8,
+"end": 23.6,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/ALJ7B.mp4@2.100-25.200",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/ALJ7B.mp4",
+"kind": "video",
+"start": 2.1,
+"end": 25.200000000000003,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/DLOS7.mp4@6.700-28.000",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/DLOS7.mp4",
+"kind": "video",
+"start": 6.700000000000003,
+"end": 27.999999999999996,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/HNPX7.mp4@0.000-17.700",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/HNPX7.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 17.700000000000003,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/O76GM.mp4@7.100-30.800",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/O76GM.mp4",
+"kind": "video",
+"start": 7.100000000000001,
+"end": 30.799999999999997,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/QLFR5.mp4@8.800-27.100",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/QLFR5.mp4",
+"kind": "video",
+"start": 8.799999999999997,
+"end": 27.1,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/RNLTR.mp4@1.100-19.700",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/RNLTR.mp4",
+"kind": "video",
+"start": 1.0999999999999996,
+"end": 19.7,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/RVVDR.mp4@0.800-22.100",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/RVVDR.mp4",
+"kind": "video",
+"start": 0.8000000000000007,
+"end": 22.1,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/S2S7I.mp4@2.200-25.900",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/S2S7I.mp4",
+"kind": "video",
+"start": 2.2,
+"end": 25.9,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/U502L.mp4@13.900-33.400",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/U502L.mp4",
+"kind": "video",
+"start": 13.899999999999999,
+"end": 33.4,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/U9NI5.mp4@0.000-15.300",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/U9NI5.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 15.299999999999999,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/WM6RQ.mp4@1.800-18.000",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/WM6RQ.mp4",
+"kind": "video",
+"start": 1.799999999999999,
+"end": 18.0,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/XMYXI.mp4@0.000-15.900",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/XMYXI.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 15.9,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/ZFT06.mp4@5.300-25.700",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/ZFT06.mp4",
+"kind": "video",
+"start": 5.299999999999997,
+"end": 25.7,
+"fps": null
+},
+{
+"key": "mvbench/sta/sta_video/ZMY8M.mp4@8.400-25.500",
+"bench": "mvbench",
+"zip": "sta",
+"file": "sta/sta_video/ZMY8M.mp4",
+"kind": "video",
+"start": 8.400000000000002,
+"end": 25.5,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/0BZAD.mp4@7.500-25.825",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/0BZAD.mp4",
+"kind": "video",
+"start": 7.5,
+"end": 25.825000000000003,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/0CG15.mp4@5.167-33.133",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/0CG15.mp4",
+"kind": "video",
+"start": 5.166666666666664,
+"end": 33.13333333333333,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/2RRSO.mp4@0.200-15.600",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/2RRSO.mp4",
+"kind": "video",
+"start": 0.20000000000000018,
+"end": 15.6,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/2U0QT.mp4@10.000-21.575",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/2U0QT.mp4",
+"kind": "video",
+"start": 10.0,
+"end": 21.575,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/34OT4.mp4@2.648-37.452",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/34OT4.mp4",
+"kind": "video",
+"start": 2.6483140077302423,
+"end": 37.45168599226976,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/3CLVI.mp4@16.300-25.650",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/3CLVI.mp4",
+"kind": "video",
+"start": 16.3,
+"end": 25.65,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/3ZC4Y.mp4@5.674-26.226",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/3ZC4Y.mp4",
+"kind": "video",
+"start": 5.673799999999996,
+"end": 26.226200000000002,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/4GLAP.mp4@16.100-28.500",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/4GLAP.mp4",
+"kind": "video",
+"start": 16.1,
+"end": 28.5,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/5GP8M.mp4@5.500-20.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/5GP8M.mp4",
+"kind": "video",
+"start": 5.5,
+"end": 20.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/65UVU.mp4@0.000-6.150",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/65UVU.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 6.15,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/68YR6.mp4@15.800-32.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/68YR6.mp4",
+"kind": "video",
+"start": 15.8,
+"end": 32.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/6RQHP.mp4@11.400-26.100",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/6RQHP.mp4",
+"kind": "video",
+"start": 11.4,
+"end": 26.1,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/86GSE.mp4@9.600-20.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/86GSE.mp4",
+"kind": "video",
+"start": 9.6,
+"end": 20.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/8VSV6.mp4@4.284-15.716",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/8VSV6.mp4",
+"kind": "video",
+"start": 4.2843,
+"end": 15.7157,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/9BCZU.mp4@0.000-22.725",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/9BCZU.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 22.725,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/9BCZU.mp4@25.000-34.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/9BCZU.mp4",
+"kind": "video",
+"start": 25.0,
+"end": 34.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/AJTDO.mp4@0.000-11.375",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/AJTDO.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 11.375,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/B8PQL.mp4@0.800-9.250",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/B8PQL.mp4",
+"kind": "video",
+"start": 0.8,
+"end": 9.25,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/BJXRT.mp4@11.600-26.300",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/BJXRT.mp4",
+"kind": "video",
+"start": 11.600000000000001,
+"end": 26.3,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/BVN7J.mp4@5.227-34.773",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/BVN7J.mp4",
+"kind": "video",
+"start": 5.227272727272727,
+"end": 34.77272727272727,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/C1DK7.mp4@4.200-21.600",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/C1DK7.mp4",
+"kind": "video",
+"start": 4.2,
+"end": 21.6,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/F6A4W.mp4@4.300-15.800",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/F6A4W.mp4",
+"kind": "video",
+"start": 4.3,
+"end": 15.8,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/G6ZOB.mp4@7.000-27.075",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/G6ZOB.mp4",
+"kind": "video",
+"start": 7.0,
+"end": 27.075,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/HCM5Y.mp4@0.000-18.400",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/HCM5Y.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 18.4,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/J6TVB.mp4@8.500-25.500",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/J6TVB.mp4",
+"kind": "video",
+"start": 8.5,
+"end": 25.5,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/JCNHL.mp4@7.908-27.092",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/JCNHL.mp4",
+"kind": "video",
+"start": 7.907595549104986,
+"end": 27.092404450895014,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/JLGLU.mp4@15.400-28.300",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/JLGLU.mp4",
+"kind": "video",
+"start": 15.4,
+"end": 28.3,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/JOLLV.mp4@0.000-17.300",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/JOLLV.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 17.3,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/JY6TC.mp4@0.000-15.900",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/JY6TC.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 15.899999999999999,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/L29HE.mp4@0.000-16.400",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/L29HE.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 16.4,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/L9J5I.mp4@0.000-16.700",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/L9J5I.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 16.7,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/LHMMJ.mp4@10.700-25.300",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/LHMMJ.mp4",
+"kind": "video",
+"start": 10.7,
+"end": 25.3,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/NEM29.mp4@4.000-20.725",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/NEM29.mp4",
+"kind": "video",
+"start": 4.0,
+"end": 20.725,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/NJANX.mp4@3.000-18.775",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/NJANX.mp4",
+"kind": "video",
+"start": 3.0,
+"end": 18.775,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/NM65M.mp4@4.300-13.300",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/NM65M.mp4",
+"kind": "video",
+"start": 4.3,
+"end": 13.299999999999999,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/O2OUX.mp4@7.800-14.600",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/O2OUX.mp4",
+"kind": "video",
+"start": 7.8,
+"end": 14.6,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/R9382.mp4@13.400-29.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/R9382.mp4",
+"kind": "video",
+"start": 13.4,
+"end": 29.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/R971Z.mp4@0.000-9.350",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/R971Z.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 9.35,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/R971Z.mp4@5.100-20.800",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/R971Z.mp4",
+"kind": "video",
+"start": 5.1,
+"end": 20.8,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/R9NRA.mp4@6.208-30.792",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/R9NRA.mp4",
+"kind": "video",
+"start": 6.208333333333332,
+"end": 30.791666666666668,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/S3TZ1.mp4@4.900-13.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/S3TZ1.mp4",
+"kind": "video",
+"start": 4.9,
+"end": 13.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/S673O.mp4@0.000-26.150",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/S673O.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 26.15,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/TIPFG.mp4@0.000-13.500",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/TIPFG.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 13.5,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/TK76G.mp4@0.000-12.100",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/TK76G.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 12.100000000000001,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/TU1C9.mp4@9.900-26.700",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/TU1C9.mp4",
+"kind": "video",
+"start": 9.9,
+"end": 26.7,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/TVCQF.mp4@6.500-17.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/TVCQF.mp4",
+"kind": "video",
+"start": 6.5,
+"end": 17.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/TZL6H.mp4@3.200-30.800",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/TZL6H.mp4",
+"kind": "video",
+"start": 3.1999999999999993,
+"end": 30.8,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/TZL6H.mp4@6.000-26.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/TZL6H.mp4",
+"kind": "video",
+"start": 6.0,
+"end": 26.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/V0ZD9.mp4@0.500-24.750",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/V0ZD9.mp4",
+"kind": "video",
+"start": 0.5,
+"end": 24.75,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/V3SOF.mp4@0.000-14.800",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/V3SOF.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 14.799999999999999,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/V9W9C.mp4@29.200-37.000",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/V9W9C.mp4",
+"kind": "video",
+"start": 29.2,
+"end": 37.0,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/W7CR5.mp4@0.000-11.200",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/W7CR5.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 11.2,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/WP5RH.mp4@5.800-22.100",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/WP5RH.mp4",
+"kind": "video",
+"start": 5.8,
+"end": 22.1,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/XFRYR.mp4@8.800-16.900",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/XFRYR.mp4",
+"kind": "video",
+"start": 8.8,
+"end": 16.9,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/XLR4B.mp4@0.400-24.075",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/XLR4B.mp4",
+"kind": "video",
+"start": 0.4,
+"end": 24.075,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/Z6LYG.mp4@10.800-37.725",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/Z6LYG.mp4",
+"kind": "video",
+"start": 10.8,
+"end": 37.724999999999994,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/ZS9XR.mp4@23.300-43.200",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/ZS9XR.mp4",
+"kind": "video",
+"start": 23.3,
+"end": 43.2,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/ZZ2SF.mp4@10.200-26.500",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/ZZ2SF.mp4",
+"kind": "video",
+"start": 10.2,
+"end": 26.5,
+"fps": null
+},
+{
+"key": "mvbench/star/Charades_v1_480/ZZ89F.mp4@0.000-15.350",
+"bench": "mvbench",
+"zip": "star",
+"file": "star/Charades_v1_480/ZZ89F.mp4",
+"kind": "video",
+"start": 0.0,
+"end": 15.35,
+"fps": null
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/castle_s03e20_seg02_clip_24@42.760-76.070",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/castle_s03e20_seg02_clip_24",
+"kind": "frames",
+"start": 42.76,
+"end": 76.07,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/castle_s06e14_seg02_clip_26@0.000-27.760",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/castle_s06e14_seg02_clip_26",
+"kind": "frames",
+"start": 0.0,
+"end": 27.76,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/castle_s06e16_seg02_clip_25@0.000-35.650",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/castle_s06e16_seg02_clip_25",
+"kind": "frames",
+"start": 0.0,
+"end": 35.65,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/castle_s07e22_seg02_clip_15@0.000-34.660",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/castle_s07e22_seg02_clip_15",
+"kind": "frames",
+"start": 0.0,
+"end": 34.66,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/friends_s03e23_seg02_clip_08@0.000-33.090",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/friends_s03e23_seg02_clip_08",
+"kind": "frames",
+"start": 0.0,
+"end": 33.09,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/friends_s04e06_seg02_clip_07@2.800-37.260",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/friends_s04e06_seg02_clip_07",
+"kind": "frames",
+"start": 2.8,
+"end": 37.26,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/friends_s06e12_seg02_clip_14@23.120-61.640",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/friends_s06e12_seg02_clip_14",
+"kind": "frames",
+"start": 23.12,
+"end": 61.64,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/friends_s08e10_seg02_clip_09@18.860-53.980",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/friends_s08e10_seg02_clip_09",
+"kind": "frames",
+"start": 18.86,
+"end": 53.98,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/friends_s09e21_seg02_clip_03@0.300-27.450",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/friends_s09e21_seg02_clip_03",
+"kind": "frames",
+"start": 0.3,
+"end": 27.45,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/grey_s02e25_seg02_clip_11@57.260-90.180",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/grey_s02e25_seg02_clip_11",
+"kind": "frames",
+"start": 57.26,
+"end": 90.18,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/grey_s03e05_seg02_clip_12@36.170-63.420",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/grey_s03e05_seg02_clip_12",
+"kind": "frames",
+"start": 36.17,
+"end": 63.42,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/house_s01e14_seg02_clip_16@64.420-92.030",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/house_s01e14_seg02_clip_16",
+"kind": "frames",
+"start": 64.42,
+"end": 92.03,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/house_s03e16_seg02_clip_10@58.540-88.020",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/house_s03e16_seg02_clip_10",
+"kind": "frames",
+"start": 58.54,
+"end": 88.02,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/house_s04e05_seg02_clip_20@55.040-90.220",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/house_s04e05_seg02_clip_20",
+"kind": "frames",
+"start": 55.04,
+"end": 90.22,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/house_s07e06_seg02_clip_17@45.850-77.060",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/house_s07e06_seg02_clip_17",
+"kind": "frames",
+"start": 45.85,
+"end": 77.06,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/s02e14_seg01_clip_01@10.820-46.020",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/s02e14_seg01_clip_01",
+"kind": "frames",
+"start": 10.82,
+"end": 46.02,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/s03e01_seg02_clip_02@0.000-31.040",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/s03e01_seg02_clip_02",
+"kind": "frames",
+"start": 0.0,
+"end": 31.04,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/s03e12_seg01_clip_00@97.370-124.040",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/s03e12_seg01_clip_00",
+"kind": "frames",
+"start": 97.37,
+"end": 124.04,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/s04e05_seg02_clip_13@0.000-27.770",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/s04e05_seg02_clip_13",
+"kind": "frames",
+"start": 0.0,
+"end": 27.77,
+"fps": 3.0
+},
+{
+"key": "mvbench/tvqa/frames_fps3_hq/s08e22_seg02_clip_16@19.380-52.380",
+"bench": "mvbench",
+"zip": "tvqa",
+"file": "tvqa/frames_fps3_hq/s08e22_seg02_clip_16",
+"kind": "frames",
+"start": 19.38,
+"end": 52.38,
+"fps": 3.0
+},
+{
+"key": "mvbench/vlnqa/forward/1111_frame58.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/1111_frame58.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/forward/1676_frame44.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/1676_frame44.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/forward/3525_frame52.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/3525_frame52.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/forward/4474_frame36.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/4474_frame36.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/forward/4903_frame37.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/4903_frame37.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/forward/6671_frame35.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/6671_frame35.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/forward/7079_frame32.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/forward/7079_frame32.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/left/1194_frame53.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/left/1194_frame53.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/left/2380_frame36.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/left/2380_frame36.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/left/4504_frame52.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/left/4504_frame52.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/left/5148_frame38.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/left/5148_frame38.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/left/5952_frame39.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/left/5952_frame39.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/right/254_frame60.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/right/254_frame60.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/right/478_frame38.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/right/478_frame38.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/right/5627_frame35.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/right/5627_frame35.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/stop/2141_frame54.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/stop/2141_frame54.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/stop/2834_frame31.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/stop/2834_frame31.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/stop/2905_frame30.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/stop/2905_frame30.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/stop/3529_frame63.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/stop/3529_frame63.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "mvbench/vlnqa/stop/5039_frame54.mp4",
+"bench": "mvbench",
+"zip": "vlnqa",
+"file": "vlnqa/stop/5039_frame54.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/-QuCz7kxBr8",
+"bench": "videomme",
+"file": "-QuCz7kxBr8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/-qTAeVGl_e8",
+"bench": "videomme",
+"file": "-qTAeVGl_e8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/0IdYJGBmguM",
+"bench": "videomme",
+"file": "0IdYJGBmguM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/0RxMZBLeqRI",
+"bench": "videomme",
+"file": "0RxMZBLeqRI.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/27YZLpw0M98",
+"bench": "videomme",
+"file": "27YZLpw0M98.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/2ka5AleJ48I",
+"bench": "videomme",
+"file": "2ka5AleJ48I.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/4ME5ZfDg2aw",
+"bench": "videomme",
+"file": "4ME5ZfDg2aw.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/4VniCsSusJs",
+"bench": "videomme",
+"file": "4VniCsSusJs.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/54YD3Gv-3MI",
+"bench": "videomme",
+"file": "54YD3Gv-3MI.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/5LU_XY0z2ZY",
+"bench": "videomme",
+"file": "5LU_XY0z2ZY.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/6DbsOZU8mBM",
+"bench": "videomme",
+"file": "6DbsOZU8mBM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/6Z_XNM_iT4g",
+"bench": "videomme",
+"file": "6Z_XNM_iT4g.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/7D-gxaie6UI",
+"bench": "videomme",
+"file": "7D-gxaie6UI.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/80p80ynsZ78",
+"bench": "videomme",
+"file": "80p80ynsZ78.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/8TNPeimqOO0",
+"bench": "videomme",
+"file": "8TNPeimqOO0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/8UQFaVCV8S8",
+"bench": "videomme",
+"file": "8UQFaVCV8S8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/8e05W-wi38g",
+"bench": "videomme",
+"file": "8e05W-wi38g.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/91fi6egFsyA",
+"bench": "videomme",
+"file": "91fi6egFsyA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/9QXXL96y3A0",
+"bench": "videomme",
+"file": "9QXXL96y3A0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/Atf_Af1q_5w",
+"bench": "videomme",
+"file": "Atf_Af1q_5w.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/B7-6lRo2m4Y",
+"bench": "videomme",
+"file": "B7-6lRo2m4Y.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/B9He5DVePvk",
+"bench": "videomme",
+"file": "B9He5DVePvk.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/BjmPvovl-V4",
+"bench": "videomme",
+"file": "BjmPvovl-V4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/CC9VeHrI3Es",
+"bench": "videomme",
+"file": "CC9VeHrI3Es.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/DfZIv2FKWj4",
+"bench": "videomme",
+"file": "DfZIv2FKWj4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/E-YnmCB6yjo",
+"bench": "videomme",
+"file": "E-YnmCB6yjo.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/ElWG0_kjy_Y",
+"bench": "videomme",
+"file": "ElWG0_kjy_Y.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/FMdEkj5HEqg",
+"bench": "videomme",
+"file": "FMdEkj5HEqg.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/FQd5bo9nIZs",
+"bench": "videomme",
+"file": "FQd5bo9nIZs.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/GPOv72Awo68",
+"bench": "videomme",
+"file": "GPOv72Awo68.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/H54zMD-9Q-8",
+"bench": "videomme",
+"file": "H54zMD-9Q-8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/HiJb_2dvuHc",
+"bench": "videomme",
+"file": "HiJb_2dvuHc.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/HvKpnaXYUPU",
+"bench": "videomme",
+"file": "HvKpnaXYUPU.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/IqejFRAcys8",
+"bench": "videomme",
+"file": "IqejFRAcys8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/J5Npf2xJpag",
+"bench": "videomme",
+"file": "J5Npf2xJpag.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/LFGE_8SoYVA",
+"bench": "videomme",
+"file": "LFGE_8SoYVA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/Lv7cYKTYE2g",
+"bench": "videomme",
+"file": "Lv7cYKTYE2g.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/Lyv_2usFQA0",
+"bench": "videomme",
+"file": "Lyv_2usFQA0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/MXKDvuEkSF0",
+"bench": "videomme",
+"file": "MXKDvuEkSF0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/MZdvZBy1bE8",
+"bench": "videomme",
+"file": "MZdvZBy1bE8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/M_lwC5zPkyo",
+"bench": "videomme",
+"file": "M_lwC5zPkyo.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/MiPw-RZMHCQ",
+"bench": "videomme",
+"file": "MiPw-RZMHCQ.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/NrtwBO_nyFA",
+"bench": "videomme",
+"file": "NrtwBO_nyFA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/OApAF--FqLA",
+"bench": "videomme",
+"file": "OApAF--FqLA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/PYOyMK2Jw7g",
+"bench": "videomme",
+"file": "PYOyMK2Jw7g.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/QhL6ICNQ_So",
+"bench": "videomme",
+"file": "QhL6ICNQ_So.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/S1nUMsPC1-0",
+"bench": "videomme",
+"file": "S1nUMsPC1-0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/SBssmtYTJpM",
+"bench": "videomme",
+"file": "SBssmtYTJpM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/SFmocFLXg0Y",
+"bench": "videomme",
+"file": "SFmocFLXg0Y.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/SrqTAg6n798",
+"bench": "videomme",
+"file": "SrqTAg6n798.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/TGom0uiW130",
+"bench": "videomme",
+"file": "TGom0uiW130.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/U9-Qy3H_UBY",
+"bench": "videomme",
+"file": "U9-Qy3H_UBY.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/VmNBt1tzC6k",
+"bench": "videomme",
+"file": "VmNBt1tzC6k.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/WmVLcj-XKnM",
+"bench": "videomme",
+"file": "WmVLcj-XKnM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/ZFtxvf72NxA",
+"bench": "videomme",
+"file": "ZFtxvf72NxA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/ZGGDKC3GlrI",
+"bench": "videomme",
+"file": "ZGGDKC3GlrI.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/ZXoaMa6jlO4",
+"bench": "videomme",
+"file": "ZXoaMa6jlO4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/_8lBR0E_Tx8",
+"bench": "videomme",
+"file": "_8lBR0E_Tx8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/_CqKv0Y1FB0",
+"bench": "videomme",
+"file": "_CqKv0Y1FB0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/_KU4X06VNiE",
+"bench": "videomme",
+"file": "_KU4X06VNiE.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/_qepWb_NVj4",
+"bench": "videomme",
+"file": "_qepWb_NVj4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/bFuVjFacj_E",
+"bench": "videomme",
+"file": "bFuVjFacj_E.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/bOUSkh5PInA",
+"bench": "videomme",
+"file": "bOUSkh5PInA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/dLjOLXmu68M",
+"bench": "videomme",
+"file": "dLjOLXmu68M.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/drbi6HK1gSc",
+"bench": "videomme",
+"file": "drbi6HK1gSc.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/dy8AvyRlXpQ",
+"bench": "videomme",
+"file": "dy8AvyRlXpQ.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/e-P5IFTqB98",
+"bench": "videomme",
+"file": "e-P5IFTqB98.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/eAIKvD_gLJo",
+"bench": "videomme",
+"file": "eAIKvD_gLJo.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/eno3UMEMQJI",
+"bench": "videomme",
+"file": "eno3UMEMQJI.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/f-1xE_5uXDg",
+"bench": "videomme",
+"file": "f-1xE_5uXDg.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/fLO5Ww0V2qU",
+"bench": "videomme",
+"file": "fLO5Ww0V2qU.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/gHXaUDx7P0Y",
+"bench": "videomme",
+"file": "gHXaUDx7P0Y.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/h1cv8Fsn4eU",
+"bench": "videomme",
+"file": "h1cv8Fsn4eU.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/hYTYb5sGznw",
+"bench": "videomme",
+"file": "hYTYb5sGznw.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/hsKmC7RwHvo",
+"bench": "videomme",
+"file": "hsKmC7RwHvo.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/jIx5Zi84Z3Q",
+"bench": "videomme",
+"file": "jIx5Zi84Z3Q.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/jb-To6qJcxU",
+"bench": "videomme",
+"file": "jb-To6qJcxU.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/k2FIFQIYBvA",
+"bench": "videomme",
+"file": "k2FIFQIYBvA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/kg6L6LL523Q",
+"bench": "videomme",
+"file": "kg6L6LL523Q.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/l73rmrLTHQc",
+"bench": "videomme",
+"file": "l73rmrLTHQc.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/lNO6cYxqMZk",
+"bench": "videomme",
+"file": "lNO6cYxqMZk.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/lmlw4NNZBbw",
+"bench": "videomme",
+"file": "lmlw4NNZBbw.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/mBD-TPIHbUs",
+"bench": "videomme",
+"file": "mBD-TPIHbUs.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/mOiEOs3ZlT8",
+"bench": "videomme",
+"file": "mOiEOs3ZlT8.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/n3IYmdy6d4Y",
+"bench": "videomme",
+"file": "n3IYmdy6d4Y.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/p84O3JAp_IM",
+"bench": "videomme",
+"file": "p84O3JAp_IM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/pmF41T52nJs",
+"bench": "videomme",
+"file": "pmF41T52nJs.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/pwVJizpCuDQ",
+"bench": "videomme",
+"file": "pwVJizpCuDQ.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/qK4G2KpmqFU",
+"bench": "videomme",
+"file": "qK4G2KpmqFU.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/qNWL4S5bDt4",
+"bench": "videomme",
+"file": "qNWL4S5bDt4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/qu9ImFMLYxw",
+"bench": "videomme",
+"file": "qu9ImFMLYxw.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/rSnQR7vGqMY",
+"bench": "videomme",
+"file": "rSnQR7vGqMY.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/t61Wl2HVwFo",
+"bench": "videomme",
+"file": "t61Wl2HVwFo.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/tiMaUSvlzIU",
+"bench": "videomme",
+"file": "tiMaUSvlzIU.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/uJFbOrNrL3w",
+"bench": "videomme",
+"file": "uJFbOrNrL3w.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/uVR-DZQuRbM",
+"bench": "videomme",
+"file": "uVR-DZQuRbM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/umfD-K4OTKk",
+"bench": "videomme",
+"file": "umfD-K4OTKk.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/uzyYKAPcfmE",
+"bench": "videomme",
+"file": "uzyYKAPcfmE.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/v0m3E_uSyFg",
+"bench": "videomme",
+"file": "v0m3E_uSyFg.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/vQTQJ1Mlzqo",
+"bench": "videomme",
+"file": "vQTQJ1Mlzqo.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/x6jPuXwtxCM",
+"bench": "videomme",
+"file": "x6jPuXwtxCM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/y9Fne3oUwX4",
+"bench": "videomme",
+"file": "y9Fne3oUwX4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/yQ6VOOd73MA",
+"bench": "videomme",
+"file": "yQ6VOOd73MA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/yh-EHgkFci4",
+"bench": "videomme",
+"file": "yh-EHgkFci4.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/yk4eWjYVNYg",
+"bench": "videomme",
+"file": "yk4eWjYVNYg.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/z2I5J1ArmeM",
+"bench": "videomme",
+"file": "z2I5J1ArmeM.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/z7SoAIq20lA",
+"bench": "videomme",
+"file": "z7SoAIq20lA.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+},
+{
+"key": "videomme/zbvamKv81o0",
+"bench": "videomme",
+"file": "zbvamKv81o0.mp4",
+"kind": "video",
+"start": null,
+"end": null,
+"fps": null
+}
+]

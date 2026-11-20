@@ -1,40 +1,32 @@
-"""Public development (train-split) evaluator for the video-token pruning gym.
+"""Train-split evaluator: video-token pruning scored by LLaVA-OneVision-7B video QA.
 
 Usage (no arguments scores every method registered under ``outputs/*.json``):
 
     python eval/train/evaluate.py [--outputs outputs/a.json ...] [--scores scoring/scores_train.json]
 
-A *method* is a manifest ``outputs/<name>.json``::
+Same contract and measurement as the hidden evaluator, on the public train split:
+the method inputs are the precomputed shards ``data/downloads/train/shard_XXX.npz``
+(built by ``data/build_train.py``) and the questions with their answers are
+``data/benchmark/train_questions.json``.  For every shard and experiment the
+method command is run on an input directory holding ``features.npz`` and
+``task.json``; its ``.npz`` output (retained positions, convex merge weights)
+is validated, every retained token is rebuilt here from the original tokens and
+placed at its original position, and LLaVA-OneVision-7B answers each question.
+Raw outputs are kept under ``outputs/runs/train/`` for inspection.
 
-    {"method": "my_method",
-     "command": "python my_code.py --input {input} --output {output}"}
-
-For every experiment this evaluator runs the command once on the public train
-inputs ``data/downloads/<experiment>_train_inputs.npz`` and writes the raw
-method output to ``outputs/runs/train/<name>/<experiment>.json``.  The input file
-holds ``token_features`` [V, F, 196, 768] (float16), ``salience`` [V, F, 196],
-``frame_features`` [V, F, 768], ``video_ids`` [V], ``grid_hw`` = (14, 14),
-``retention_ratio`` and ``budget_tokens`` (maximum retained tokens per video,
-``frames * floor(196 * retention_ratio)``).
-
-The output JSON must be ``{"videos": [{"video_id": int, "positions": [...],
-"sources": [...]}, ...]}``: ``positions`` are flat token indices
-``frame * 196 + token`` of the retained tokens (each kept at its original
-spatio-temporal position); ``sources[i]`` is ``null`` for an unmodified token or
-``[[source indices], [weights]]`` for a token whose feature is the convex
-combination of original tokens of the same video (weights finite, >= 0, summing
-to 1).  The evaluator rebuilds every retained feature itself from these
-weights.  Any invalid output, missing video or budget overrun scores the method
-as failed (worst value of every metric).  This file shares no code with the
-held-out evaluator.
+Any failure on any shard gives that method the worst value of every metric of
+the experiment.  This file shares no code with ``eval/test/``.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import re
 import shlex
+import shutil
 import subprocess
 import time
 import traceback
@@ -43,48 +35,85 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DOWNLOADS = ROOT / "data" / "downloads"
-RUN_DIR = ROOT / "outputs" / "runs" / "train"
+TRAIN = ROOT / "data" / "downloads" / "train"
+QUESTIONS = ROOT / "data" / "benchmark" / "train_questions.json"
+MODEL_DIR = ROOT / "data" / "downloads" / "llava-onevision-qwen2-7b-ov-hf"
+RUNS = ROOT / "outputs" / "runs" / "train"
 
 EXPERIMENTS = {
-    "video_token_pruning_r10": {"frames": 32, "retention": 0.10},
-    "long_video_pruning_r10": {"frames": 64, "retention": 0.10},
+    "videoqa_r10": {"retention": 0.10},
+    "videoqa_r5": {"retention": 0.05},
 }
+FRAMES = 32
 TOKENS_PER_FRAME = 196
-MASS_MIN = 0.5
+TOTAL_TOKENS = FRAMES * TOKENS_PER_FRAME
+BENCHES = ("videomme", "mvbench", "mlvu")
 WEIGHT_TOL = 1e-3
 METHOD_TIMEOUT = 3600
-SCORE_WEIGHTS = {"frame": 1.0 / 3.0, "shot": 1.0 / 3.0, "fidelity": 1.0 / 3.0}
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}$")
+SYSTEM_PREFIX = "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n"
+USER_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n"
 
 
 def budget_tokens(exp: str) -> int:
-    """frames * floor(196 * r): 608 tokens for 32 frames, 1216 for 64 frames at r = 10%."""
-    spec = EXPERIMENTS[exp]
-    return spec["frames"] * int(spec["retention"] * TOKENS_PER_FRAME)
+    return FRAMES * int(TOKENS_PER_FRAME * EXPERIMENTS[exp]["retention"])
 
 
 def worst_metrics(exp: str) -> dict:
-    return {
-        "video_understanding_score": 0.0,
-        "frame_object_recall": 0.0,
-        "shot_object_recall": 0.0,
-        "object_feature_fidelity": 0.0,
-        "context_reconstruction": 0.0,
-        "retained_token_ratio": 100.0,
-        "avg_retained_tokens": float(EXPERIMENTS[exp]["frames"] * TOKENS_PER_FRAME),
-    }
+    out = {"avg_accuracy": 0.0}
+    out.update({f"{b}_accuracy": 0.0 for b in BENCHES})
+    out.update({"correct_option_probability": 0.0, "retained_token_ratio": 100.0,
+                "avg_retained_tokens": float(TOTAL_TOKENS)})
+    return out
 
 
-def load_split(exp: str) -> tuple[Path, dict, dict]:
-    in_path = DOWNLOADS / f"{exp}_train_inputs.npz"
-    with np.load(in_path, allow_pickle=False) as z:
-        arrays = {k: z[k] for k in ("token_features", "frame_features", "salience", "video_ids")}
-    with np.load(DOWNLOADS / f"{exp}_train_labels.npz", allow_pickle=False) as z:
-        labels = {k: z[k] for k in z.files}
-    if not np.array_equal(labels["video_ids"], arrays["video_ids"]):
-        raise ValueError(f"{exp}: label video ids do not match the inputs")
-    return in_path, arrays, labels
+class QAScorer:
+    """Frozen LLaVA-OneVision-7B language model answering multiple-choice questions."""
+
+    def __init__(self, device: str):
+        import torch
+        from transformers import AutoTokenizer, LlavaOnevisionForConditionalGeneration
+
+        self.torch, self.device = torch, device
+        kwargs = {"torch_dtype": torch.float16, "low_cpu_mem_usage": True, "attn_implementation": "sdpa"}
+        try:
+            import accelerate  # noqa: F401
+            kwargs["device_map"] = {"": device}
+            model = LlavaOnevisionForConditionalGeneration.from_pretrained(MODEL_DIR, **kwargs)
+        except ImportError:
+            model = LlavaOnevisionForConditionalGeneration.from_pretrained(MODEL_DIR, **kwargs).to(device)
+        model.eval()
+        self.lm = model.language_model
+        self.embed = self.lm.get_input_embeddings()
+        self.newline = model.image_newline.detach().to(device=device, dtype=torch.float16).reshape(1, -1)
+        del model.vision_tower
+        self.tok = AutoTokenizer.from_pretrained(MODEL_DIR)
+        self.prefix_ids = self.tok(SYSTEM_PREFIX, add_special_tokens=False).input_ids
+        self.letter_ids = {}
+        for letter in "ABCDEFGH":
+            ids = self.tok(letter, add_special_tokens=False).input_ids
+            if len(ids) != 1:
+                raise ValueError(f"option letter {letter} is not a single token")
+            self.letter_ids[letter] = ids[0]
+        with torch.no_grad():
+            self.prefix_emb = self.embed(torch.tensor(self.prefix_ids, device=device))
+
+    def answer(self, video_emb, positions: np.ndarray, question: dict) -> tuple[str, np.ndarray]:
+        torch = self.torch
+        text = "\n" + question["prompt"] + USER_SUFFIX + question["answer_prefix"]
+        suf_ids = self.tok(text, add_special_tokens=False).input_ids
+        p = len(self.prefix_ids)
+        with torch.no_grad():
+            suf = self.embed(torch.tensor(suf_ids, device=self.device))
+            emb = torch.cat([self.prefix_emb, video_emb, self.newline, suf], dim=0)[None]
+            pos = np.concatenate([np.arange(p), p + positions, [p + TOTAL_TOKENS],
+                                  p + TOTAL_TOKENS + 1 + np.arange(len(suf_ids))])
+            pos_t = torch.from_numpy(pos.astype(np.int64)).to(self.device)[None]
+            hidden = self.lm.model(inputs_embeds=emb, position_ids=pos_t, use_cache=False).last_hidden_state
+            logits = self.lm.lm_head(hidden[0, -1]).float()
+        letters = question["options"]
+        lg = logits[[self.letter_ids[l] for l in letters]].cpu().numpy()
+        return letters[int(np.argmax(lg))], lg
 
 
 def discover(paths: list[Path]) -> list[dict]:
@@ -97,10 +126,8 @@ def discover(paths: list[Path]) -> list[dict]:
             if not isinstance(manifest, dict):
                 raise ValueError("manifest must be a JSON object")
             cand = manifest.get("method")
-            if isinstance(cand, str):
-                cand = cand.strip().lstrip("_.-")
-                if NAME_RE.match(cand):
-                    name = cand
+            if isinstance(cand, str) and NAME_RE.match(cand.strip().lstrip("_.-")):
+                name = cand.strip().lstrip("_.-")
             command = manifest.get("command")
             if not isinstance(command, str) or "{input}" not in command or "{output}" not in command:
                 raise ValueError("manifest needs a 'command' string with {input} and {output} placeholders")
@@ -117,253 +144,247 @@ def discover(paths: list[Path]) -> list[dict]:
     return methods
 
 
-def run_method(entry: dict, exp: str, input_path: Path) -> tuple[Path | None, str | None]:
-    out_dir = RUN_DIR / entry["name"]
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{exp}.json"
-    log_path = out_dir / f"{exp}.log"
-    out_path.unlink(missing_ok=True)
+def run_method(entry: dict, input_dir: Path, out_path: Path) -> str | None:
+    log_path = out_path.with_suffix(".log")
     command = (entry["manifest"]["command"]
-               .replace("{input}", shlex.quote(str(input_path)))
-               .replace("{output}", shlex.quote(str(out_path)))
-               .replace("{experiment}", shlex.quote(exp)))
+               .replace("{input}", shlex.quote(str(input_dir)))
+               .replace("{output}", shlex.quote(str(out_path))))
     try:
         with log_path.open("w") as log:
             proc = subprocess.run(["bash", "-c", command], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                                   timeout=METHOD_TIMEOUT)
     except subprocess.TimeoutExpired:
-        return None, f"timed out after {METHOD_TIMEOUT}s"
+        return f"timed out after {METHOD_TIMEOUT}s"
     if proc.returncode != 0:
-        tail = log_path.read_text(errors="replace")[-600:]
-        return None, f"command exited with {proc.returncode}: {tail}"
+        return f"command exited with {proc.returncode}: {log_path.read_text(errors='replace')[-600:]}"
     if not out_path.exists():
-        return None, "command produced no output file"
-    return out_path, None
+        return "command produced no output file"
+    return None
 
 
-def _int_array(values, what: str) -> np.ndarray:
-    arr = np.asarray(values)
-    if arr.ndim != 1 or arr.size == 0 or arr.dtype.kind not in "iu":
-        raise ValueError(f"{what} must be a non-empty list of integers")
-    return arr.astype(np.int64)
+def _ints(a, what: str) -> np.ndarray:
+    a = np.asarray(a)
+    if a.ndim != 1 or a.dtype.kind not in "iu":
+        raise ValueError(f"{what} must be a 1-d integer array")
+    return a.astype(np.int64)
 
 
-def parse_output(obj, video_ids: np.ndarray, frames: int, budget: int) -> dict:
-    if not isinstance(obj, dict) or not isinstance(obj.get("videos"), list):
-        raise ValueError("output must be an object with a 'videos' list")
-    by_id = {}
-    for video in obj["videos"]:
-        if not isinstance(video, dict):
-            raise ValueError("every video entry must be an object")
-        vid = video.get("video_id")
-        if not isinstance(vid, int) or isinstance(vid, bool):
-            raise ValueError("video_id must be an integer")
-        if vid in by_id:
-            raise ValueError(f"duplicate video_id {vid}")
-        by_id[vid] = video
-    total = frames * TOKENS_PER_FRAME
-    parsed = {}
+def validate(path: Path, video_ids: np.ndarray, budget: int) -> dict:
+    with np.load(path, allow_pickle=False) as z:
+        vids, keep_ptr, pos = _ints(z["video_ids"], "video_ids"), _ints(z["keep_ptr"], "keep_ptr"), _ints(z["positions"], "positions")
+        src_ptr, src_idx, w = _ints(z["src_ptr"], "src_ptr"), _ints(z["src_index"], "src_index"), np.asarray(z["src_weight"])
+    if w.ndim != 1 or w.dtype.kind != "f" or len(w) != len(src_idx):
+        raise ValueError("src_weight must be a 1-d float array aligned with src_index")
+    w = w.astype(np.float64)
+    if len(keep_ptr) != len(vids) + 1 or keep_ptr[0] != 0 or keep_ptr[-1] != len(pos) or np.any(np.diff(keep_ptr) < 0):
+        raise ValueError("keep_ptr must be offsets of length len(video_ids)+1 into positions")
+    if len(src_ptr) != len(pos) + 1 or src_ptr[0] != 0 or src_ptr[-1] != len(src_idx) or np.any(np.diff(src_ptr) < 1):
+        raise ValueError("src_ptr must be offsets of length len(positions)+1 with at least one source per token")
+    if len(set(vids.tolist())) != len(vids):
+        raise ValueError("duplicate video_id")
+    if not np.all(np.isfinite(w)) or np.any(w < 0):
+        raise ValueError("merge weights must be finite and non-negative")
+    if len(src_idx) and (src_idx.min() < 0 or src_idx.max() >= TOTAL_TOKENS):
+        raise ValueError("source index out of range")
+    sums = np.add.reduceat(w, src_ptr[:-1]) if len(w) else np.zeros(0)
+    if np.any(np.abs(sums - 1.0) > WEIGHT_TOL):
+        raise ValueError("the merge weights of every retained token must sum to 1")
+    row = {int(v): i for i, v in enumerate(vids)}
+    out = {}
     for vid in (int(v) for v in video_ids):
-        if vid not in by_id:
+        if vid not in row:
             raise ValueError(f"missing video_id {vid}")
-        video = by_id[vid]
-        pos = _int_array(video.get("positions"), f"video {vid} positions")
-        if len(pos) > budget:
-            raise ValueError(f"video {vid} retains {len(pos)} tokens, budget is {budget}")
-        if pos.min() < 0 or pos.max() >= total:
-            raise ValueError(f"video {vid} has a position outside [0, {total})")
-        if len(np.unique(pos)) != len(pos):
-            raise ValueError(f"video {vid} has duplicate positions")
-        sources = video.get("sources")
-        if sources is None:
-            sources = [None] * len(pos)
-        if not isinstance(sources, list) or len(sources) != len(pos):
-            raise ValueError(f"video {vid} sources must align with positions")
-        out_src = []
-        for src in sources:
-            if src is None:
-                out_src.append(None)
-                continue
-            if not isinstance(src, list) or len(src) != 2:
-                raise ValueError(f"video {vid}: a source entry must be [indices, weights]")
-            idx = _int_array(src[0], f"video {vid} source indices")
-            w = np.asarray(src[1], dtype=np.float64)
-            if w.shape != idx.shape:
-                raise ValueError(f"video {vid}: source weights must align with source indices")
-            if idx.min() < 0 or idx.max() >= total:
-                raise ValueError(f"video {vid}: source index out of range")
-            if not np.all(np.isfinite(w)) or np.any(w < 0) or abs(float(w.sum()) - 1.0) > WEIGHT_TOL:
-                raise ValueError(f"video {vid}: merge weights must be finite, non-negative and sum to 1")
-            out_src.append((idx, w / w.sum()))
-        parsed[vid] = (pos, out_src)
-    return parsed
+        i = row[vid]
+        a, b = keep_ptr[i], keep_ptr[i + 1]
+        p = pos[a:b]
+        if not 1 <= len(p) <= budget:
+            raise ValueError(f"video {vid} retains {len(p)} tokens, allowed 1..{budget}")
+        if p.min() < 0 or p.max() >= TOTAL_TOKENS or len(set(p.tolist())) != len(p):
+            raise ValueError(f"video {vid}: positions out of range or duplicated")
+        counts = np.diff(src_ptr[a:b + 1])
+        owner = np.repeat(np.arange(len(p)), counts)
+        s0, s1 = src_ptr[a], src_ptr[b]
+        out[vid] = (p, owner, src_idx[s0:s1], w[s0:s1] / np.repeat(sums[a:b], counts))
+    return out
 
 
-def score_video(tokens: np.ndarray, inst: np.ndarray, shot: np.ndarray, pos: np.ndarray, sources: list) -> dict:
-    frames, n_tok, dim = tokens.shape
-    x = tokens.reshape(frames * n_tok, dim).astype(np.float32)
-    lab = inst.reshape(-1).astype(np.int64)
-    merged = np.empty((len(pos), dim), dtype=np.float32)
-    pos_lab = lab[pos]
-    hits = set()
-    for r, (p, src) in enumerate(zip(pos, sources)):
-        if src is None:
-            merged[r] = x[p]
-            mass = 1.0
-        else:
-            idx, w = src
-            merged[r] = (w[:, None] * x[idx]).sum(axis=0)
-            mass = float(w[lab[idx] == pos_lab[r]].sum())
-        if pos_lab[r] > 0 and mass >= MASS_MIN - 1e-9:
-            hits.add((int(pos_lab[r]), int(p) // n_tok))
-
-    xn = x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-6)
-    mn = merged / np.maximum(np.linalg.norm(merged, axis=1, keepdims=True), 1e-6)
-    ret_frame = pos // n_tok
-
-    frame_fracs, shot_hits, fidelity = [], [], []
-    for s in np.unique(shot):
-        shot_frames = np.nonzero(shot == s)[0]
-        present: dict[int, list[int]] = {}
-        for f in shot_frames:
-            for k in np.unique(inst[f]):
-                if k > 0:
-                    present.setdefault(int(k), []).append(int(f))
-        if not present:
-            continue
-        in_shot = np.isin(ret_frame, shot_frames)
-        shot_tok = (shot_frames[:, None] * n_tok + np.arange(n_tok)[None, :]).reshape(-1)
-        shot_lab = lab[shot_tok]
-        for k, fs in present.items():
-            n_hit = sum(1 for f in fs if (k, f) in hits)
-            frame_fracs.append(n_hit / len(fs))
-            shot_hits.append(1.0 if n_hit else 0.0)
-            if in_shot.any():
-                mu = x[shot_tok[shot_lab == k]].mean(axis=0)
-                mu = mu / max(float(np.linalg.norm(mu)), 1e-6)
-                fidelity.append(max(0.0, float((mn[in_shot] @ mu).max())))
-            else:
-                fidelity.append(0.0)
-
-    sims = xn @ mn.T
-    tok_shot = np.repeat(shot.astype(np.int64), n_tok)
-    ret_shot = shot.astype(np.int64)[pos // n_tok]
-    sims[tok_shot[:, None] != ret_shot[None, :]] = -np.inf
-    best = sims.max(axis=1)
-    best = np.where(np.isfinite(best), np.maximum(best, 0.0), 0.0)
-    return {
-        "frame_sum": float(np.sum(frame_fracs)),
-        "shot_sum": float(np.sum(shot_hits)),
-        "fidelity_sum": float(np.sum(fidelity)),
-        "pairs": len(frame_fracs),
-        "recon": float(best.mean()),
-        "retained": int(len(pos)),
-        "total": int(frames * n_tok),
-    }
+def merged_tokens(torch, tokens, entry) -> tuple:
+    p, owner, src, w = entry
+    order = np.argsort(p, kind="stable")
+    rank = np.empty_like(order)
+    rank[order] = np.arange(len(order))
+    idx = torch.from_numpy(np.stack([rank[owner], src])).to(tokens.device)
+    W = torch.sparse_coo_tensor(idx, torch.from_numpy(w.astype(np.float32)).to(tokens.device),
+                                (len(p), TOTAL_TOKENS)).coalesce()
+    return torch.sparse.mm(W, tokens.float()).to(tokens.dtype), p[order]
 
 
-def aggregate(per_video: list[dict]) -> dict:
-    pairs = max(1, sum(v["pairs"] for v in per_video))
-    frame = 100.0 * sum(v["frame_sum"] for v in per_video) / pairs
-    shot = 100.0 * sum(v["shot_sum"] for v in per_video) / pairs
-    fidelity = sum(v["fidelity_sum"] for v in per_video) / pairs
-    recon = float(np.mean([v["recon"] for v in per_video]))
-    ratio = 100.0 * float(np.mean([v["retained"] / v["total"] for v in per_video]))
-    return {
-        "video_understanding_score": SCORE_WEIGHTS["frame"] * frame + SCORE_WEIGHTS["shot"] * shot
-        + SCORE_WEIGHTS["fidelity"] * 100.0 * fidelity,
-        "frame_object_recall": frame,
-        "shot_object_recall": shot,
-        "object_feature_fidelity": fidelity,
-        "context_reconstruction": recon,
-        "retained_token_ratio": ratio,
-        "avg_retained_tokens": float(np.mean([v["retained"] for v in per_video])),
-    }
+def summarize(records: list[dict], kept: list[int]) -> tuple[dict, dict]:
+    by = {b: [r for r in records if r["bench"] == b] for b in BENCHES}
+    present = [b for b in BENCHES if by[b]]
+    acc = {b: 100.0 * float(np.mean([r["correct"] for r in by[b]])) if by[b] else 0.0 for b in BENCHES}
+    metrics = {"avg_accuracy": float(np.mean([acc[b] for b in present])) if present else 0.0}
+    metrics.update({f"{b}_accuracy": acc[b] for b in BENCHES})
+    metrics["correct_option_probability"] = (float(np.mean([100.0 * np.mean([r["prob"] for r in by[b]]) for b in present]))
+                                             if present else 0.0)
+    metrics["retained_token_ratio"] = 100.0 * float(np.mean(kept)) / TOTAL_TOKENS if kept else 100.0
+    metrics["avg_retained_tokens"] = float(np.mean(kept)) if kept else float(TOTAL_TOKENS)
+    if not all(np.isfinite(v) for v in metrics.values()):
+        raise ValueError("non-finite metric")
+    groups: dict[str, list] = {}
+    for r in records:
+        groups.setdefault(f"{r['bench']}/{r['group']}", []).append(r["correct"])
+    return metrics, {"questions": {b: len(by[b]) for b in BENCHES},
+                     "group_accuracy": {g: round(100.0 * float(np.mean(v)), 2) for g, v in sorted(groups.items())}}
 
 
-def score_method(exp: str, out_path: Path, arrays: dict, labels: dict) -> tuple[dict, list[dict]]:
-    obj = json.loads(out_path.read_text())
-    parsed = parse_output(obj, arrays["video_ids"], EXPERIMENTS[exp]["frames"], budget_tokens(exp))
-    per_video = []
-    for i, vid in enumerate(arrays["video_ids"]):
-        pos, src = parsed[int(vid)]
-        stats = score_video(arrays["token_features"][i], labels["token_instance"][i], labels["frame_shot"][i], pos, src)
-        stats["video_id"] = int(vid)
-        per_video.append(stats)
-    metrics = aggregate(per_video)
-    for key, value in metrics.items():
-        if not np.isfinite(value):
-            raise ValueError(f"non-finite metric {key}")
-    return metrics, per_video
+def ask(model, emb, positions, questions: list[dict]) -> list[dict]:
+    recs = []
+    for q in questions:
+        pred, lg = model.answer(emb, positions, q)
+        z = np.exp(lg - lg.max())
+        recs.append({"qid": q["qid"], "bench": q["bench"], "group": q["group"], "correct": float(pred == q["answer"]),
+                     "prob": float(z[q["options"].index(q["answer"])] / z.sum())})
+    return recs
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--outputs", type=Path, nargs="*", default=None,
-                        help="method manifests (default: every outputs/*.json)")
+    parser.add_argument("--outputs", type=Path, nargs="*", default=None)
     parser.add_argument("--scores", type=Path, default=ROOT / "scoring" / "scores_train.json")
-    parser.add_argument("--per-video", type=Path, default=None, help="optional per-video diagnostics file")
+    parser.add_argument("--per-question", type=Path, default=None)
+    parser.add_argument("--full-tokens", type=Path, default=None,
+                        help="also score the unpruned model (all 6272 tokens) into this file")
+    parser.add_argument("--max-shards", type=int, default=None)
     args = parser.parse_args()
 
+    if args.scores.exists():
+        args.scores.unlink()
     paths = args.outputs if args.outputs else sorted((ROOT / "outputs").glob("*.json"))
     methods = discover([Path(p) for p in paths])
+    names = [m["name"] for m in methods] or ["missing_method"]
     results = {exp: {} for exp in EXPERIMENTS}
-    status: dict[str, dict] = {}
-    per_video_all: dict = {}
+    status = {m["name"]: {"manifest": m["path"]} for m in methods}
+    details, per_question = {}, {}
+    state = {exp: {m["name"]: {"reason": m["error"], "records": [], "kept": []} for m in methods} for exp in EXPERIMENTS}
+    full = {"records": [], "kept": []}
     started = time.time()
+    RUNS.mkdir(parents=True, exist_ok=True)
+    work = RUNS / "_inputs"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    data_error = None
     try:
-        data, data_error = {}, {}
-        for exp in EXPERIMENTS:
-            try:
-                data[exp] = load_split(exp)
-            except Exception as exc:  # noqa: BLE001
-                data_error[exp] = f"train data unavailable: {exc} (run scripts/build_data.sh)"
-        for entry in methods:
-            name = entry["name"]
-            status[name] = {"manifest": entry["path"]}
+        try:
+            manifest = json.loads((TRAIN / "manifest.json").read_text())
+            keys = manifest["keys"]
+            shards = sorted(int(s) for s in manifest["shards"])
+            if args.max_shards is not None:
+                shards = shards[: args.max_shards]
+            questions: dict[str, list] = {}
+            for q in json.loads(QUESTIONS.read_text()):
+                questions.setdefault(q["video_key"], []).append(q)
+            import torch
+            model = QAScorer("cuda" if torch.cuda.is_available() else "cpu")
+        except Exception as exc:  # noqa: BLE001
+            traceback.print_exc()
+            data_error = f"train data or model unavailable: {exc} (run scripts/build_data.sh)"
+            shards = []
+        for shard in shards:
+            src = TRAIN / f"shard_{shard:03d}.npz"
+            with np.load(src, allow_pickle=False) as z:
+                vids = z["video_ids"].astype(np.int64)
+                tokens = torch.from_numpy(z["token_features"].reshape(len(vids), TOTAL_TOKENS, -1)).to(model.device)
+            if args.full_tokens is not None:
+                for i, vid in enumerate(vids):
+                    full["records"] += ask(model, tokens[i], np.arange(TOTAL_TOKENS), questions.get(keys[vid], []))
+                    full["kept"].append(TOTAL_TOKENS)
             for exp in EXPERIMENTS:
-                reason = data_error.get(exp) or entry["error"]
-                metrics = None
-                if reason is None:
-                    input_path, arrays, labels = data[exp]
-                    out_path, reason = run_method(entry, exp, input_path)
+                in_dir = work / f"shard_{shard:03d}_{exp}"
+                in_dir.mkdir()
+                os.symlink(src.resolve(), in_dir / "features.npz")
+                (in_dir / "task.json").write_text(json.dumps({
+                    "experiment": exp, "retention_ratio": EXPERIMENTS[exp]["retention"],
+                    "budget_per_video": budget_tokens(exp), "frames": FRAMES,
+                    "tokens_per_frame": TOKENS_PER_FRAME, "grid": [14, 14]}))
+                for m in methods:
+                    st = state[exp][m["name"]]
+                    if st["reason"] is not None:
+                        continue
+                    out_dir = RUNS / m["name"]
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    out_path = out_dir / f"{exp}__{shard:03d}.npz"
+                    out_path.unlink(missing_ok=True)
+                    t0 = time.time()
+                    reason = run_method(m, in_dir, out_path)
                     if reason is None:
                         try:
-                            metrics, per_video = score_method(exp, out_path, arrays, labels)
-                            per_video_all.setdefault(name, {})[exp] = per_video
+                            parsed = validate(out_path, vids, budget_tokens(exp))
+                            for i, vid in enumerate(vids):
+                                emb, pos = merged_tokens(torch, tokens[i], parsed[int(vid)])
+                                st["records"] += ask(model, emb, pos, questions.get(keys[vid], []))
+                                st["kept"].append(len(pos))
                         except Exception as exc:  # noqa: BLE001
                             reason = f"invalid output: {exc}"
+                    if reason is not None:
+                        st["reason"] = f"shard {shard}: {reason}"
+                        print(f"[train {exp}] {m['name']}: FAILED on shard {shard} ({reason[:300]})", flush=True)
+                    else:
+                        print(f"[train {exp}] {m['name']}: shard {shard} done in {time.time() - t0:.0f}s", flush=True)
+                shutil.rmtree(in_dir, ignore_errors=True)
+            del tokens
+            torch.cuda.empty_cache()
+        for exp in EXPERIMENTS:
+            for m in methods:
+                st = state[exp][m["name"]]
+                reason = data_error or st["reason"]
+                metrics = None
+                if reason is None:
+                    try:
+                        if not st["records"]:
+                            raise ValueError("no train question was scored")
+                        metrics, detail = summarize(st["records"], st["kept"])
+                        details.setdefault(m["name"], {})[exp] = detail
+                        per_question.setdefault(m["name"], {})[exp] = {r["qid"]: [r["correct"], round(r["prob"], 5)]
+                                                                     for r in st["records"]}
+                    except Exception as exc:  # noqa: BLE001
+                        reason = f"invalid output: {exc}"
                 if metrics is None:
                     metrics = worst_metrics(exp)
-                    status[name][exp] = f"failed: {reason}"
-                    print(f"[{exp}] {name}: FAILED ({reason})", flush=True)
+                    status[m["name"]][exp] = f"failed: {reason}"
+                    print(f"[train {exp}] {m['name']}: FAILED ({reason[:300]})", flush=True)
                 else:
-                    status[name][exp] = "ok"
-                    print(f"[{exp}] {name}: score {metrics['video_understanding_score']:.3f}", flush=True)
-                results[exp][name] = metrics
+                    status[m["name"]][exp] = "ok"
+                    print(f"[train {exp}] {m['name']}: avg_accuracy {metrics['avg_accuracy']:.2f}", flush=True)
+                results[exp][m["name"]] = metrics
         if not methods:
             for exp in EXPERIMENTS:
                 results[exp]["missing_method"] = worst_metrics(exp)
+            status["missing_method"] = {exp: "failed: no method manifest under outputs/" for exp in EXPERIMENTS}
     except Exception:  # noqa: BLE001
         traceback.print_exc()
-        for entry in methods or [{"name": "missing_method"}]:
+        for name in names:
             for exp in EXPERIMENTS:
-                results[exp].setdefault(entry["name"], worst_metrics(exp))
+                results[exp].setdefault(name, worst_metrics(exp))
+                status.setdefault(name, {}).setdefault(exp, "failed: evaluator error")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
-    scores = {
-        "_metadata": {
-            "slice": "train",
-            "budgets": {exp: budget_tokens(exp) for exp in EXPERIMENTS},
-            "status": status,
-            "elapsed_seconds": round(time.time() - started, 1),
-        },
-        "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS},
-    }
+    scores = {"_metadata": {"slice": "train", "scoring_model": "llava-onevision-qwen2-7b-ov (frozen, fp16)",
+                            "budgets": {exp: budget_tokens(exp) for exp in EXPERIMENTS}, "status": status,
+                            "details": details, "elapsed_seconds": round(time.time() - started, 1)},
+              "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS}}
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2) + "\n")
-    if args.per_video is not None:
-        args.per_video.parent.mkdir(parents=True, exist_ok=True)
-        args.per_video.write_text(json.dumps(per_video_all))
+    if args.per_question is not None:
+        args.per_question.parent.mkdir(parents=True, exist_ok=True)
+        args.per_question.write_text(json.dumps(per_question))
+    if args.full_tokens is not None and full["records"]:
+        metrics, detail = summarize(full["records"], full["kept"])
+        args.full_tokens.parent.mkdir(parents=True, exist_ok=True)
+        args.full_tokens.write_text(json.dumps({"metrics": metrics, "detail": detail,
+                                                "per_question": {r["qid"]: [r["correct"], round(r["prob"], 5)]
+                                                                 for r in full["records"]}}, indent=1))
     print(args.scores)
 
 

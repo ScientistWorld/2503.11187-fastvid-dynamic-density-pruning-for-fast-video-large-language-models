@@ -1,25 +1,19 @@
-"""Build the held-out test split.  Lives with the hidden evaluator.
+"""Build the hidden held-out inputs: sampled frames of every test video, encrypted.
 
-The held-out split is composed by the public builder in ``data/video_builder.py``
-from COCO val2017 images with odd ids, using seeds that exist only in this file.
-Every experiment is written in shards of ``SHARD_VIDEOS`` videos so that neither
-the builder nor the evaluator ever holds more than one shard of tokens in memory.
-What it writes:
+    python eval/test/build_test_set.py [--limit N]
 
-* ``data/downloads/<experiment>_test_inputs_<shard>.enc``  the method-visible
-  inputs of one shard (tokens, head attention, frame features), stored
-  encrypted with a key that exists only in ``eval/test``.  The hidden evaluator
-  decrypts a shard into a temporary directory at test time and runs every
-  registered method on it, so a method never sees the held-out instances before
-  it is scored;
-* ``eval/test/assets/<experiment>_labels.enc``  object-instance labels of all
-  shards, also encrypted at rest (a method that searches the file system for
-  label files at test time finds nothing it can read);
-* ``eval/test/assets/<experiment>_fingerprint.npz`` a coarse per-shard
-  fingerprint of the inputs used to reject a replaced or corrupted input file.
+Reads ``eval/test/assets/test_videos.json`` (videos fetched by
+``scripts/download.sh`` into ``eval/test/downloads/videos/``), samples 32 frames
+per video exactly like the train builder (lmms-eval's uniform
+``linspace(0, n - 1, 32)`` indices, MVBench bounds, 384 x 384 bicubic) and writes
 
-``--inputs-only`` rebuilds just the encrypted inputs (used when a fresh clone
-lacks them); labels and fingerprints are committed.
+    eval/test/cache/test_frames_XXX.enc          encrypted (V, 32, 384, 384, 3) uint8 shards
+    eval/test/assets/test_frames_manifest.json   video keys per shard, videos that failed to decode
+    eval/test/assets/test_fingerprint.npz        per-frame mean colour of every video (integrity check)
+
+The video tokens are computed from these frames inside the hidden evaluator, so
+no method-visible file holds them.  Shards that exist are kept (resumable).
+Self-contained: shares no code with data/ or eval/train/.
 """
 
 from __future__ import annotations
@@ -27,146 +21,148 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
-import sys
+import json
+import os
+import time
+import traceback
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-
-from data.video_builder import DOWNLOADS, EXPERIMENTS, TOKENS_PER_FRAME, CocoIndex, SiglipEncoder, build_split, npz_bytes  # noqa: E402
-
-ASSETS = Path(__file__).resolve().parent / "assets"
-TEST_KEY = 198771582088078674049703940191352292140
-TEST_SEEDS = {"video_token_pruning_r10": 7105222355957201470, "long_video_pruning_r10": 3539165070765859353}
-TEST_VIDEOS = {"video_token_pruning_r10": 96, "long_video_pruning_r10": 96}
-SHARD_VIDEOS = 24
-TEST_ID_OFFSET = {"video_token_pruning_r10": 5000, "long_video_pruning_r10": 7000}
-FINGERPRINT_DIMS = 8
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE / "assets"
+CACHE = HERE / "cache"
+VIDEOS = HERE / "downloads" / "videos"
+FRAMES = 32
+SIZE = 384
+SHARD = 96
+TEST_KEY = 0x5F3A1C9E77B2D4086E1F2A3B4C5D6E7F  # must match eval/test/evaluate.py
 CHUNK = 1 << 24
 
 
-# --------------------------------------------------------------------------
-# At-rest encryption (XOR with a keyed PCG64 stream, generated per 16 MiB chunk)
-# --------------------------------------------------------------------------
-
-
-def _tag_int(tag: str) -> int:
-    return int.from_bytes(hashlib.sha256(tag.encode()).digest()[:8], "little")
-
-
 def _keystream(n: int, tag: str, chunk: int) -> np.ndarray:
-    seed = [TEST_KEY & ((1 << 64) - 1), TEST_KEY >> 64, _tag_int(tag), chunk]
+    tag_int = int.from_bytes(hashlib.sha256(tag.encode()).digest()[:8], "little")
+    seed = [TEST_KEY & ((1 << 64) - 1), TEST_KEY >> 64, tag_int, chunk]
     return np.frombuffer(np.random.Generator(np.random.PCG64(seed)).bytes(n), dtype=np.uint8)
 
 
-def xor_bytes(data: bytes, tag: str) -> bytes:
-    out = bytearray(len(data))
-    view = memoryview(data)
-    for c, start in enumerate(range(0, len(data), CHUNK)):
-        block = np.frombuffer(view[start:start + CHUNK], dtype=np.uint8)
-        out[start:start + len(block)] = np.bitwise_xor(block, _keystream(len(block), tag, c)).tobytes()
-    return bytes(out)
+def encrypt_to(data: bytes, tag: str, dst: Path) -> None:
+    tmp = dst.with_name(dst.name + ".part")
+    with tmp.open("wb") as fh:
+        for c, s in enumerate(range(0, len(data), CHUNK)):
+            arr = np.frombuffer(data[s:s + CHUNK], dtype=np.uint8)
+            fh.write(np.bitwise_xor(arr, _keystream(len(arr), tag, c)).tobytes())
+    os.replace(tmp, dst)
 
 
-def shard_tag(experiment: str, shard: int) -> str:
-    return f"{experiment}/inputs/{shard}"
+def _resize(img: Image.Image) -> np.ndarray:
+    return np.asarray(img.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC), dtype=np.uint8)
 
 
-def label_tag(experiment: str) -> str:
-    return f"{experiment}/labels"
+def _frames_folder(folder: Path, n: int, start, end, fps) -> np.ndarray:
+    files = sorted(p for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+    if not files:
+        raise ValueError(f"no frames in {folder}")
+    lo, hi = 0, len(files) - 1
+    if start is not None and fps:
+        lo = min(hi, max(0, int(round(start * fps)) - 1))
+        hi = max(lo, min(hi, int(round(end * fps)) - 1))
+    idx = np.linspace(lo, hi, n, dtype=int)
+    return np.stack([_resize(Image.open(files[i])) for i in idx])
 
 
-def n_shards(experiment: str) -> int:
-    return (TEST_VIDEOS[experiment] + SHARD_VIDEOS - 1) // SHARD_VIDEOS
+def _video(path: Path, n: int, start, end) -> np.ndarray:
+    import av
+
+    with av.open(str(path)) as cont:
+        st = cont.streams.video[0]
+        st.thread_type = "AUTO"
+        fps = float(st.average_rate or st.guessed_rate or 25.0)
+        tb = float(st.time_base)
+        t0 = float(st.start_time * st.time_base) if st.start_time is not None else 0.0
+        total = int(st.frames or 0)
+        if total <= 0:
+            dur = float(st.duration * st.time_base) if st.duration else float(cont.duration or 0) / 1e6
+            total = max(1, int(dur * fps))
+        lo, hi = 0, total - 1
+        if start is not None:
+            lo = min(hi, max(0, int(round(start * fps))))
+            hi = max(lo, min(hi, int(round(end * fps))))
+        idx = np.linspace(lo, hi, n, dtype=int)
+        targets = t0 + idx / fps
+        out, it, cur, last = [], None, -1e18, None
+        for t in targets:
+            if it is None or t - cur > 2.0:
+                cont.seek(max(0, int((t - 0.001) / tb)), stream=st, backward=True, any_frame=False)
+                it = cont.decode(st)
+                cur = -1e18
+            frame = last
+            for fr in it:
+                if fr.pts is not None:
+                    cur = float(fr.pts * tb)
+                frame = fr
+                if cur >= t - 0.5 / fps:
+                    break
+            if frame is None:
+                raise ValueError(f"could not decode a frame of {path}")
+            last = frame
+            out.append(_resize(frame.to_image()))
+    return np.stack(out)
 
 
-def input_path(experiment: str, shard: int) -> Path:
-    return DOWNLOADS / f"{experiment}_test_inputs_{shard}.enc"
-
-
-# --------------------------------------------------------------------------
-# Fingerprints and label merging
-# --------------------------------------------------------------------------
-
-
-def fingerprint(inputs: dict) -> dict:
-    rng = np.random.default_rng(TEST_KEY & 0xFFFFFFFF)
-    dim = inputs["token_features"].shape[-1]
-    proj = rng.standard_normal((dim, FINGERPRINT_DIMS)).astype(np.float32) / np.sqrt(dim)
-    tok_mean = inputs["token_features"].mean(axis=2, dtype=np.float32)          # [V, F, D]
-    gdim = inputs["frame_features"].shape[-1]
-    gproj = rng.standard_normal((gdim, FINGERPRINT_DIMS)).astype(np.float32) / np.sqrt(gdim)
-    return {
-        "video_ids": inputs["video_ids"],
-        "shape": np.asarray(inputs["token_features"].shape, dtype=np.int64),
-        "token_mean_proj": tok_mean @ proj,
-        "frame_feature_proj": inputs["frame_features"].astype(np.float32) @ gproj,
-        "salience_max": inputs["salience"].astype(np.float32).max(axis=2),
-    }
-
-
-def merge_labels(parts: list[dict]) -> dict:
-    out = {}
-    for key in parts[0]:
-        arrays = [p[key] for p in parts]
-        if arrays[0].ndim == 2 and key in ("instance_category", "shot_image_id", "shot_motion"):
-            width = max(a.shape[1] for a in arrays)
-            arrays = [np.pad(a, ((0, 0), (0, width - a.shape[1])), constant_values=-1) for a in arrays]
-        out[key] = np.concatenate(arrays, axis=0)
-    return out
+def sample_frames(video: dict) -> np.ndarray:
+    path = VIDEOS / video["bench"] / video["file"]
+    if video["kind"] == "frames":
+        return _frames_folder(path, FRAMES, video.get("start"), video.get("end"), video.get("fps"))
+    return _video(path, FRAMES, video.get("start"), video.get("end"))
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--force", action="store_true")
-    parser.add_argument("--inputs-only", action="store_true")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=None, help="only the first N videos of each benchmark (smoke tests)")
+    args = ap.parse_args()
+    videos = sorted(json.loads((ASSETS / "test_videos.json").read_text()), key=lambda v: v["key"])
+    if args.limit:  # smoke tests: the first N videos of every benchmark
+        per: dict = {}
+        videos = [v for v in videos if per.setdefault(v["bench"], []).append(v) or len(per[v["bench"]]) <= args.limit]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    man_path = ASSETS / "test_frames_manifest.json"
+    manifest = json.loads(man_path.read_text()) if man_path.exists() else {}
+    if manifest.get("keys") != [v["key"] for v in videos]:
+        manifest = {"keys": [v["key"] for v in videos], "frames": FRAMES, "size": SIZE, "shards": {}, "failed": {}}
+    fp_path = ASSETS / "test_fingerprint.npz"
+    fps: dict[str, np.ndarray] = {}
+    if fp_path.exists() and manifest["shards"]:
+        with np.load(fp_path, allow_pickle=False) as z:
+            fps = {str(k): z["fingerprint"][i] for i, k in enumerate(z["keys"])}
 
-    enc_paths = [input_path(name, s) for name in EXPERIMENTS for s in range(n_shards(name))]
-    lab_paths = {name: ASSETS / f"{name}_labels.enc" for name in EXPERIMENTS}
-    fp_paths = {name: ASSETS / f"{name}_fingerprint.npz" for name in EXPERIMENTS}
-    have_inputs = all(p.exists() for p in enc_paths)
-    have_assets = all(p.exists() for p in lab_paths.values()) and all(p.exists() for p in fp_paths.values())
-    if not args.force and have_inputs and (have_assets or args.inputs_only):
-        print("test split already built")
-        return
-
-    coco = CocoIndex()
-    pool = coco.eligible(parity=1)
-    print(f"test image pool: {len(pool)} images")
-    encoder = SiglipEncoder()
-    used: set[int] = set()
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    DOWNLOADS.mkdir(parents=True, exist_ok=True)
-    for name, spec in EXPERIMENTS.items():
-        rng = np.random.default_rng(TEST_SEEDS[name])
-        budget = spec["frames"] * int(spec["retention"] * TOKENS_PER_FRAME)
-        label_parts, fps = [], {}
-        for s in range(n_shards(name)):
-            first = s * SHARD_VIDEOS
-            n = min(SHARD_VIDEOS, TEST_VIDEOS[name] - first)
-            ids = [TEST_ID_OFFSET[name] + first + i for i in range(n)]
-            print(f"building {name} test shard {s}: {n} videos x {spec['frames']} frames", flush=True)
-            inputs, labels = build_split(coco, encoder, rng, pool, used, n, spec["frames"], spec["shots"], video_ids=ids)
-            inputs["retention_ratio"] = np.asarray(spec["retention"], dtype=np.float64)
-            inputs["budget_tokens"] = np.asarray(budget, dtype=np.int64)
-            inputs["experiment"] = np.asarray(name)
-            input_path(name, s).write_bytes(xor_bytes(npz_bytes(inputs), shard_tag(name, s)))
-            for key, value in fingerprint(inputs).items():
-                fps[f"{s}/{key}"] = value
-            label_parts.append(labels)
-            del inputs
-            print(f"wrote {input_path(name, s)}", flush=True)
-        if not args.inputs_only:
-            buf = io.BytesIO()
-            np.savez_compressed(buf, **merge_labels(label_parts))
-            lab_paths[name].write_bytes(xor_bytes(buf.getvalue(), label_tag(name)))
-            np.savez_compressed(fp_paths[name], **fps)
-            print(f"wrote {lab_paths[name]} and {fp_paths[name]}", flush=True)
-    for stale in list(ASSETS.glob("*_labels.npz")) + [p for p in DOWNLOADS.glob("*_test_inputs.enc")]:
-        stale.unlink()
+    n_shards = (len(videos) + SHARD - 1) // SHARD
+    for s in range(n_shards):
+        dst = CACHE / f"test_frames_{s:03d}.enc"
+        if dst.exists() and str(s) in manifest["shards"]:
+            continue
+        t0 = time.time()
+        keys, frames = [], []
+        for v in videos[s * SHARD:(s + 1) * SHARD]:
+            try:
+                fr = sample_frames(v)
+            except Exception as exc:  # noqa: BLE001
+                manifest["failed"][v["key"]] = f"{type(exc).__name__}: {exc}"
+                traceback.print_exc()
+                continue
+            keys.append(v["key"])
+            frames.append(fr)
+            fps[v["key"]] = fr.reshape(FRAMES, -1, 3).mean(axis=1).astype(np.float32)
+        buf = io.BytesIO()
+        np.savez(buf, frames=np.stack(frames), keys=np.asarray(keys))
+        encrypt_to(buf.getvalue(), f"test/frames/{s}", dst)
+        manifest["shards"][str(s)] = keys
+        man_path.write_text(json.dumps(manifest, indent=0))
+        ks = sorted(fps)
+        np.savez(fp_path, keys=np.asarray(ks), fingerprint=np.stack([fps[k] for k in ks]))
+        print(f"test shard {s + 1}/{n_shards}: {len(keys)} videos in {time.time() - t0:.0f}s", flush=True)
+    print(f"held-out split: {sum(len(v) for v in manifest['shards'].values())} videos, {len(manifest['failed'])} failed")
 
 
 if __name__ == "__main__":

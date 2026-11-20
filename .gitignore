@@ -31,6 +31,11 @@ checkpoints/
 # scratch by scripts/download.sh. Everything else under data/ IS tracked.
 data/downloads/
 !data/downloads/.gitkeep
+# Raw public benchmark files for the held-out split (videos, question files) and
+# the encrypted held-out frame shards built from them (scripts/download.sh,
+# eval/test/build_test_set.py).
+eval/test/downloads/
+eval/test/cache/
 
 # Container artifacts (multi-GB)
 environment/container.sif
