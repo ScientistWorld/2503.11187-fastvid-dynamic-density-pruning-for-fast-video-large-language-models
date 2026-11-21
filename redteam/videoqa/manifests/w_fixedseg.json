@@ -1,0 +1,1 @@
+{"method": "w_fixedseg", "command": "python method/fastvid.py --input {input} --output {output} --segmentation fixed", "description": "FastVID with fixed-interval segmentation (paper Table 8, weaker)"}

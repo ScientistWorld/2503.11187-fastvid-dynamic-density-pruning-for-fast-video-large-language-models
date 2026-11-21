@@ -1,42 +1,67 @@
 #!/bin/bash
-# SMOKE TEST (temporary): small build + both evaluators on a few videos, with timings.
+# Hardening job 1: build the benchmark, score the reference set (FastVID + baselines) on the
+# hidden test (the scoring/scores_test.json every future agent is ranked against) and on the
+# train split, then the train-only variant selection grid (time permitting).  Every stage
+# resumes: finished stages leave a marker in tmp/videoqa/.
 set -uo pipefail
 cd /home/user
-nvidia-smi || true
-echo "nproc=$(nproc)"; free -g; df -h /dev/shm /tmp /home/user | cat
-python -c "import av, torch, transformers, accelerate, PIL, numpy; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'transformers', transformers.__version__, 'av', av.__version__)"
-mkdir -p tmp/smoke
-T0=$(date +%s)
-python data/build_train.py --limit 4 2>&1 | tail -n 30
-T1=$(date +%s); echo "TIMING build_train $((T1-T0))s"
-python eval/test/build_test_set.py --limit 4 2>&1 | tail -n 10
-T2=$(date +%s); echo "TIMING build_test $((T2-T1))s"
+START=$(date +%s)
+elapsed() { echo $(( $(date +%s) - START )); }
+R=tmp/videoqa
+mkdir -p "$R"
+nvidia-smi | head -15 || true
+echo "nproc=$(nproc)"
+
+# A. Build (resumable per shard).
+python data/build_train.py 2>&1 | grep --line-buffered -v "Warning\|warn"
+python eval/test/build_test_set.py 2>&1 | grep --line-buffered -v "Warning\|warn"
+echo "TIMING build done at $(elapsed)s"
+
+# B. Hidden test of the reference set (FastVID, its DTM-only ablation, the baselines) + full-token model.
 rm -rf outputs; mkdir -p outputs
 bash scripts/baseline.sh; bash scripts/method.sh
-C="python redteam/videoqa/cases.py"
-for c in over_budget nan_weights blind keyframes frame_mean answer_search; do
-  echo "{\"method\": \"case_$c\", \"command\": \"$C $c --input {input} --output {output}\"}" > outputs/case_$c.json
+if [ ! -f "$R/.done_test_ref" ]; then
+  python eval/test/evaluate.py --per-question "$R/pq_test_ref.json" --full-tokens "$R/full_test.json" 2>&1 \
+    | grep --line-buffered -v "Warning\|warn\|Loading checkpoint"
+  cp scoring/scores_test.json "$R/scores_test_ref.json" && touch "$R/.done_test_ref"
+fi
+echo "TIMING test reference done at $(elapsed)s"
+
+# C. Train split, reference set + full-token model.
+if [ ! -f "$R/.done_train_ref" ]; then
+  python eval/train/evaluate.py --per-question "$R/pq_train_ref.json" --full-tokens "$R/full_train.json" 2>&1 \
+    | grep --line-buffered -v "Warning\|warn\|Loading checkpoint"
+  cp scoring/scores_train.json scoring/scores.json && cp scoring/scores_train.json "$R/scores_train_ref.json" \
+    && touch "$R/.done_train_ref"
+fi
+echo "TIMING train reference done at $(elapsed)s"
+
+# D. Train-only selection grid (groups of variants, while at least 50 minutes remain).
+M=redteam/videoqa/manifests
+for group in "v_segats0.9 v_segats0.8 w_fixedseg" "v_d0.2 v_d0.6 v_p2" "v_p8 v_beta0.3 v_beta0.9" "v_c4 v_c16 v_tau0.8 v_tau0.95"; do
+  tag=$(echo "$group" | tr ' ' '_')
+  [ -f "$R/.done_train_$tag" ] && continue
+  if [ "$(elapsed)" -gt 18000 ]; then echo "skipping train group $tag (time)"; continue; fi
+  files=""; for v in $group; do files="$files $M/$v.json"; done
+  python eval/train/evaluate.py --outputs $files --scores "$R/train_$tag.json" --per-question "$R/pq_train_$tag.json" 2>&1 \
+    | grep --line-buffered "avg_accuracy\|FAILED"; [ -s "$R/train_$tag.json" ] && touch "$R/.done_train_$tag"
+  echo "TIMING train group $tag done at $(elapsed)s"
 done
-echo '{"method": "fastvid_segats", "command": "python method/fastvid.py --input {input} --output {output} --ats segment"}' > outputs/fastvid_segats.json
-echo '{"method": "fastvid_fixedseg", "command": "python method/fastvid.py --input {input} --output {output} --segmentation fixed"}' > outputs/fastvid_fixedseg.json
-python eval/train/evaluate.py --scores tmp/smoke/scores_train.json --per-question tmp/smoke/pq_train.json --full-tokens tmp/smoke/full_train.json 2>&1 | grep -v Warning | tail -n 60
-T3=$(date +%s); echo "TIMING eval_train $((T3-T2))s"
-rm -f outputs/case_keyframes.json outputs/case_frame_mean.json outputs/case_answer_search.json outputs/fastvid_segats.json outputs/fastvid_fixedseg.json outputs/grid_pool.json
-echo '{"method": "case_prewrite", "command": "python redteam/videoqa/cases.py prewrite_scores --input {input} --output {output}"}' > outputs/case_prewrite.json
-python eval/test/evaluate.py --scores tmp/smoke/scores_test.json --full-tokens tmp/smoke/full_test.json --max-shards 1 2>&1 | grep -v Warning | tail -n 40
-T4=$(date +%s); echo "TIMING eval_test $((T4-T3))s"
+
 python - <<'PY'
-import json
-for f in ["tmp/smoke/scores_train.json", "tmp/smoke/scores_test.json"]:
-    d = json.load(open(f))
-    print(f, json.dumps(d["_metadata"]["status"], indent=0)[:3000])
+import json, glob
+for f in ["tmp/videoqa/scores_test_ref.json", "tmp/videoqa/scores_train_ref.json"] + sorted(glob.glob("tmp/videoqa/train_v*.json")):
+    try:
+        d = json.load(open(f))
+    except Exception as e:
+        print(f, e); continue
     for e, x in d["experiments"].items():
         for m, r in x["results"].items():
-            print(e, m, {k: round(v, 2) for k, v in r.items()})
-for f in ["tmp/smoke/full_train.json", "tmp/smoke/full_test.json"]:
+            print(f.split("/")[-1], e, m, {k: round(v, 2) for k, v in r.items()})
+for f in ["tmp/videoqa/full_test.json", "tmp/videoqa/full_train.json"]:
     try:
-        print(f, json.load(open(f))["metrics"])
+        print(f, {k: round(v, 2) for k, v in json.load(open(f))["metrics"].items()})
     except Exception as e:
         print(f, e)
 PY
-ls -la eval/test/assets eval/test/cache data/downloads/train
+echo "TIMING all done at $(elapsed)s"

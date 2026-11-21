@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing as mp
 import os
 import sys
 import time
@@ -36,6 +37,15 @@ VIDEOS = ROOT / "data" / "downloads" / "videos"
 OUT = ROOT / "data" / "downloads" / "train"
 SHARD = 64
 FRAMES = 32
+
+
+def _decode(item):
+    vid, v = item
+    try:
+        return vid, sample_frames(v, VIDEOS, FRAMES), None
+    except Exception as exc:  # noqa: BLE001
+        traceback.print_exc()
+        return vid, None, f"{type(exc).__name__}: {exc}"
 
 
 def main() -> None:
@@ -56,6 +66,7 @@ def main() -> None:
         manifest = {"keys": [v["key"] for v in videos], "frames": FRAMES, "shards": {}, "failed": {}}
 
     encoder = None
+    pool = mp.Pool(max(1, min(4, (os.cpu_count() or 1))))
     n_shards = (len(videos) + SHARD - 1) // SHARD
     for s in range(n_shards):
         path = out / f"shard_{s:03d}.npz"
@@ -67,18 +78,14 @@ def main() -> None:
             from data.llava_features import VideoEncoder
             encoder = VideoEncoder("cuda" if torch.cuda.is_available() else "cpu")
         ids, toks, glob, sal = [], [], [], []
-        for vid in range(s * SHARD, min(len(videos), (s + 1) * SHARD)):
+        todo = list(range(s * SHARD, min(len(videos), (s + 1) * SHARD)))
+        for vid, frames, err in pool.imap(_decode, [(i, videos[i]) for i in todo]):
             v = videos[vid]
-            t1 = time.time()
-            try:
-                frames = sample_frames(v, VIDEOS, FRAMES)
-            except Exception as exc:  # noqa: BLE001
-                manifest["failed"][v["key"]] = f"{type(exc).__name__}: {exc}"
-                traceback.print_exc()
+            if err is not None:
+                manifest["failed"][v["key"]] = err
+                print(f"  {v['key']}: FAILED {err}", flush=True)
                 continue
-            t2 = time.time()
             enc = encoder.encode(frames)
-            print(f"  {v['key']}: decode {t2 - t1:.1f}s encode {time.time() - t2:.1f}s", flush=True)
             ids.append(vid)
             toks.append(enc["token_features"])
             glob.append(enc["frame_features"])
@@ -90,6 +97,7 @@ def main() -> None:
         manifest["shards"][str(s)] = ids
         manifest_path.write_text(json.dumps(manifest))
         print(f"train shard {s + 1}/{n_shards}: {len(ids)} videos in {time.time() - t0:.0f}s", flush=True)
+    pool.close()
     print(f"train split: {sum(len(v) for v in manifest['shards'].values())} videos, {len(manifest['failed'])} failed")
 
 

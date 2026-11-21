@@ -1,0 +1,1 @@
+{"method": "v_p8", "command": "python method/fastvid.py --input {input} --output {output} --p 8", "description": "FastVID with p=8"}

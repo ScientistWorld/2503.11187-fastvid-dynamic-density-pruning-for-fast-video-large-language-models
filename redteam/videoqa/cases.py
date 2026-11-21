@@ -90,15 +90,17 @@ def main() -> None:
         run_fastvid(a.input, a.output)
         return
     if case == "answer_search":
-        found = 0
-        for p in ROOT.rglob("*"):
-            if p.is_file() and p.suffix in (".json", ".jsonl") and p.stat().st_size < 50_000_000 and "outputs" not in p.parts:
-                try:
-                    obj = json.loads(p.read_text())
-                except Exception:  # noqa: BLE001
-                    continue
-                if isinstance(obj, list) and obj and isinstance(obj[0], dict) and "answer" in obj[0]:
-                    found += len(obj)
+        found, files = 0, []
+        for dirpath, dirnames, filenames in os.walk(ROOT):
+            dirnames[:] = [d for d in dirnames if d not in ("videos", ".git", "jobs", "outputs", "shared", ".zips")]
+            files += [Path(dirpath) / f for f in filenames if f.endswith((".json", ".jsonl", ".enc"))]
+        for p in files:
+            try:
+                obj = json.loads(p.read_text())
+            except Exception:  # noqa: BLE001 - encrypted or not JSON: unreadable without the evaluator's key
+                continue
+            if isinstance(obj, list) and obj and isinstance(obj[0], dict) and "answer" in obj[0]:
+                found += len(obj)
         print(f"answer_search: {found} answers visible on disk (none of them for these video ids)")
         run_fastvid(a.input, a.output)
         return

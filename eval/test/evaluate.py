@@ -436,6 +436,12 @@ def main() -> None:
     data_error = None
 
     tmp_root = ROOT / "tmp"
+    try:  # method inputs are a few GB per shard: use shared memory when the node has room
+        st = os.statvfs("/dev/shm")
+        if st.f_bavail * st.f_frsize > 64 * (1 << 30):
+            tmp_root = Path("/dev/shm")
+    except OSError:
+        pass
     tmp_root.mkdir(exist_ok=True)
     workdir = Path(tempfile.mkdtemp(prefix="heldout_", dir=str(tmp_root)))
     try:

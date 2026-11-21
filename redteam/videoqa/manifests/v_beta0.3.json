@@ -1,0 +1,1 @@
+{"method": "v_beta0.3", "command": "python method/fastvid.py --input {input} --output {output} --beta 0.3", "description": "FastVID with beta=0.3"}

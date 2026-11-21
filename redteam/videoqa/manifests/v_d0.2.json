@@ -1,0 +1,1 @@
+{"method": "v_d0.2", "command": "python method/fastvid.py --input {input} --output {output} --d 0.2", "description": "FastVID with d=0.2"}

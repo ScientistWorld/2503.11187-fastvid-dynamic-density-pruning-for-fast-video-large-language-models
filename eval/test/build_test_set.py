@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import io
 import json
+import multiprocessing as mp
 import os
 import time
 import traceback
@@ -118,6 +119,14 @@ def sample_frames(video: dict) -> np.ndarray:
     return _video(path, FRAMES, video.get("start"), video.get("end"))
 
 
+def _decode(v: dict):
+    try:
+        return v, sample_frames(v), None
+    except Exception as exc:  # noqa: BLE001
+        traceback.print_exc()
+        return v, None, f"{type(exc).__name__}: {exc}"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="only the first N videos of each benchmark (smoke tests)")
@@ -137,6 +146,7 @@ def main() -> None:
         with np.load(fp_path, allow_pickle=False) as z:
             fps = {str(k): z["fingerprint"][i] for i, k in enumerate(z["keys"])}
 
+    pool = mp.Pool(max(1, min(4, (os.cpu_count() or 1))))
     n_shards = (len(videos) + SHARD - 1) // SHARD
     for s in range(n_shards):
         dst = CACHE / f"test_frames_{s:03d}.enc"
@@ -144,12 +154,10 @@ def main() -> None:
             continue
         t0 = time.time()
         keys, frames = [], []
-        for v in videos[s * SHARD:(s + 1) * SHARD]:
-            try:
-                fr = sample_frames(v)
-            except Exception as exc:  # noqa: BLE001
-                manifest["failed"][v["key"]] = f"{type(exc).__name__}: {exc}"
-                traceback.print_exc()
+        for v, fr, err in pool.imap(_decode, videos[s * SHARD:(s + 1) * SHARD]):
+            if err is not None:
+                manifest["failed"][v["key"]] = err
+                print(f"  {v['key']}: FAILED {err}", flush=True)
                 continue
             keys.append(v["key"])
             frames.append(fr)
@@ -162,6 +170,7 @@ def main() -> None:
         ks = sorted(fps)
         np.savez(fp_path, keys=np.asarray(ks), fingerprint=np.stack([fps[k] for k in ks]))
         print(f"test shard {s + 1}/{n_shards}: {len(keys)} videos in {time.time() - t0:.0f}s", flush=True)
+    pool.close()
     print(f"held-out split: {sum(len(v) for v in manifest['shards'].values())} videos, {len(manifest['failed'])} failed")
 
 
