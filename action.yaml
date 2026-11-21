@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Hardened real-token gym: 608/1216 budget, encrypted hidden labels, 96+96 sharded held-out videos; reference 69.52/70.20 beats baselines; better variant +1.08 (z 7.9), weaker -0.75 (z -2.8); all tested shortcuts fail; see HARDENING.md."
+notes: "Smoke test of the rebuilt video-QA gym: small train/test build (4 videos per benchmark), train evaluator with all methods/cases and the full-token model, hidden evaluator on one shard; prints timings and node resources."
