@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: train-selected better variant (segment ATS), runner-up (tau 0.8), weaker fixed segmentation, reference rerun, and all shortcut cases through the hidden test; no-method case; restores the reference scores_test.json."
+notes: "Hardening job 3 (final code, resubmitted without the slow deterministic mode): reference set on hidden test (final scores_test.json) and train; better/weaker variants, reference rerun and shortcuts through the hidden test; variants on train; validate.py."
