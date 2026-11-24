@@ -32,13 +32,17 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import torch
 
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+import torch  # noqa: E402
+
+torch.use_deterministic_algorithms(True, warn_only=True)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data.pruning_io import OutputWriter, load_inputs  # noqa: E402
 

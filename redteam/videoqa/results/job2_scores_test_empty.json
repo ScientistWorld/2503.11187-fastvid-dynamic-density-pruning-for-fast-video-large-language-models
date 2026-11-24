@@ -1,0 +1,46 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "scoring_model": "llava-onevision-qwen2-7b-ov (frozen, fp16)",
+    "budgets": {
+      "videoqa_r10": 608,
+      "videoqa_r5": 288
+    },
+    "status": {
+      "missing_method": {
+        "videoqa_r10": "failed: no method manifest under outputs/",
+        "videoqa_r5": "failed: no method manifest under outputs/"
+      }
+    },
+    "details": {},
+    "elapsed_seconds": 38.4
+  },
+  "experiments": {
+    "videoqa_r10": {
+      "results": {
+        "missing_method": {
+          "avg_accuracy": 0.0,
+          "videomme_accuracy": 0.0,
+          "mvbench_accuracy": 0.0,
+          "mlvu_accuracy": 0.0,
+          "correct_option_probability": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 6272.0
+        }
+      }
+    },
+    "videoqa_r5": {
+      "results": {
+        "missing_method": {
+          "avg_accuracy": 0.0,
+          "videomme_accuracy": 0.0,
+          "mvbench_accuracy": 0.0,
+          "mlvu_accuracy": 0.0,
+          "correct_option_probability": 0.0,
+          "retained_token_ratio": 100.0,
+          "avg_retained_tokens": 6272.0
+        }
+      }
+    }
+  }
+}

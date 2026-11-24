@@ -34,6 +34,8 @@ from pathlib import Path
 
 import numpy as np
 
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # deterministic cuBLAS (set before CUDA starts)
+
 ROOT = Path(__file__).resolve().parents[2]
 TRAIN = ROOT / "data" / "downloads" / "train"
 QUESTIONS = ROOT / "data" / "benchmark" / "train_questions.json"
@@ -75,6 +77,9 @@ class QAScorer:
         from transformers import AutoTokenizer, LlavaOnevisionForConditionalGeneration
 
         self.torch, self.device = torch, device
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+        torch.use_deterministic_algorithms(True, warn_only=True)
         kwargs = {"torch_dtype": torch.float16, "low_cpu_mem_usage": True, "attn_implementation": "sdpa"}
         try:
             import accelerate  # noqa: F401
@@ -213,10 +218,10 @@ def merged_tokens(torch, tokens, entry) -> tuple:
     order = np.argsort(p, kind="stable")
     rank = np.empty_like(order)
     rank[order] = np.arange(len(order))
-    idx = torch.from_numpy(np.stack([rank[owner], src])).to(tokens.device)
-    W = torch.sparse_coo_tensor(idx, torch.from_numpy(w.astype(np.float32)).to(tokens.device),
-                                (len(p), TOTAL_TOKENS)).coalesce()
-    return torch.sparse.mm(W, tokens.float()).to(tokens.dtype), p[order]
+    W = np.zeros((len(p), TOTAL_TOKENS), dtype=np.float64)   # dense merge matrix: deterministic fp32 GEMM
+    np.add.at(W, (rank[owner], src), w)
+    emb = torch.from_numpy(W.astype(np.float32)).to(tokens.device) @ tokens.float()
+    return emb.to(tokens.dtype), p[order]
 
 
 def summarize(records: list[dict], kept: list[int]) -> tuple[dict, dict]:

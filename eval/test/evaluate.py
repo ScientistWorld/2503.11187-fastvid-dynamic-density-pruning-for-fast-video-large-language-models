@@ -56,6 +56,8 @@ from pathlib import Path
 
 import numpy as np
 
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # deterministic cuBLAS (set before CUDA starts)
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
@@ -177,6 +179,9 @@ class VideoQAModel:
         from transformers import AutoTokenizer, LlavaOnevisionForConditionalGeneration, SiglipVisionModel
 
         self.torch, self.device, self.dtype = torch, device, torch.float16
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+        torch.use_deterministic_algorithms(True, warn_only=True)
         kwargs = {"torch_dtype": self.dtype, "low_cpu_mem_usage": True, "attn_implementation": "sdpa"}
         try:
             import accelerate  # noqa: F401
@@ -359,11 +364,11 @@ def build_video_embeddings(torch, tokens, parsed) -> tuple:
     order = np.argsort(p, kind="stable")
     rank = np.empty_like(order)
     rank[order] = np.arange(len(order))
-    dev = tokens.device
-    idx = torch.from_numpy(np.stack([rank[owner], src])).to(dev)
-    W = torch.sparse_coo_tensor(idx, torch.from_numpy(w.astype(np.float32)).to(dev), (len(p), TOTAL_TOKENS)).coalesce()
-    emb = torch.sparse.mm(W, tokens.float()).to(tokens.dtype)
-    return emb, p[order]
+    # Dense merge matrix (at most budget x 6272) and one fp32 GEMM: bit-reproducible, unlike sparse kernels.
+    W = np.zeros((len(p), TOTAL_TOKENS), dtype=np.float64)
+    np.add.at(W, (rank[owner], src), w)
+    emb = torch.from_numpy(W.astype(np.float32)).to(tokens.device) @ tokens.float()
+    return emb.to(tokens.dtype), p[order]
 
 
 # --------------------------------------------------------------------------
