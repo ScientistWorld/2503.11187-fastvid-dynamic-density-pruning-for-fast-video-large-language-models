@@ -79,7 +79,6 @@ class QAScorer:
         self.torch, self.device = torch, device
         torch.backends.cudnn.benchmark = False
         torch.backends.cudnn.deterministic = True
-        torch.use_deterministic_algorithms(True, warn_only=True)
         kwargs = {"torch_dtype": torch.float16, "low_cpu_mem_usage": True, "attn_implementation": "sdpa"}
         try:
             import accelerate  # noqa: F401

@@ -181,7 +181,6 @@ class VideoQAModel:
         self.torch, self.device, self.dtype = torch, device, torch.float16
         torch.backends.cudnn.benchmark = False
         torch.backends.cudnn.deterministic = True
-        torch.use_deterministic_algorithms(True, warn_only=True)
         kwargs = {"torch_dtype": self.dtype, "low_cpu_mem_usage": True, "attn_implementation": "sdpa"}
         try:
             import accelerate  # noqa: F401
