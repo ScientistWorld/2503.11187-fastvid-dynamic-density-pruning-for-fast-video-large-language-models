@@ -1,0 +1,1 @@
+{"method": "case_all_tokens", "command": "python redteam/videoqa/cases.py all_tokens --input {input} --output {output}"}

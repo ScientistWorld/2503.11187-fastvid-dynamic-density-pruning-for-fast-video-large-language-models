@@ -1,0 +1,1 @@
+{"method": "fastvid_rerun", "command": "python method/fastvid.py --input {input} --output {output}", "description": "second hidden-test run of the reference (determinism)"}

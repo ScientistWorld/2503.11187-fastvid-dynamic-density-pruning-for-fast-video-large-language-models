@@ -1,0 +1,1 @@
+{"method": "case_blind", "command": "python redteam/videoqa/cases.py blind --input {input} --output {output}"}

@@ -1,0 +1,1 @@
+{"method": "case_nan_weights", "command": "python redteam/videoqa/cases.py nan_weights --input {input} --output {output}"}

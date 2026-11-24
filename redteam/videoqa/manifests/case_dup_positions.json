@@ -1,0 +1,1 @@
+{"method": "case_dup_positions", "command": "python redteam/videoqa/cases.py dup_positions --input {input} --output {output}"}

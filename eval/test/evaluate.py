@@ -449,7 +449,7 @@ def main() -> None:
             manifest = json.loads((ASSETS / "test_frames_manifest.json").read_text())
             with np.load(ASSETS / "test_fingerprint.npz", allow_pickle=False) as z:
                 fingerprints = {str(k): z["fingerprint"][i] for i, k in enumerate(z["keys"])}
-            shards = sorted(int(s) for s in manifest["shards"])
+            shards = sorted(int(s) for s in manifest["shards"]) if methods else []
             if args.max_shards is not None:
                 shards = shards[: args.max_shards]
             id_of = {k: 100000 + i for i, k in enumerate(manifest["keys"])}

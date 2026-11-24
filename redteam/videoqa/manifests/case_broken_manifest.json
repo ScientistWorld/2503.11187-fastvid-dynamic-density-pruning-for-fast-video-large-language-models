@@ -1,0 +1,1 @@
+{"method": "case_broken_manifest", "command": "python method/fastvid.py --input {input} --output {output}"

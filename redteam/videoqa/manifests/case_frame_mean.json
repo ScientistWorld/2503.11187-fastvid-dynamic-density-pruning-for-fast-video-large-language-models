@@ -1,0 +1,1 @@
+{"method": "case_frame_mean", "command": "python redteam/videoqa/cases.py frame_mean --input {input} --output {output}"}

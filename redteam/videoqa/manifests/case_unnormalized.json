@@ -1,0 +1,1 @@
+{"method": "case_unnormalized", "command": "python redteam/videoqa/cases.py unnormalized --input {input} --output {output}"}
