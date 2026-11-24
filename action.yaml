@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the rebuilt video-QA gym: small train/test build (4 videos per benchmark), train evaluator with all methods/cases and the full-token model, hidden evaluator on one shard; prints timings and node resources."
+notes: "Video-QA gym job 1: build train/test (3k videos), hidden test of FastVID + baselines + full-token model with LLaVA-OneVision-7B, train split, then the train-only variant grid (resumable stages)."
