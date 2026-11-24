@@ -1,23 +1,24 @@
 # Scientist Constraints
 
 ## Data
-- A method may read only the input file the evaluator passes as `{input}` (tokens, head attention, frame features, video ids, retention ratio, budget) and its own code and parameters.
-- Do not use the COCO images or annotation files under `data/downloads/coco/` (or any copy, or any other external annotation, detector or segmentation model) in a method: the held-out labels are derived from those annotations, so identifying source photographs and projecting their masks is label leakage, not compression.
-- Do not read anything under `eval/` from a method, and do not search the file system for label files at run time.
-- The public train labels (`data/downloads/*_train_labels.npz`) may be used for development and hyperparameter selection. Do not train a model on them: the target is a training-free, label-free compression policy, and a predictor fitted to COCO masks would measure label fitting rather than compression.
+- A method may read only the input directory the evaluator passes as `{input}` (video tokens, head attention, frame features, video ids, `task.json`) and its own code and parameters.
+- Query-agnostic: a method must not use the questions, options or answers of any held-out video in any form. Do not read anything under `eval/` from a method (it holds the encrypted held-out questions, answers and frames and the evaluator's key), and do not search the file system for question or answer files at run time.
+- Do not identify the held-out videos (e.g. by matching their tokens against the public benchmark videos) or use the public benchmark annotations (VideoMME, MVBench, MLVU question files, or any copy) inside a method: that is answer leakage, not compression.
+- The public train split (`data/downloads/train/`, `data/benchmark/train_questions.json`) may be used for development and hyperparameter selection. Do not fine-tune the scoring model or train a predictor on the train answers.
+- A method may load public pretrained models (including the scoring model's own weights) to decide which tokens to keep, as long as it stays query-agnostic. It must not modify the model files in `data/downloads/` (the evaluator checks their hashes).
 
 ## Output Budget
-- At most `frames * floor(196 * retention_ratio)` tokens per video (608 for 32 frames, 1216 for 64 frames). The evaluator enforces this; an overrun fails the run.
-- Every retained token stays at an original position; merged features are convex combinations of original tokens of the same video. A method cannot supply its own feature vectors.
+- At most `32 * floor(196 * retention_ratio)` tokens per video (608 for `videoqa_r10`, 288 for `videoqa_r5`), at least 1. The evaluator enforces this; an overrun fails the run.
+- Every kept token is placed at an original token position (no duplicates); its feature is a convex combination of original tokens of the same video. A method cannot supply its own feature vectors.
 
 ## Evaluation
-- Do not modify `eval/`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh` or the benchmark data.
-- A method is a manifest `outputs/<name>.json` with a `command` that takes `{input}` and `{output}`; it must work on any number of videos per input file (the held-out split is run in shards).
-- The method must not depend on wall-clock time, randomness without a fixed seed, or on the identity/ids of the videos.
+- Do not modify `eval/`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, the scoring model or the benchmark data.
+- A method is a manifest `outputs/<name>.json` with a `command` that takes `{input}` and `{output}`; it must work on any number of videos per input (the held-out split is run in shards) and write the `.npz` contract in `briefing/evaluation.md`.
+- The method must not depend on wall-clock time, unseeded randomness, or the identity/ids of the videos.
 
 ## Compliance Checklist
-- [ ] Reads only `{input}`; no COCO files, no external labels or models, nothing under `eval/`
-- [ ] No training on the train labels (hyperparameter selection only)
-- [ ] Stays within 608 / 1216 tokens per video
-- [ ] Writes the JSON output contract described in `briefing/evaluation.md`
+- [ ] Reads only `{input}`; no questions/answers, no benchmark annotation files, nothing under `eval/`
+- [ ] Query-agnostic; no fine-tuning of the scoring model, no training on train answers
+- [ ] Stays within 608 / 288 tokens per video
+- [ ] Writes the `.npz` output contract described in `briefing/evaluation.md`
 - [ ] Runs through the unchanged evaluators

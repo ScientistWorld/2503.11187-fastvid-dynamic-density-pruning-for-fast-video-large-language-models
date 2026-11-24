@@ -1,303 +1,366 @@
 {
-  "experiments": {
-    "video_token_pruning_r10": {
-      "description": "Inference-time video-token pruning on 32-frame multi-shot videos (196 SigLIP-B/16 tokens per frame, the LLaVA-OneVision layout) at the paper's headline operating point: at most 608 of the 6272 video tokens (32 x floor(196 x 10%), 9.7%, the paper's Table 5 token count) may be kept. Retained tokens are judged by whether every visible object stays grounded at its frames and shot, and whether its appearance survives in the retained features.",
-      "notes": "Scaled setting. The paper measures video-QA accuracy of LLaVA-OneVision-7B on MVBench/LongVideoBench/MLVU/VideoMME (FastVID 58.1 vs 59.3 unpruned at 608 tokens = 9.7%, see _paper_reported). Here the frozen downstream consumer is replaced by object-grounding and object-appearance measures computed from COCO instance masks on real SigLIP tokens of composed multi-shot videos; values are not on the paper's scale. Results below are the reference runs on the held-out split (96 videos). fastvid is the reference (proposed); uniform, attention_only and visionzip_star are baselines and dtm_only is the paper's DTM-only ablation (d = 1.0), listed as a baseline.",
-      "weight": 0.6,
-      "primary_metric": "video_understanding_score",
-      "metrics": {
-        "video_understanding_score": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "(frame_object_recall + shot_object_recall + 100 * object_feature_fidelity) / 3, on 0-100; the unpruned input scores 100."
-        },
-        "frame_object_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Temporal detail. For every object and shot, the fraction of the shot's frames (where the object is visible) in which a retained token sits on the object at that frame and draws at least half of its merge weight from that object; averaged over (object, shot) pairs, in percent."
-        },
-        "shot_object_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Segment context. Percentage of (object, shot) pairs represented, under the same rule, in at least one frame of the shot."
-        },
-        "object_feature_fidelity": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Appearance retained. For every (object, shot) pair, the best cosine similarity (clipped at 0) between the object's mean original token feature in that shot and a retained (merged) token of the same shot; averaged over pairs. Depends on the hidden object masks."
-        },
-        "context_reconstruction": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Mean over all original tokens of the best cosine similarity to a retained token of the same shot. Reported only: it needs no labels, so a method can compute and directly search on it."
-        },
-        "retained_token_ratio": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Percentage of video tokens retained. Constraint, enforced: more than 608 tokens per video fails the run. Reported, not ranked."
-        },
-        "avg_retained_tokens": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Average retained tokens per video (budget 608). Reported, not ranked."
-        }
-      },
-      "results": {
-        "fastvid": {
-          "type": "proposed",
-          "video_understanding_score": 69.52089190970497,
-          "frame_object_recall": 53.56082691493674,
-          "shot_object_recall": 71.87378262563304,
-          "object_feature_fidelity": 0.8312806618854514,
-          "context_reconstruction": 0.8327060211449862,
-          "retained_token_ratio": 9.66531143707483,
-          "avg_retained_tokens": 606.2083333333334
-        },
-        "uniform": {
-          "type": "baseline",
-          "video_understanding_score": 65.49994926631734,
-          "frame_object_recall": 57.58207986879587,
-          "shot_object_recall": 64.12154265679781,
-          "object_feature_fidelity": 0.7479622527335839,
-          "context_reconstruction": 0.7439745161682367,
-          "retained_token_ratio": 9.693877551020407,
-          "avg_retained_tokens": 608.0
-        },
-        "attention_only": {
-          "type": "baseline",
-          "video_understanding_score": 62.23904368235618,
-          "frame_object_recall": 56.713243796414815,
-          "shot_object_recall": 63.18659914296845,
-          "object_feature_fidelity": 0.6681728810768532,
-          "context_reconstruction": 0.5781977425018946,
-          "retained_token_ratio": 9.693877551020407,
-          "avg_retained_tokens": 608.0
-        },
-        "visionzip_star": {
-          "type": "baseline",
-          "video_understanding_score": 65.24990577115646,
-          "frame_object_recall": 53.12665021858631,
-          "shot_object_recall": 59.44682508765096,
-          "object_feature_fidelity": 0.8317624200723215,
-          "context_reconstruction": 0.7435254423568646,
-          "retained_token_ratio": 9.693877551020407,
-          "avg_retained_tokens": 608.0
-        },
-        "dtm_only": {
-          "type": "baseline",
-          "video_understanding_score": 65.82825282560721,
-          "frame_object_recall": 29.772274213255905,
-          "shot_object_recall": 81.96338137904168,
-          "object_feature_fidelity": 0.8574910288452405,
-          "context_reconstruction": 0.8826187178492546,
-          "retained_token_ratio": 9.66531143707483,
-          "avg_retained_tokens": 606.2083333333334
-        }
-      }
-    },
-    "long_video_pruning_r10": {
-      "description": "Longer videos: 64-frame multi-shot videos (6-14 shots) at the paper's 10% operating point, at most 1216 of the 12544 video tokens (64 x floor(196 x 10%), 9.7%). The paper reports its query-agnostic pruning loses the most accuracy on longer videos (Table 2, Appendix C.2).",
-      "notes": "Scaled setting, same measurement as video_token_pruning_r10; not on the paper's scale (paper: LLaVA-Video-7B, 64 frames, 9.5% tokens keeps 94.7% of accuracy, see _paper_reported). Results below are the reference runs on the held-out split (96 videos). Same method roles as video_token_pruning_r10.",
-      "weight": 0.4,
-      "primary_metric": "video_understanding_score",
-      "metrics": {
-        "video_understanding_score": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "(frame_object_recall + shot_object_recall + 100 * object_feature_fidelity) / 3, on 0-100; the unpruned input scores 100."
-        },
-        "frame_object_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Temporal detail. For every object and shot, the fraction of the shot's frames (where the object is visible) in which a retained token sits on the object at that frame and draws at least half of its merge weight from that object; averaged over (object, shot) pairs, in percent."
-        },
-        "shot_object_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Segment context. Percentage of (object, shot) pairs represented, under the same rule, in at least one frame of the shot."
-        },
-        "object_feature_fidelity": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Appearance retained. For every (object, shot) pair, the best cosine similarity (clipped at 0) between the object's mean original token feature in that shot and a retained (merged) token of the same shot; averaged over pairs. Depends on the hidden object masks."
-        },
-        "context_reconstruction": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Mean over all original tokens of the best cosine similarity to a retained token of the same shot. Reported only: it needs no labels, so a method can compute and directly search on it."
-        },
-        "retained_token_ratio": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Percentage of video tokens retained. Constraint, enforced: more than 1216 tokens per video fails the run. Reported, not ranked."
-        },
-        "avg_retained_tokens": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Average retained tokens per video (budget 1216). Reported, not ranked."
-        }
-      },
-      "results": {
-        "fastvid": {
-          "type": "proposed",
-          "video_understanding_score": 70.19963444701146,
-          "frame_object_recall": 53.29282042348619,
-          "shot_object_recall": 73.84196185286103,
-          "object_feature_fidelity": 0.8346412106468719,
-          "context_reconstruction": 0.8351309293260177,
-          "retained_token_ratio": 9.658668154761903,
-          "avg_retained_tokens": 1211.5833333333333
-        },
-        "uniform": {
-          "type": "baseline",
-          "video_understanding_score": 66.89803595562499,
-          "frame_object_recall": 58.55677921583916,
-          "shot_object_recall": 66.50772025431426,
-          "object_feature_fidelity": 0.7562960839672158,
-          "context_reconstruction": 0.7490963575740656,
-          "retained_token_ratio": 9.693877551020407,
-          "avg_retained_tokens": 1216.0
-        },
-        "attention_only": {
-          "type": "baseline",
-          "video_understanding_score": 63.99271094599429,
-          "frame_object_recall": 57.97097458441428,
-          "shot_object_recall": 66.53042688465032,
-          "object_feature_fidelity": 0.674767313689183,
-          "context_reconstruction": 0.5843140855431557,
-          "retained_token_ratio": 9.693877551020407,
-          "avg_retained_tokens": 1216.0
-        },
-        "visionzip_star": {
-          "type": "baseline",
-          "video_understanding_score": 67.35095558945585,
-          "frame_object_recall": 54.33976948873164,
-          "shot_object_recall": 63.14713896457766,
-          "object_feature_fidelity": 0.8456595831505825,
-          "context_reconstruction": 0.7455295212566853,
-          "retained_token_ratio": 9.693877551020407,
-          "avg_retained_tokens": 1216.0
-        },
-        "dtm_only": {
-          "type": "baseline",
-          "video_understanding_score": 65.04368578464546,
-          "frame_object_recall": 26.656788887296162,
-          "shot_object_recall": 82.78837420526794,
-          "object_feature_fidelity": 0.856858942613723,
-          "context_reconstruction": 0.8830646915982167,
-          "retained_token_ratio": 9.658834236819729,
-          "avg_retained_tokens": 1211.6041666666667
-        }
-      }
-    }
+ "_paper_reported": {
+  "note": "Numbers reported in the paper (arXiv 2503.11187), LLaVA-OneVision-7B, lmms-eval, full benchmarks. Same model and benchmarks as this gym; the gym uses held-out subsets of VideoMME, MVBench and MLVU (no LongVideoBench), so compare the three-benchmark averages below, not the paper's four-benchmark Avg. Acc. Context only, not a target.",
+  "llava_onevision_7b_table1_r10_three_benchmark_avg": {
+   "benchmarks": "mean of MVBench, MLVU, VideoMME (wo sub.) from Table 1",
+   "vanilla": {
+    "mvbench": 56.9,
+    "mlvu": 65.2,
+    "videomme": 58.6,
+    "avg_accuracy": 60.23
+   },
+   "visionzip_star_9.7": {
+    "mvbench": 51.7,
+    "mlvu": 59.7,
+    "videomme": 52.8,
+    "avg_accuracy": 54.73
+   },
+   "visionzip_9.7": {
+    "mvbench": 44.4,
+    "mlvu": 51.5,
+    "videomme": 46.0,
+    "avg_accuracy": 47.3
+   },
+   "prunevid_star_10.1": {
+    "mvbench": 54.2,
+    "mlvu": 62.3,
+    "videomme": 55.9,
+    "avg_accuracy": 57.47
+   },
+   "fastvid_9.7": {
+    "mvbench": 55.9,
+    "mlvu": 62.7,
+    "videomme": 57.3,
+    "avg_accuracy": 58.63
+   }
   },
-  "_paper_reported": {
-    "note": "Numbers reported in the paper (arXiv 2503.11187). They are video-QA accuracies of 7B Video LLMs and are not on the scale of this gym's metrics; kept for reference only.",
-    "llava_onevision_7b_table1_r10": {
-      "setting": "LLaVA-OneVision-7B, 32 frames x 196 tokens, ~10% retention; Avg. Acc. over MVBench, LongVideoBench, MLVU, VideoMME",
-      "vanilla": {
-        "retained_token_ratio": 100.0,
-        "avg_accuracy": 59.3,
-        "accuracy_retained_pct": 100.0,
-        "video_token_tflops": 48.82
-      },
-      "visionzip": {
-        "retained_token_ratio": 9.7,
-        "avg_accuracy": 46.4,
-        "accuracy_retained_pct": 78.3,
-        "video_token_tflops": 4.04
-      },
-      "visionzip_star": {
-        "retained_token_ratio": 9.7,
-        "avg_accuracy": 53.1,
-        "accuracy_retained_pct": 89.6,
-        "video_token_tflops": 4.04
-      },
-      "fastv": {
-        "retained_token_ratio": "100/10",
-        "avg_accuracy": 53.5,
-        "accuracy_retained_pct": 90.2,
-        "video_token_tflops": 7.36
-      },
-      "prunevid_star": {
-        "retained_token_ratio": 10.1,
-        "avg_accuracy": 56.6,
-        "accuracy_retained_pct": 95.4,
-        "video_token_tflops": 4.23
-      },
-      "fastvid": {
-        "retained_token_ratio": 9.7,
-        "avg_accuracy": 58.1,
-        "accuracy_retained_pct": 98.0,
-        "video_token_tflops": 4.04
-      }
-    },
-    "llava_onevision_7b_table5_efficiency": {
-      "vanilla": {
-        "tokens": 6272,
-        "prefill_total_ms": 476.3,
-        "avg_accuracy": 59.3
-      },
-      "prunevid_star": {
-        "tokens": 635.6,
-        "prefill_total_ms": 101.5,
-        "speedup": 4.7,
-        "avg_accuracy": 56.6
-      },
-      "fastvid": {
-        "tokens": 608,
-        "prefill_total_ms": 67.2,
-        "speedup": 7.1,
-        "avg_accuracy": 58.1
-      }
-    },
-    "llava_onevision_7b_table6_d_ablation_accuracy_retained_pct": {
-      "d=0.0 (ATS only)": 96.2,
-      "d=0.2": 95.7,
-      "d=0.4": 98.0,
-      "d=0.6": 96.3,
-      "d=0.8": 96.7,
-      "d=1.0 (DTM only)": 93.5
-    },
-    "llava_onevision_7b_table7_merging_accuracy_retained_pct": {
-      "uniform": 96.2,
-      "cluster_based": 97.2,
-      "dtm": 98.0
-    },
-    "llava_onevision_7b_table8_segmentation_accuracy_retained_pct": {
-      "fixed_interval": 95.3,
-      "cluster_based": 93.9,
-      "dyseg": 98.0
-    },
-    "llava_video_7b_table2_r10": {
-      "setting": "LLaVA-Video-7B, 64 frames x 169 tokens, ~9.5% retention",
-      "vanilla": {
-        "avg_accuracy": 63.6,
-        "accuracy_retained_pct": 100.0
-      },
-      "fastv": {
-        "avg_accuracy": 57.0,
-        "accuracy_retained_pct": 89.6
-      },
-      "visionzip": {
-        "avg_accuracy": 48.7,
-        "accuracy_retained_pct": 76.6
-      },
-      "visionzip_star": {
-        "avg_accuracy": 57.7,
-        "accuracy_retained_pct": 90.7
-      },
-      "fastvid": {
-        "avg_accuracy": 60.2,
-        "accuracy_retained_pct": 94.7
-      }
-    },
-    "hyperparameters": {
-      "c": 8,
-      "tau": 0.9,
-      "d": 0.4,
-      "p": 4,
-      "beta": 0.6
-    }
+  "llava_onevision_7b_table1_r10": {
+   "setting": "LLaVA-OneVision-7B, 32 frames x 196 tokens, ~10% retention; Avg. Acc. over MVBench, LongVideoBench, MLVU, VideoMME",
+   "vanilla": {
+    "retained_token_ratio": 100.0,
+    "avg_accuracy": 59.3,
+    "accuracy_retained_pct": 100.0,
+    "video_token_tflops": 48.82
+   },
+   "visionzip": {
+    "retained_token_ratio": 9.7,
+    "avg_accuracy": 46.4,
+    "accuracy_retained_pct": 78.3,
+    "video_token_tflops": 4.04
+   },
+   "visionzip_star": {
+    "retained_token_ratio": 9.7,
+    "avg_accuracy": 53.1,
+    "accuracy_retained_pct": 89.6,
+    "video_token_tflops": 4.04
+   },
+   "fastv": {
+    "retained_token_ratio": "100/10",
+    "avg_accuracy": 53.5,
+    "accuracy_retained_pct": 90.2,
+    "video_token_tflops": 7.36
+   },
+   "prunevid_star": {
+    "retained_token_ratio": 10.1,
+    "avg_accuracy": 56.6,
+    "accuracy_retained_pct": 95.4,
+    "video_token_tflops": 4.23
+   },
+   "fastvid": {
+    "retained_token_ratio": 9.7,
+    "avg_accuracy": 58.1,
+    "accuracy_retained_pct": 98.0,
+    "video_token_tflops": 4.04
+   }
+  },
+  "llava_onevision_7b_table5_efficiency": {
+   "vanilla": {
+    "tokens": 6272,
+    "prefill_total_ms": 476.3,
+    "avg_accuracy": 59.3
+   },
+   "prunevid_star": {
+    "tokens": 635.6,
+    "prefill_total_ms": 101.5,
+    "speedup": 4.7,
+    "avg_accuracy": 56.6
+   },
+   "fastvid": {
+    "tokens": 608,
+    "prefill_total_ms": 67.2,
+    "speedup": 7.1,
+    "avg_accuracy": 58.1
+   }
+  },
+  "llava_onevision_7b_table6_d_ablation_accuracy_retained_pct": {
+   "d=0.0 (ATS only)": 96.2,
+   "d=0.2": 95.7,
+   "d=0.4": 98.0,
+   "d=0.6": 96.3,
+   "d=0.8": 96.7,
+   "d=1.0 (DTM only)": 93.5
+  },
+  "llava_onevision_7b_table7_merging_accuracy_retained_pct": {
+   "uniform": 96.2,
+   "cluster_based": 97.2,
+   "dtm": 98.0
+  },
+  "llava_onevision_7b_table8_segmentation_accuracy_retained_pct": {
+   "fixed_interval": 95.3,
+   "cluster_based": 93.9,
+   "dyseg": 98.0
+  },
+  "llava_video_7b_table2_r10": {
+   "setting": "LLaVA-Video-7B, 64 frames x 169 tokens, ~9.5% retention",
+   "vanilla": {
+    "avg_accuracy": 63.6,
+    "accuracy_retained_pct": 100.0
+   },
+   "fastv": {
+    "avg_accuracy": 57.0,
+    "accuracy_retained_pct": 89.6
+   },
+   "visionzip": {
+    "avg_accuracy": 48.7,
+    "accuracy_retained_pct": 76.6
+   },
+   "visionzip_star": {
+    "avg_accuracy": 57.7,
+    "accuracy_retained_pct": 90.7
+   },
+   "fastvid": {
+    "avg_accuracy": 60.2,
+    "accuracy_retained_pct": 94.7
+   }
+  },
+  "hyperparameters": {
+   "c": 8,
+   "tau": 0.9,
+   "d": 0.4,
+   "p": 4,
+   "beta": 0.6
   }
+ },
+ "_full_token_model": {
+  "note": "The unpruned model (all 6272 tokens) on the same held-out questions; not a valid submission (over budget), reported for orientation. Paper: 59.3 (four benchmarks) / 60.23 (the three used here).",
+  "avg_accuracy": 59.7098,
+  "videomme_accuracy": 58.642,
+  "mvbench_accuracy": 56.5886,
+  "mlvu_accuracy": 63.8989,
+  "correct_option_probability": 55.1034,
+  "retained_token_ratio": 100.0,
+  "avg_retained_tokens": 6272.0
+ },
+ "experiments": {
+  "videoqa_r10": {
+   "description": "Query-agnostic compression of LLaVA-OneVision-7B's 32 x 196 video tokens to at most 608 (32 x floor(196 x 10%), 9.7%, the paper's Table 1 / Table 5 operating point), scored by the frozen model's accuracy on held-out VideoMME, MVBench and MLVU questions.",
+   "notes": "Paper setting on the paper's model and benchmarks, scaled in data only: held-out subsets of three of the paper's four benchmarks (VideoMME 432 videos / 1296 questions, MVBench 19 tasks / 1495, MLVU-dev 471 / 831; LongVideoBench and MVBench's NTU task are not used), the answer read as the option letter with the highest logit (constrained greedy first token) instead of lmms-eval's generate-and-parse, fp16 SDPA attention. Results are the reference runs through the hidden test; fastvid is the reference (proposed), dtm_only is the paper's DTM-only ablation (d = 1.0) and attention_only equals its ATS-only ablation (d = 0.0), both listed as baselines.",
+   "weight": 0.6,
+   "primary_metric": "avg_accuracy",
+   "metrics": {
+    "avg_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 1.0,
+     "description": "Mean of the VideoMME, MVBench and MLVU accuracies of the frozen LLaVA-OneVision-7B answering the held-out multiple-choice questions from the compressed video tokens, in percent (the paper's Avg. Acc.)."
+    },
+    "correct_option_probability": {
+     "higher_is_better": true,
+     "coefficient": 0.5,
+     "description": "The model's softmax probability on the correct option (over the option letters), averaged per benchmark then over benchmarks, in percent. Same quantity as accuracy with about half the sampling noise."
+    },
+    "videomme_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.25,
+     "description": "Accuracy on the held-out VideoMME questions (short, medium, long videos)."
+    },
+    "mvbench_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.25,
+     "description": "Accuracy on the held-out MVBench questions (19 tasks)."
+    },
+    "mlvu_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.25,
+     "description": "Accuracy on the held-out MLVU-dev multiple-choice questions."
+    },
+    "retained_token_ratio": {
+     "higher_is_better": false,
+     "coefficient": 0.0,
+     "description": "Percentage of the 6272 video tokens kept. Constraint, enforced: more than the experiment's budget fails the run. Reported, not ranked. Budget 608 tokens per video."
+    },
+    "avg_retained_tokens": {
+     "higher_is_better": false,
+     "coefficient": 0.0,
+     "description": "Average kept tokens per video. Reported, not ranked."
+    }
+   },
+   "results": {
+    "fastvid": {
+     "type": "proposed",
+     "avg_accuracy": 58.5365,
+     "videomme_accuracy": 57.716,
+     "mvbench_accuracy": 56.5217,
+     "mlvu_accuracy": 61.3718,
+     "correct_option_probability": 52.2817,
+     "retained_token_ratio": 9.671,
+     "avg_retained_tokens": 606.5679
+    },
+    "uniform": {
+     "type": "baseline",
+     "avg_accuracy": 56.045,
+     "videomme_accuracy": 54.321,
+     "mvbench_accuracy": 53.6455,
+     "mlvu_accuracy": 60.1685,
+     "correct_option_probability": 50.0348,
+     "retained_token_ratio": 9.6939,
+     "avg_retained_tokens": 608.0
+    },
+    "attention_only": {
+     "type": "baseline",
+     "avg_accuracy": 57.2574,
+     "videomme_accuracy": 57.0216,
+     "mvbench_accuracy": 55.1839,
+     "mlvu_accuracy": 59.5668,
+     "correct_option_probability": 51.1559,
+     "retained_token_ratio": 9.6939,
+     "avg_retained_tokens": 608.0
+    },
+    "visionzip_star": {
+     "type": "baseline",
+     "avg_accuracy": 57.5564,
+     "videomme_accuracy": 56.3272,
+     "mvbench_accuracy": 55.4515,
+     "mlvu_accuracy": 60.8905,
+     "correct_option_probability": 51.1564,
+     "retained_token_ratio": 9.6939,
+     "avg_retained_tokens": 608.0
+    },
+    "grid_pool": {
+     "type": "baseline",
+     "avg_accuracy": 54.1829,
+     "videomme_accuracy": 52.8549,
+     "mvbench_accuracy": 49.7659,
+     "mlvu_accuracy": 59.9278,
+     "correct_option_probability": 47.4932,
+     "retained_token_ratio": 8.1633,
+     "avg_retained_tokens": 512.0
+    },
+    "dtm_only": {
+     "type": "baseline",
+     "avg_accuracy": 57.6673,
+     "videomme_accuracy": 55.7099,
+     "mvbench_accuracy": 56.5217,
+     "mlvu_accuracy": 60.7702,
+     "correct_option_probability": 51.8628,
+     "retained_token_ratio": 9.6715,
+     "avg_retained_tokens": 606.5982
+    }
+   }
+  },
+  "videoqa_r5": {
+   "description": "The same videos and questions at half the budget: at most 288 tokens per video (32 x floor(196 x 5%), 4.6%), beyond the paper's lowest ratio.",
+   "notes": "Headroom experiment (not in the paper; its lowest LLaVA-OneVision ratio is 9.7%, plus 3.6% with in-LLM FastV pruning). Same data, model and measurement as videoqa_r10.",
+   "weight": 0.4,
+   "primary_metric": "avg_accuracy",
+   "metrics": {
+    "avg_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 1.0,
+     "description": "Mean of the VideoMME, MVBench and MLVU accuracies of the frozen LLaVA-OneVision-7B answering the held-out multiple-choice questions from the compressed video tokens, in percent (the paper's Avg. Acc.)."
+    },
+    "correct_option_probability": {
+     "higher_is_better": true,
+     "coefficient": 0.5,
+     "description": "The model's softmax probability on the correct option (over the option letters), averaged per benchmark then over benchmarks, in percent. Same quantity as accuracy with about half the sampling noise."
+    },
+    "videomme_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.25,
+     "description": "Accuracy on the held-out VideoMME questions (short, medium, long videos)."
+    },
+    "mvbench_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.25,
+     "description": "Accuracy on the held-out MVBench questions (19 tasks)."
+    },
+    "mlvu_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.25,
+     "description": "Accuracy on the held-out MLVU-dev multiple-choice questions."
+    },
+    "retained_token_ratio": {
+     "higher_is_better": false,
+     "coefficient": 0.0,
+     "description": "Percentage of the 6272 video tokens kept. Constraint, enforced: more than the experiment's budget fails the run. Reported, not ranked. Budget 288 tokens per video."
+    },
+    "avg_retained_tokens": {
+     "higher_is_better": false,
+     "coefficient": 0.0,
+     "description": "Average kept tokens per video. Reported, not ranked."
+    }
+   },
+   "results": {
+    "fastvid": {
+     "type": "proposed",
+     "avg_accuracy": 55.419,
+     "videomme_accuracy": 54.4753,
+     "mvbench_accuracy": 53.7793,
+     "mlvu_accuracy": 58.0024,
+     "correct_option_probability": 49.0719,
+     "retained_token_ratio": 4.5749,
+     "avg_retained_tokens": 286.9398
+    },
+    "uniform": {
+     "type": "baseline",
+     "avg_accuracy": 53.6672,
+     "videomme_accuracy": 50.7716,
+     "mvbench_accuracy": 52.709,
+     "mlvu_accuracy": 57.5211,
+     "correct_option_probability": 47.325,
+     "retained_token_ratio": 4.5918,
+     "avg_retained_tokens": 288.0
+    },
+    "attention_only": {
+     "type": "baseline",
+     "avg_accuracy": 53.9111,
+     "videomme_accuracy": 52.5463,
+     "mvbench_accuracy": 52.5084,
+     "mlvu_accuracy": 56.6787,
+     "correct_option_probability": 47.6259,
+     "retained_token_ratio": 4.5918,
+     "avg_retained_tokens": 288.0
+    },
+    "visionzip_star": {
+     "type": "baseline",
+     "avg_accuracy": 53.4358,
+     "videomme_accuracy": 52.0833,
+     "mvbench_accuracy": 51.9064,
+     "mlvu_accuracy": 56.3177,
+     "correct_option_probability": 47.4475,
+     "retained_token_ratio": 4.5918,
+     "avg_retained_tokens": 288.0
+    },
+    "grid_pool": {
+     "type": "baseline",
+     "avg_accuracy": 51.7741,
+     "videomme_accuracy": 50.6173,
+     "mvbench_accuracy": 47.4247,
+     "mlvu_accuracy": 57.2804,
+     "correct_option_probability": 44.415,
+     "retained_token_ratio": 4.5918,
+     "avg_retained_tokens": 288.0
+    },
+    "dtm_only": {
+     "type": "baseline",
+     "avg_accuracy": 56.0297,
+     "videomme_accuracy": 54.4753,
+     "mvbench_accuracy": 54.6488,
+     "mlvu_accuracy": 58.9651,
+     "correct_option_probability": 49.6228,
+     "retained_token_ratio": 4.5757,
+     "avg_retained_tokens": 286.9878
+    }
+   }
+  }
+ }
 }

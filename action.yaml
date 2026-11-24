@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Video-QA gym job 1: build train/test (3k videos), hidden test of FastVID + baselines + full-token model with LLaVA-OneVision-7B, train split, then the train-only variant grid (resumable stages)."
+notes: "Hardening job 2: train-selected better variant (segment ATS), runner-up (tau 0.8), weaker fixed segmentation, reference rerun, and all shortcut cases through the hidden test; no-method case; restores the reference scores_test.json."

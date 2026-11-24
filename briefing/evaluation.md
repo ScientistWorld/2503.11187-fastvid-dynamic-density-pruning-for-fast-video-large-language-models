@@ -2,23 +2,21 @@
 
 ## What is measured
 
-The paper measures the downstream video question-answering accuracy of a 7B video LLM fed the compressed tokens. This gym replaces the downstream model by direct measurements of the information the compressed tokens still carry, computed from object-instance masks (COCO polygons projected into every frame) that methods never see. A token "sits on" an object if the object covers at least 25% of its 16 x 16 pixel cell. A retained token *represents* an object at a frame if it sits on that object at that frame and at least half of its merge weight comes from tokens of the same object.
+The frozen LLaVA-OneVision-7B (`llava-hf/llava-onevision-qwen2-7b-ov-hf`, float16) answers multiple-choice questions about each video from the compressed video tokens. The evaluator rebuilds every kept token itself from the original tokens and the method's merge weights, places it at its original position id, appends the model's video-end token and the question (the lmms-eval prompt of each benchmark, the model's chat template), and reads the answer as the option letter with the highest logit after the benchmark's answer prefix (`Best option: (` for MVBench and MLVU, none for VideoMME). Greedy and deterministic.
 
-Benefit metrics (per experiment, averaged over all (object, shot) pairs of all videos):
+Per experiment (higher is better):
 
-- `frame_object_recall` - for every object and shot, the fraction of the shot's frames in which the object is visible and represented by a retained token; in percent. Temporal detail.
-- `shot_object_recall` - percentage of (object, shot) pairs represented in at least one frame of the shot. Segment context.
-- `object_feature_fidelity` - for every (object, shot) pair, the best cosine similarity (clipped at 0) between the object's mean original token feature in the shot and a retained (merged) token of the same shot. Appearance retained.
-- `video_understanding_score` - `(frame_object_recall + shot_object_recall + 100 * object_feature_fidelity) / 3`, on 0-100 (the unpruned input scores 100). Primary metric.
+- `avg_accuracy` - mean of the three benchmark accuracies, in percent (primary; the paper's "Avg. Acc.").
+- `videomme_accuracy`, `mvbench_accuracy`, `mlvu_accuracy` - percentage of that benchmark's held-out questions answered correctly.
+- `correct_option_probability` - the model's softmax probability on the correct option (over the option letters), averaged per benchmark then over benchmarks, in percent. Same quantity as accuracy, with about half the sampling noise.
 
-Reported, not ranked:
+Reported, not ranked: `retained_token_ratio` (percent of the 6272 tokens kept) and `avg_retained_tokens`.
 
-- `context_reconstruction` - mean over all original tokens of the best cosine similarity to a retained token of the same shot. It needs no labels, so a method can compute and optimise it directly; it is shown for diagnosis only.
-- `retained_token_ratio`, `avg_retained_tokens` - the budget actually used.
+For orientation, the unpruned model (all 6272 tokens, not a valid submission) scores `avg_accuracy` 59.71 on the held-out split (VideoMME 58.64, MVBench 56.59, MLVU 63.90).
 
 ## Constraint
 
-The token budget is a hard constraint fixed by the evaluator: at most `frames * floor(196 * 0.10)` tokens per video (608 for 32 frames, 1216 for 64 frames, i.e. 9.7% of the video tokens). A video over budget, a missing video, duplicate or out-of-range positions, or merge weights that are not finite, non-negative and summing to 1 fail the run; a failed run receives the worst value of every metric of that experiment (score 0, ratio 100%).
+The token budget is fixed by the evaluator: at most `32 * floor(196 * r)` tokens per video, 608 (9.7%) for `videoqa_r10` and 288 (4.6%) for `videoqa_r5`, at least 1. A video over budget, a missing video, duplicate or out-of-range positions, a kept token without sources, or merge weights that are not finite, non-negative and summing to 1 fail the run; a failed run receives the worst value of every metric of that experiment (accuracy and probability 0, ratio 100%).
 
 ## Protocol
 
@@ -28,18 +26,32 @@ A method is registered as a manifest `outputs/<name>.json`:
 {"method": "my_method", "command": "python my_code.py --input {input} --output {output}"}
 ```
 
-The evaluator runs the command on an input `.npz` file and reads the output JSON
-`{"videos": [{"video_id": int, "positions": [...], "sources": [...]}, ...]}`, where `sources[i]` is `null` for an unmodified token or `[[source indices], [weights]]` for a merged one. It rebuilds every retained feature itself from the original tokens and the weights and recomputes every metric; nothing else the method writes is read. `{experiment}` may also be used in the command.
+`{input}` is a directory holding `features.npz` (`token_features`, `frame_features`, `salience`, `video_ids`) and `task.json` (`experiment`, `retention_ratio`, `budget_per_video`, `frames`, `tokens_per_frame`, `grid`). `{output}` is the path of an `.npz` the command must write:
 
-- `bash scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) runs every manifest on the public train split (`data/downloads/<experiment>_train_inputs.npz`, labels in `*_train_labels.npz`) and writes `scoring/scores_train.json` (`scoring/scores.json`). Use it for development and hyperparameter selection.
-- `bash scripts/evaluate_test.sh` runs every manifest on the held-out split, which only the hidden evaluator can read: held-out videos come in shards of 24, and the command is run once per shard, so a method must handle any number of videos per input file. Results go to `scoring/scores_test.json`.
+| array | shape | meaning |
+|---|---|---|
+| `video_ids` | (V,) | the input video ids |
+| `keep_ptr` | (V+1,) | `positions[keep_ptr[i]:keep_ptr[i+1]]` are video i's kept tokens |
+| `positions` | (K,) | flat index `frame * 196 + token` where each kept token is placed |
+| `src_ptr` | (K+1,) | `src_index/src_weight[src_ptr[j]:src_ptr[j+1]]` build kept token j |
+| `src_index` | (S,) | flat indices of the original tokens merged into a kept token |
+| `src_weight` | (S,) | convex weights (non-negative, summing to 1 per kept token) |
 
-The train and held-out splits are built the same way from disjoint sets of photographs (32 + 16 train videos, 96 + 96 held-out videos).
+A plain pruned token is a single source (itself) with weight 1. `data/pruning_io.py` (`load_inputs`, `OutputWriter`) reads the input and writes this format. The command is run once per experiment and per shard of videos, so it must handle any number of videos per input; it may use the GPU.
+
+- `bash scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) runs every manifest on the public train split (`data/downloads/train/shard_XXX.npz`, 606 videos, 916 questions with answers in `data/benchmark/train_questions.json`) and writes `scoring/scores_train.json` (`scoring/scores.json`). Raw outputs stay under `outputs/runs/train/`. Needs a GPU for the scoring model; about 5 minutes per method.
+- `bash scripts/evaluate_test.sh` runs every manifest on the held-out split (2377 videos, 3622 questions: VideoMME 1296, MVBench 1495, MLVU 831), which only the hidden evaluator can decode, and writes `scoring/scores_test.json`. About 20 minutes per method.
+
+Train and held-out videos are disjoint and drawn the same way from the same benchmarks (stratified by VideoMME duration, MVBench task and MLVU task).
 
 ## Baselines
 
-- `uniform` - 19 evenly spaced tokens in every frame.
-- `attention_only` - the 19 tokens with the highest head attention in every frame.
-- `visionzip_star` - per frame, 16 highest-attention tokens plus 3 evenly spaced targets into which all other tokens of the frame are merged (the paper's VisionZip* comparison).
+All at the same budget (`k = floor(196 r)` tokens per frame, 19 at r = 10%, 9 at r = 5%):
 
-`scoring/reference.json` holds the reference method's held-out results (the target to beat) and the baselines'; the paper's own video-QA numbers are kept there under `_paper_reported` for context only.
+- `uniform` - k evenly spaced tokens of every frame.
+- `attention_only` - the k tokens of every frame with the highest head attention.
+- `visionzip_star` - VisionZip applied after pooling, per frame: dominant tokens by head attention and contextual merged tokens in a 54:10 ratio (the paper's VisionZip*).
+- `grid_pool` - every frame average-pooled into g x g cells, g = floor(sqrt(k)) (a hand-written rule).
+- `dtm_only` - the reference method's ablation with all tokens from its merging component.
+
+`scoring/reference.json` holds the reference method's held-out results (the target to beat) and the baselines'; the paper's own numbers are kept under `_paper_reported`.
