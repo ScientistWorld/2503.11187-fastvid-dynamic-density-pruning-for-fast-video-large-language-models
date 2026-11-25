@@ -1,5 +1,8 @@
 # Train/Test Evaluation Design Notes
 
+> **Iteration 12 (final hardening) rebuilt the gym on real video QA**: the frozen LLaVA-OneVision-7B answers held-out VideoMME, MVBench and MLVU questions from the compressed video tokens (see `HARDENING.md`, `briefing/`, `scoring/`). Everything below describes earlier iterations.
+
+
 ## Checks
 - Read `eval/train/evaluate.py`, `eval/test/evaluate.py`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `scoring/reference.json`.
 - Confirmed `evaluate_test.sh` calls `eval/test/evaluate.py` and writes `scoring/scores_test.json`.

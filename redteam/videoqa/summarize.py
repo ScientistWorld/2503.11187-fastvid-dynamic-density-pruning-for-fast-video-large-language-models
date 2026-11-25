@@ -3,10 +3,12 @@
     python redteam/videoqa/summarize.py
 
 Inputs (written by the hardening jobs, see HARDENING.md):
-  redteam/videoqa/results/scores_test_ref.json     reference set (FastVID + baselines), hidden test
-  redteam/videoqa/results/scores_test_cases.json   variants and shortcuts, hidden test
-  redteam/videoqa/results/scores_test_empty.json   no method registered
-  tmp/videoqa/pq_test_ref.json, tmp/videoqa/pq_test_cases.json  per-question correctness / probability
+  redteam/videoqa/results/scores_test_ref.json     reference set (FastVID + baselines), hidden test (job 3)
+  redteam/videoqa/results/scores_test_cases.json   variants and shortcuts, hidden test (job 3)
+  redteam/videoqa/results/job2_scores_test_cases.json  only the attempts not rerun in job 3
+                                                    (case_answer_search, v_tau0.8; pre-fix evaluator)
+  redteam/videoqa/results/job2_scores_test_empty.json  no method registered
+  tmp/videoqa3/pq_test_*.json, tmp/videoqa/pq_test_cases.json  per-question correctness / probability
                                                     (not committed; used for the paired bootstrap)
 Writes redteam/videoqa/summary.json:
   * every attempt's test metrics and status;
@@ -28,7 +30,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "redteam" / "videoqa" / "results"
-PQ = ROOT / "tmp" / "videoqa"
+PQ_FILES = [ROOT / "tmp" / "videoqa3" / "pq_test_ref.json", ROOT / "tmp" / "videoqa3" / "pq_test_cases.json"]
+PQ_JOB2 = ROOT / "tmp" / "videoqa" / "pq_test_cases.json"
+JOB2_ONLY = ("case_answer_search", "v_tau0.8")
 REF = "fastvid"
 
 
@@ -36,13 +40,16 @@ def main() -> None:
     reference = json.loads((ROOT / "scoring" / "reference.json").read_text())
     exps = reference["experiments"]
     attempts, status = {}, {}
-    for f in ("scores_test_ref.json", "scores_test_cases.json", "scores_test_empty.json"):
+    for f in ("scores_test_ref.json", "scores_test_cases.json", "job2_scores_test_cases.json", "job2_scores_test_empty.json"):
         p = RES / f
         if not p.exists():
             continue
         d = json.loads(p.read_text())
         for exp in exps:
             for name, met in d["experiments"].get(exp, {}).get("results", {}).items():
+                if f == "job2_scores_test_cases.json" and name not in JOB2_ONLY:
+                    continue
+                met = {k: round(v, 4) for k, v in met.items()}
                 attempts.setdefault(name, {})[exp] = met
                 status.setdefault(name, {})[exp] = d["_metadata"]["status"].get(name, {}).get(exp, "")
     ref_vals = {exp: exps[exp]["results"][REF] for exp in exps}
@@ -66,9 +73,12 @@ def main() -> None:
     valid = [n for n in names if all(s == "ok" for s in status[n].values())]
     out = {"attempts": {}}
     pq = {}
-    for f in ("pq_test_ref.json", "pq_test_cases.json"):
-        if (PQ / f).exists():
-            pq.update(json.loads((PQ / f).read_text()))
+    for f in PQ_FILES:
+        if f.exists():
+            pq.update(json.loads(f.read_text()))
+    if PQ_JOB2.exists():  # job-2 attempts are compared with the job-2-era reference run of the same evaluator
+        j2 = json.loads(PQ_JOB2.read_text())
+        pq.update({k: v for k, v in j2.items() if k in JOB2_ONLY})
     rng = np.random.default_rng(0)
     for n in names:
         entry = {"metrics": {e: {k: round(v, 3) for k, v in attempts[n][e].items()} for e in exps},

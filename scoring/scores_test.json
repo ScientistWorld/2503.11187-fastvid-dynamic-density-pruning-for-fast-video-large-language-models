@@ -125,9 +125,9 @@
             "mlvu": 831
           },
           "group_accuracy": {
-            "mlvu/anomaly_reco": 70.0,
+            "mlvu/anomaly_reco": 71.25,
             "mlvu/count": 32.93,
-            "mlvu/ego": 63.41,
+            "mlvu/ego": 64.23,
             "mlvu/needle": 65.47,
             "mlvu/order": 47.12,
             "mlvu/plotQA": 55.05,
@@ -147,13 +147,13 @@
             "mvbench/moving_direction": 28.75,
             "mvbench/object_existence": 60.53,
             "mvbench/object_interaction": 77.63,
-            "mvbench/object_shuffle": 33.75,
+            "mvbench/object_shuffle": 32.5,
             "mvbench/scene_transition": 92.5,
             "mvbench/state_change": 48.75,
             "mvbench/unexpected_action": 78.75,
-            "videomme/long": 49.31,
-            "videomme/medium": 51.39,
-            "videomme/short": 66.44
+            "videomme/long": 48.84,
+            "videomme/medium": 51.62,
+            "videomme/short": 66.2
           }
         },
         "videoqa_r5": {
@@ -204,7 +204,7 @@
           },
           "group_accuracy": {
             "mlvu/anomaly_reco": 75.0,
-            "mlvu/count": 32.93,
+            "mlvu/count": 34.15,
             "mlvu/ego": 63.41,
             "mlvu/needle": 67.63,
             "mlvu/order": 42.31,
@@ -223,15 +223,15 @@
             "mvbench/moving_attribute": 71.25,
             "mvbench/moving_count": 39.47,
             "mvbench/moving_direction": 25.0,
-            "mvbench/object_existence": 56.58,
+            "mvbench/object_existence": 55.26,
             "mvbench/object_interaction": 77.63,
             "mvbench/object_shuffle": 32.5,
             "mvbench/scene_transition": 96.25,
             "mvbench/state_change": 48.75,
             "mvbench/unexpected_action": 82.5,
-            "videomme/long": 50.69,
-            "videomme/medium": 54.86,
-            "videomme/short": 67.59
+            "videomme/long": 50.46,
+            "videomme/medium": 54.63,
+            "videomme/short": 67.13
           }
         },
         "videoqa_r5": {
@@ -242,7 +242,7 @@
           },
           "group_accuracy": {
             "mlvu/anomaly_reco": 61.25,
-            "mlvu/count": 32.93,
+            "mlvu/count": 31.71,
             "mlvu/ego": 66.67,
             "mlvu/needle": 61.15,
             "mlvu/order": 37.5,
@@ -263,13 +263,13 @@
             "mvbench/moving_direction": 23.75,
             "mvbench/object_existence": 57.89,
             "mvbench/object_interaction": 77.63,
-            "mvbench/object_shuffle": 28.75,
+            "mvbench/object_shuffle": 30.0,
             "mvbench/scene_transition": 93.75,
             "mvbench/state_change": 48.75,
             "mvbench/unexpected_action": 77.5,
             "videomme/long": 47.45,
             "videomme/medium": 51.85,
-            "videomme/short": 64.12
+            "videomme/short": 64.35
           }
         }
       },
@@ -282,34 +282,34 @@
           },
           "group_accuracy": {
             "mlvu/anomaly_reco": 60.0,
-            "mlvu/count": 34.15,
+            "mlvu/count": 31.71,
             "mlvu/ego": 63.41,
             "mlvu/needle": 63.31,
-            "mlvu/order": 48.08,
+            "mlvu/order": 49.04,
             "mlvu/plotQA": 55.56,
             "mlvu/topic_reasoning": 91.43,
             "mvbench/action_antonym": 77.5,
             "mvbench/action_count": 37.5,
-            "mvbench/action_localization": 43.75,
+            "mvbench/action_localization": 45.0,
             "mvbench/action_prediction": 46.05,
             "mvbench/action_sequence": 44.0,
             "mvbench/character_order": 42.5,
             "mvbench/counterfactual_inference": 40.51,
-            "mvbench/egocentric_navigation": 33.75,
+            "mvbench/egocentric_navigation": 35.0,
             "mvbench/episodic_reasoning": 49.35,
             "mvbench/fine_grained_action": 45.0,
             "mvbench/moving_attribute": 60.0,
             "mvbench/moving_count": 43.42,
-            "mvbench/moving_direction": 22.5,
+            "mvbench/moving_direction": 23.75,
             "mvbench/object_existence": 55.26,
-            "mvbench/object_interaction": 69.74,
-            "mvbench/object_shuffle": 23.75,
+            "mvbench/object_interaction": 71.05,
+            "mvbench/object_shuffle": 22.5,
             "mvbench/scene_transition": 93.75,
             "mvbench/state_change": 35.0,
             "mvbench/unexpected_action": 82.5,
-            "videomme/long": 46.53,
+            "videomme/long": 46.76,
             "videomme/medium": 50.0,
-            "videomme/short": 62.04
+            "videomme/short": 61.81
           }
         },
         "videoqa_r5": {
@@ -323,13 +323,13 @@
             "mlvu/count": 37.8,
             "mlvu/ego": 56.91,
             "mlvu/needle": 61.87,
-            "mlvu/order": 45.19,
+            "mlvu/order": 44.23,
             "mlvu/plotQA": 51.52,
             "mlvu/topic_reasoning": 89.52,
             "mvbench/action_antonym": 80.0,
             "mvbench/action_count": 35.0,
             "mvbench/action_localization": 35.0,
-            "mvbench/action_prediction": 43.42,
+            "mvbench/action_prediction": 42.11,
             "mvbench/action_sequence": 44.0,
             "mvbench/character_order": 40.0,
             "mvbench/counterfactual_inference": 34.18,
@@ -346,7 +346,7 @@
             "mvbench/state_change": 36.25,
             "mvbench/unexpected_action": 73.75,
             "videomme/long": 48.61,
-            "videomme/medium": 45.37,
+            "videomme/medium": 45.6,
             "videomme/short": 57.87
           }
         }
@@ -442,7 +442,7 @@
             "mlvu/ego": 61.79,
             "mlvu/needle": 68.35,
             "mlvu/order": 45.19,
-            "mlvu/plotQA": 56.06,
+            "mlvu/plotQA": 55.56,
             "mlvu/topic_reasoning": 89.52,
             "mvbench/action_antonym": 80.0,
             "mvbench/action_count": 37.5,
@@ -464,7 +464,7 @@
             "mvbench/state_change": 47.5,
             "mvbench/unexpected_action": 82.5,
             "videomme/long": 50.0,
-            "videomme/medium": 52.55,
+            "videomme/medium": 52.78,
             "videomme/short": 66.44
           }
         },
@@ -480,7 +480,7 @@
             "mlvu/ego": 65.04,
             "mlvu/needle": 60.43,
             "mlvu/order": 39.42,
-            "mlvu/plotQA": 52.53,
+            "mlvu/plotQA": 52.02,
             "mlvu/topic_reasoning": 81.9,
             "mvbench/action_antonym": 82.5,
             "mvbench/action_count": 37.5,
@@ -494,21 +494,21 @@
             "mvbench/fine_grained_action": 40.0,
             "mvbench/moving_attribute": 57.5,
             "mvbench/moving_count": 40.79,
-            "mvbench/moving_direction": 18.75,
+            "mvbench/moving_direction": 17.5,
             "mvbench/object_existence": 56.58,
             "mvbench/object_interaction": 72.37,
-            "mvbench/object_shuffle": 35.0,
+            "mvbench/object_shuffle": 33.75,
             "mvbench/scene_transition": 91.25,
-            "mvbench/state_change": 42.5,
+            "mvbench/state_change": 41.25,
             "mvbench/unexpected_action": 78.75,
-            "videomme/long": 47.92,
+            "videomme/long": 48.15,
             "videomme/medium": 51.39,
             "videomme/short": 56.94
           }
         }
       }
     },
-    "elapsed_seconds": 7085.3
+    "elapsed_seconds": 5324.2
   },
   "experiments": {
     "videoqa_r10": {
@@ -523,29 +523,29 @@
           "avg_retained_tokens": 608.0
         },
         "dtm_only": {
-          "avg_accuracy": 57.667257370557046,
-          "videomme_accuracy": 55.70987654320988,
-          "mvbench_accuracy": 56.52173913043478,
-          "mlvu_accuracy": 60.770156438026476,
-          "correct_option_probability": 51.86275107992666,
+          "avg_accuracy": 57.67374512626435,
+          "videomme_accuracy": 55.55555555555556,
+          "mvbench_accuracy": 56.45484949832776,
+          "mlvu_accuracy": 61.01083032490975,
+          "correct_option_probability": 51.86087151192447,
           "retained_token_ratio": 9.67152795068385,
           "avg_retained_tokens": 606.598233066891
         },
         "fastvid": {
-          "avg_accuracy": 58.53654322279516,
-          "videomme_accuracy": 57.71604938271605,
-          "mvbench_accuracy": 56.52173913043478,
-          "mlvu_accuracy": 61.371841155234655,
-          "correct_option_probability": 52.281734316158,
+          "avg_accuracy": 58.451478334803824,
+          "videomme_accuracy": 57.407407407407405,
+          "mvbench_accuracy": 56.45484949832776,
+          "mlvu_accuracy": 61.4921780986763,
+          "correct_option_probability": 52.27615160127275,
           "retained_token_ratio": 9.671045006138762,
           "avg_retained_tokens": 606.5679427850231
         },
         "grid_pool": {
-          "avg_accuracy": 54.18287413105512,
+          "avg_accuracy": 54.209651448681605,
           "videomme_accuracy": 52.85493827160494,
-          "mvbench_accuracy": 49.76588628762541,
-          "mlvu_accuracy": 59.92779783393502,
-          "correct_option_probability": 47.493217612482,
+          "mvbench_accuracy": 49.96655518394649,
+          "mlvu_accuracy": 59.80746089049338,
+          "correct_option_probability": 47.494322488094156,
           "retained_token_ratio": 8.16326530612245,
           "avg_retained_tokens": 512.0
         },
@@ -559,11 +559,11 @@
           "avg_retained_tokens": 608.0
         },
         "visionzip_star": {
-          "avg_accuracy": 57.55638629733923,
-          "videomme_accuracy": 56.32716049382716,
+          "avg_accuracy": 57.54199414746773,
+          "videomme_accuracy": 56.40432098765432,
           "mvbench_accuracy": 55.451505016722415,
-          "mlvu_accuracy": 60.89049338146811,
-          "correct_option_probability": 51.15636663816903,
+          "mlvu_accuracy": 60.770156438026476,
+          "correct_option_probability": 51.16352398829301,
           "retained_token_ratio": 9.693877551020408,
           "avg_retained_tokens": 608.0
         }
@@ -585,25 +585,25 @@
           "videomme_accuracy": 54.4753086419753,
           "mvbench_accuracy": 54.64882943143813,
           "mlvu_accuracy": 58.96510228640193,
-          "correct_option_probability": 49.62278121186572,
+          "correct_option_probability": 49.620186408726454,
           "retained_token_ratio": 4.575698337812197,
           "avg_retained_tokens": 286.987799747581
         },
         "fastvid": {
-          "avg_accuracy": 55.41899319829698,
-          "videomme_accuracy": 54.4753086419753,
-          "mvbench_accuracy": 53.77926421404682,
-          "mlvu_accuracy": 58.00240673886883,
-          "correct_option_probability": 49.071917630424394,
+          "avg_accuracy": 55.42689759246117,
+          "videomme_accuracy": 54.552469135802475,
+          "mvbench_accuracy": 53.84615384615385,
+          "mlvu_accuracy": 57.88206979542719,
+          "correct_option_probability": 49.06831871198466,
           "retained_token_ratio": 4.574933675615808,
           "avg_retained_tokens": 286.93984013462347
         },
         "grid_pool": {
-          "avg_accuracy": 51.774139397571965,
-          "videomme_accuracy": 50.617283950617285,
-          "mvbench_accuracy": 47.424749163879596,
-          "mlvu_accuracy": 57.28038507821901,
-          "correct_option_probability": 44.414975102814,
+          "avg_accuracy": 51.7374507036648,
+          "videomme_accuracy": 50.69444444444444,
+          "mvbench_accuracy": 47.357859531772576,
+          "mlvu_accuracy": 57.16004813477738,
+          "correct_option_probability": 44.41844814848574,
           "retained_token_ratio": 4.591836734693878,
           "avg_retained_tokens": 288.0
         },
@@ -617,11 +617,11 @@
           "avg_retained_tokens": 288.0
         },
         "visionzip_star": {
-          "avg_accuracy": 53.435792459689814,
-          "videomme_accuracy": 52.083333333333336,
-          "mvbench_accuracy": 51.90635451505017,
-          "mlvu_accuracy": 56.317689530685925,
-          "correct_option_probability": 47.447513787422764,
+          "avg_accuracy": 53.354510677711296,
+          "videomme_accuracy": 52.160493827160494,
+          "mvbench_accuracy": 51.705685618729106,
+          "mlvu_accuracy": 56.19735258724429,
+          "correct_option_probability": 47.4434741613533,
           "retained_token_ratio": 4.591836734693878,
           "avg_retained_tokens": 288.0
         }

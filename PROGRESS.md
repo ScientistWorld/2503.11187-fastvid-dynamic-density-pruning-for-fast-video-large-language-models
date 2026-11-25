@@ -1,5 +1,8 @@
 # Progress
 
+> **Iteration 12 (final hardening) rebuilt the gym on real video QA**: the frozen LLaVA-OneVision-7B answers held-out VideoMME, MVBench and MLVU questions from the compressed video tokens (see `HARDENING.md`, `briefing/`, `scoring/`). Everything below describes earlier iterations.
+
+
 > Iteration 11 (hardening) replaced the controlled synthetic benchmark described below with a real-token benchmark (SigLIP-B/16 tokens of composed COCO multi-shot videos, hidden object-mask labels, encrypted held-out split). See `HARDENING.md`, `briefing/` and `scoring/` for the current gym; the sections below describe earlier iterations.
 
 ## What Works

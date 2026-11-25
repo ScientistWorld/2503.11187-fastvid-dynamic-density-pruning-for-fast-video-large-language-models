@@ -1,5 +1,8 @@
 # Verification Report
 
+> **Iteration 12 (final hardening) rebuilt the gym on real video QA**: the frozen LLaVA-OneVision-7B answers held-out VideoMME, MVBench and MLVU questions from the compressed video tokens (see `HARDENING.md`, `briefing/`, `scoring/`). Everything below describes earlier iterations.
+
+
 ## Initial Assessment
 
 The workspace already reflected the previous `core_claim_plus` milestone. The active gym scores cover a controlled video-token pruning benchmark, with archival paper-reported full video-QA numbers kept separately for context. The evaluator reads output artifacts rather than solution code, `eval/` does not import from `method/`, and the train/test split artifacts are present with matching method keys.
