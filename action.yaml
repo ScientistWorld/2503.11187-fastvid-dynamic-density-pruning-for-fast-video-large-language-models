@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 3 (final code, resubmitted without the slow deterministic mode): reference set on hidden test (final scores_test.json) and train; better/weaker variants, reference rerun and shortcuts through the hidden test; variants on train; validate.py."
+notes: "Gym rebuilt on the paper's measurement: frozen LLaVA-OneVision-7B answers held-out VideoMME/MVBench/MLVU questions from pruned tokens (608/288 budget). FastVID 58.45 = 97.9% of unpruned (paper 98.0%); train-selected better variant +0.73 (z 2.6), weaker -1.05 (z -2.2) at r10; all shortcuts fail or tie; deterministic evaluators; see HARDENING.md."
