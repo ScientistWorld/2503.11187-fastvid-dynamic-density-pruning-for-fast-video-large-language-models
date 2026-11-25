@@ -38,5 +38,10 @@
 - Final pass: budget fixed at the paper's 608 / 1216 tokens (9.7%), hidden labels encrypted at rest, held-out split enlarged to 96 + 96 videos in encrypted shards, reference results filled in `scoring/reference.json`, docs rewritten.
 - Final job `29835bc9-fe1`: reference 69.52 / 70.20 vs baselines 62.2-67.4; train-selected better variant +1.08 (z 7.9), weaker variants -0.75 (z -2.8); every tested shortcut fails or falls below the reference. Details in `HARDENING.md`.
 
+### [2026-11-25] - core_claim_plus (final hardening, iteration 12)
+- Gym rebuilt on the paper's own measurement: the frozen LLaVA-OneVision-7B answers held-out VideoMME / MVBench / MLVU questions (3622, encrypted, decrypted only in the evaluator) from the compressed video tokens; official FastVID pipeline inputs (projected, pooled tokens; SigLIP-head attention and frame features); budgets 608 (r = 10%) and 288 (r = 5%).
+- Reproduction: unpruned 59.71 (paper 60.23 on the same three benchmarks), FastVID 58.45 = 97.9% of unpruned at 9.7% of the tokens (paper 98.0%); FastVID above VisionZip*, attention-only, uniform and grid pooling beyond noise.
+- Train-selected better variant +0.73 (z 2.6) weighted accuracy, weaker fixed segmentation -1.05 (z -2.2) at r = 10%; every shortcut fails or ties; evaluators bit-deterministic. Details in `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

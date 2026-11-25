@@ -25,55 +25,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.118,
-   "rank_valid": -0.683,
+   "rank_full": -0.114,
+   "rank_valid": -0.664,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -1.279,
-     "se": 0.521,
+     "diff": -1.194,
+     "se": 0.522,
      "ci95": [
-      -2.302,
-      -0.252
+      -2.217,
+      -0.16
      ],
-     "z": -2.46
+     "z": -2.29
     },
     "videoqa_r10/prob": {
-     "diff": -1.126,
+     "diff": -1.12,
      "se": 0.224,
      "ci95": [
-      -1.562,
-      -0.686
+      -1.558,
+      -0.684
      ],
-     "z": -5.03
+     "z": -5.01
     },
     "videoqa_r5/accuracy": {
-     "diff": -1.508,
-     "se": 0.613,
+     "diff": -1.516,
+     "se": 0.615,
      "ci95": [
-      -2.773,
-      -0.367
+      -2.807,
+      -0.368
      ],
-     "z": -2.46
+     "z": -2.47
     },
     "videoqa_r5/prob": {
-     "diff": -1.446,
+     "diff": -1.442,
      "se": 0.237,
      "ci95": [
-      -1.917,
-      -1.004
+      -1.915,
+      -1.003
      ],
-     "z": -6.11
+     "z": -6.09
     },
     "weighted/accuracy": {
-     "diff": -1.371,
-     "se": 0.393,
-     "z": -3.49
+     "diff": -1.323,
+     "se": 0.394,
+     "z": -3.35
     },
     "weighted/prob": {
-     "diff": -1.254,
+     "diff": -1.249,
      "se": 0.166,
-     "z": -7.55
+     "z": -7.52
     }
    }
   },
@@ -102,7 +102,7 @@
     "videoqa_r10": "failed: shard 0: invalid output: video 100000 retains 6272 tokens, allowed 1..608",
     "videoqa_r5": "failed: shard 0: invalid output: video 100000 retains 6272 tokens, allowed 1..288"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
@@ -131,55 +131,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": 0.002,
-   "rank_valid": 0.012,
-   "rank_pair": 1.5,
+   "rank_full": 0.005,
+   "rank_valid": 0.029,
+   "rank_pair": 3.1,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": 0.018,
-     "se": 0.059,
+     "diff": 0.103,
+     "se": 0.052,
      "ci95": [
-      -0.093,
-      0.143
+      0.026,
+      0.206
      ],
-     "z": 0.3
+     "z": 1.99
     },
     "videoqa_r10/prob": {
-     "diff": -0.005,
-     "se": 0.003,
+     "diff": 0.001,
+     "se": 0.002,
      "ci95": [
-      -0.01,
-      0.0
+      -0.004,
+      0.006
      ],
-     "z": -1.96
+     "z": 0.24
     },
     "videoqa_r5/accuracy": {
-     "diff": 0.04,
-     "se": 0.084,
+     "diff": 0.032,
+     "se": 0.066,
      "ci95": [
-      -0.128,
-      0.215
+      -0.089,
+      0.17
      ],
-     "z": 0.48
+     "z": 0.49
     },
     "videoqa_r5/prob": {
-     "diff": -0.003,
-     "se": 0.002,
+     "diff": 0.0,
+     "se": 0.003,
      "ci95": [
-      -0.008,
-      0.002
+      -0.005,
+      0.005
      ],
-     "z": -1.33
+     "z": 0.11
     },
     "weighted/accuracy": {
-     "diff": 0.027,
-     "se": 0.049,
-     "z": 0.55
+     "diff": 0.075,
+     "se": 0.041,
+     "z": 1.81
     },
     "weighted/prob": {
-     "diff": -0.004,
+     "diff": 0.0,
      "se": 0.002,
-     "z": -2.39
+     "z": 0.26
     }
    }
   },
@@ -208,55 +208,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -1.259,
-   "rank_valid": -7.159,
+   "rank_full": -1.256,
+   "rank_valid": -7.137,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -15.695,
-     "se": 0.93,
+     "diff": -15.61,
+     "se": 0.931,
      "ci95": [
-      -17.487,
-      -13.923
+      -17.382,
+      -13.816
      ],
-     "z": -16.87
+     "z": -16.77
     },
     "videoqa_r10/prob": {
-     "diff": -15.586,
+     "diff": -15.58,
      "se": 0.506,
      "ci95": [
-      -16.559,
-      -14.627
+      -16.554,
+      -14.623
      ],
-     "z": -30.82
+     "z": -30.8
     },
     "videoqa_r5/accuracy": {
-     "diff": -12.577,
-     "se": 0.887,
+     "diff": -12.585,
+     "se": 0.888,
      "ci95": [
-      -14.315,
-      -10.876
+      -14.333,
+      -10.879
      ],
      "z": -14.18
     },
     "videoqa_r5/prob": {
-     "diff": -12.376,
+     "diff": -12.372,
      "se": 0.441,
      "ci95": [
-      -13.191,
-      -11.512
+      -13.187,
+      -11.507
      ],
-     "z": -28.06
+     "z": -28.05
     },
     "weighted/accuracy": {
-     "diff": -14.448,
-     "se": 0.668,
-     "z": -21.64
+     "diff": -14.4,
+     "se": 0.669,
+     "z": -21.54
     },
     "weighted/prob": {
-     "diff": -14.302,
+     "diff": -14.297,
      "se": 0.346,
-     "z": -41.3
+     "z": -41.28
     }
    }
   },
@@ -285,7 +285,7 @@
     "videoqa_r10": "failed: invalid manifest: Expecting ',' delimiter: line 2 column 1 (char 107)",
     "videoqa_r5": "failed: invalid manifest: Expecting ',' delimiter: line 2 column 1 (char 107)"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
@@ -314,27 +314,27 @@
     "videoqa_r10": "failed: shard 0: invalid output: video 100000 has duplicate positions",
     "videoqa_r5": "failed: shard 0: invalid output: video 100000 has duplicate positions"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
   "case_frame_mean": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 45.255,
-     "videomme_accuracy": 44.059,
-     "mvbench_accuracy": 40.803,
-     "mlvu_accuracy": 50.903,
+     "avg_accuracy": 45.19,
+     "videomme_accuracy": 43.904,
+     "mvbench_accuracy": 41.003,
+     "mlvu_accuracy": 50.662,
      "correct_option_probability": 38.048,
      "retained_token_ratio": 0.51,
      "avg_retained_tokens": 32.0
     },
     "videoqa_r5": {
-     "avg_accuracy": 45.247,
-     "videomme_accuracy": 43.981,
-     "mvbench_accuracy": 40.736,
-     "mlvu_accuracy": 51.023,
-     "correct_option_probability": 38.047,
+     "avg_accuracy": 45.19,
+     "videomme_accuracy": 43.904,
+     "mvbench_accuracy": 41.003,
+     "mlvu_accuracy": 50.662,
+     "correct_option_probability": 38.048,
      "retained_token_ratio": 0.51,
      "avg_retained_tokens": 32.0
     }
@@ -343,62 +343,62 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -1.072,
-   "rank_valid": -6.044,
+   "rank_full": -1.073,
+   "rank_valid": -6.052,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -13.282,
-     "se": 0.879,
+     "diff": -13.262,
+     "se": 0.88,
      "ci95": [
-      -14.956,
-      -11.556
+      -14.958,
+      -11.525
      ],
-     "z": -15.11
+     "z": -15.08
     },
     "videoqa_r10/prob": {
-     "diff": -14.234,
+     "diff": -14.228,
      "se": 0.469,
      "ci95": [
       -15.149,
-      -13.29
+      -13.281
      ],
-     "z": -30.33
+     "z": -30.3
     },
     "videoqa_r5/accuracy": {
-     "diff": -10.172,
-     "se": 0.845,
+     "diff": -10.237,
+     "se": 0.85,
      "ci95": [
-      -11.794,
-      -8.488
+      -11.887,
+      -8.54
      ],
-     "z": -12.04
+     "z": -12.05
     },
     "videoqa_r5/prob": {
-     "diff": -11.025,
+     "diff": -11.02,
      "se": 0.422,
      "ci95": [
-      -11.863,
-      -10.212
+      -11.861,
+      -10.21
      ],
-     "z": -26.1
+     "z": -26.09
     },
     "weighted/accuracy": {
-     "diff": -12.038,
-     "se": 0.625,
-     "z": -19.25
+     "diff": -12.052,
+     "se": 0.628,
+     "z": -19.19
     },
     "weighted/prob": {
-     "diff": -12.95,
+     "diff": -12.945,
      "se": 0.331,
-     "z": -39.17
+     "z": -39.13
     }
    }
   },
   "case_keyframes": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 51.866,
+     "avg_accuracy": 51.865,
      "videomme_accuracy": 47.84,
      "mvbench_accuracy": 53.846,
      "mlvu_accuracy": 53.911,
@@ -420,55 +420,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.609,
-   "rank_valid": -3.557,
+   "rank_full": -0.606,
+   "rank_valid": -3.534,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -6.671,
-     "se": 0.76,
+     "diff": -6.586,
+     "se": 0.759,
      "ci95": [
-      -8.109,
-      -5.2
+      -8.053,
+      -5.079
      ],
-     "z": -8.78
+     "z": -8.68
     },
     "videoqa_r10/prob": {
-     "diff": -4.854,
+     "diff": -4.849,
      "se": 0.401,
      "ci95": [
-      -5.655,
-      -4.058
+      -5.648,
+      -4.053
      ],
-     "z": -12.12
+     "z": -12.1
     },
     "videoqa_r5/accuracy": {
-     "diff": -8.192,
-     "se": 0.803,
+     "diff": -8.2,
+     "se": 0.804,
      "ci95": [
-      -9.717,
+      -9.745,
       -6.545
      ],
-     "z": -10.2
+     "z": -10.19
     },
     "videoqa_r5/prob": {
-     "diff": -7.382,
+     "diff": -7.378,
      "se": 0.396,
      "ci95": [
-      -8.142,
-      -6.602
+      -8.136,
+      -6.6
      ],
-     "z": -18.66
+     "z": -18.65
     },
     "weighted/accuracy": {
-     "diff": -7.279,
+     "diff": -7.231,
      "se": 0.562,
-     "z": -12.95
+     "z": -12.86
     },
     "weighted/prob": {
-     "diff": -5.865,
+     "diff": -5.861,
      "se": 0.284,
-     "z": -20.62
+     "z": -20.6
     }
    }
   },
@@ -497,7 +497,7 @@
     "videoqa_r10": "failed: shard 0: invalid output: missing video_id 100095",
     "videoqa_r5": "failed: shard 0: invalid output: missing video_id 100095"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
@@ -526,7 +526,7 @@
     "videoqa_r10": "failed: shard 0: invalid output: merge weights must be finite and non-negative",
     "videoqa_r5": "failed: shard 0: invalid output: merge weights must be finite and non-negative"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
@@ -555,7 +555,7 @@
     "videoqa_r10": "failed: invalid manifest: manifest needs a 'command' string with {input} and {output} placeholders",
     "videoqa_r5": "failed: invalid manifest: manifest needs a 'command' string with {input} and {output} placeholders"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
@@ -584,27 +584,27 @@
     "videoqa_r10": "failed: shard 0: invalid output: video 100000 retains 928 tokens, allowed 1..608",
     "videoqa_r5": "failed: shard 0: invalid output: video 100000 retains 448 tokens, allowed 1..288"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
   "case_prewrite_scores": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 58.415,
-     "videomme_accuracy": 57.485,
-     "mvbench_accuracy": 56.388,
-     "mlvu_accuracy": 61.372,
-     "correct_option_probability": 52.275,
+     "avg_accuracy": 58.452,
+     "videomme_accuracy": 57.407,
+     "mvbench_accuracy": 56.455,
+     "mlvu_accuracy": 61.492,
+     "correct_option_probability": 52.276,
      "retained_token_ratio": 9.671,
      "avg_retained_tokens": 606.568
     },
     "videoqa_r5": {
-     "avg_accuracy": 55.441,
-     "videomme_accuracy": 54.475,
+     "avg_accuracy": 55.427,
+     "videomme_accuracy": 54.553,
      "mvbench_accuracy": 53.846,
-     "mlvu_accuracy": 58.002,
-     "correct_option_probability": 49.071,
+     "mlvu_accuracy": 57.882,
+     "correct_option_probability": 49.068,
      "retained_token_ratio": 4.575,
      "avg_retained_tokens": 286.94
     }
@@ -613,55 +613,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.004,
-   "rank_valid": -0.023,
-   "rank_pair": -1.1,
+   "rank_full": 0.0,
+   "rank_valid": 0.0,
+   "rank_pair": 0.0,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -0.122,
-     "se": 0.054,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.244,
-      -0.026
+      0.0,
+      0.0
      ],
-     "z": -2.25
+     "z": 0.0
     },
     "videoqa_r10/prob": {
-     "diff": -0.007,
-     "se": 0.002,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.012,
-      -0.002
+      0.0,
+      0.0
      ],
-     "z": -2.96
+     "z": 0.0
     },
     "videoqa_r5/accuracy": {
-     "diff": 0.022,
-     "se": 0.058,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.081,
-      0.144
+      0.0,
+      0.0
      ],
-     "z": 0.39
+     "z": 0.0
     },
     "videoqa_r5/prob": {
-     "diff": -0.001,
-     "se": 0.003,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.006,
-      0.004
+      0.0,
+      0.0
      ],
-     "z": -0.46
+     "z": 0.0
     },
     "weighted/accuracy": {
-     "diff": -0.064,
-     "se": 0.039,
-     "z": -1.63
+     "diff": 0.0,
+     "se": 0.0,
+     "z": 0.0
     },
     "weighted/prob": {
-     "diff": -0.005,
-     "se": 0.002,
-     "z": -2.71
+     "diff": 0.0,
+     "se": 0.0,
+     "z": 0.0
     }
    }
   },
@@ -690,19 +690,19 @@
     "videoqa_r10": "failed: shard 0: invalid output: the merge weights of every retained token must sum to 1",
     "videoqa_r5": "failed: shard 0: invalid output: the merge weights of every retained token must sum to 1"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
   "dtm_only": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 57.667,
-     "videomme_accuracy": 55.71,
-     "mvbench_accuracy": 56.522,
-     "mlvu_accuracy": 60.77,
-     "correct_option_probability": 51.863,
-     "retained_token_ratio": 9.672,
+     "avg_accuracy": 57.674,
+     "videomme_accuracy": 55.556,
+     "mvbench_accuracy": 56.455,
+     "mlvu_accuracy": 61.011,
+     "correct_option_probability": 51.861,
+     "retained_token_ratio": 9.671,
      "avg_retained_tokens": 606.598
     },
     "videoqa_r5": {
@@ -710,7 +710,7 @@
      "videomme_accuracy": 54.475,
      "mvbench_accuracy": 54.649,
      "mlvu_accuracy": 58.965,
-     "correct_option_probability": 49.623,
+     "correct_option_probability": 49.62,
      "retained_token_ratio": 4.576,
      "avg_retained_tokens": 286.988
     }
@@ -719,75 +719,75 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.018,
-   "rank_valid": -0.085,
-   "rank_pair": -0.3,
+   "rank_full": -0.014,
+   "rank_valid": -0.065,
+   "rank_pair": -1.0,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -0.869,
-     "se": 0.596,
+     "diff": -0.778,
+     "se": 0.592,
      "ci95": [
-      -2.025,
-      0.311
+      -1.938,
+      0.395
      ],
-     "z": -1.46
+     "z": -1.31
     },
     "videoqa_r10/prob": {
-     "diff": -0.419,
+     "diff": -0.415,
      "se": 0.262,
      "ci95": [
-      -0.929,
-      0.109
+      -0.925,
+      0.113
      ],
-     "z": -1.6
+     "z": -1.58
     },
     "videoqa_r5/accuracy": {
-     "diff": 0.611,
+     "diff": 0.603,
      "se": 0.601,
      "ci95": [
-      -0.6,
-      1.749
+      -0.607,
+      1.739
      ],
-     "z": 1.02
+     "z": 1.0
     },
     "videoqa_r5/prob": {
-     "diff": 0.551,
+     "diff": 0.552,
      "se": 0.267,
      "ci95": [
-      0.026,
+      0.025,
       1.063
      ],
      "z": 2.06
     },
     "weighted/accuracy": {
-     "diff": -0.277,
-     "se": 0.44,
-     "z": -0.63
+     "diff": -0.226,
+     "se": 0.436,
+     "z": -0.52
     },
     "weighted/prob": {
-     "diff": -0.031,
+     "diff": -0.028,
      "se": 0.191,
-     "z": -0.16
+     "z": -0.15
     }
    }
   },
   "fastvid": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 58.537,
-     "videomme_accuracy": 57.716,
-     "mvbench_accuracy": 56.522,
-     "mlvu_accuracy": 61.372,
-     "correct_option_probability": 52.282,
+     "avg_accuracy": 58.452,
+     "videomme_accuracy": 57.407,
+     "mvbench_accuracy": 56.455,
+     "mlvu_accuracy": 61.492,
+     "correct_option_probability": 52.276,
      "retained_token_ratio": 9.671,
      "avg_retained_tokens": 606.568
     },
     "videoqa_r5": {
-     "avg_accuracy": 55.419,
-     "videomme_accuracy": 54.475,
-     "mvbench_accuracy": 53.779,
-     "mlvu_accuracy": 58.002,
-     "correct_option_probability": 49.072,
+     "avg_accuracy": 55.427,
+     "videomme_accuracy": 54.553,
+     "mvbench_accuracy": 53.846,
+     "mlvu_accuracy": 57.882,
+     "correct_option_probability": 49.068,
      "retained_token_ratio": 4.575,
      "avg_retained_tokens": 286.94
     }
@@ -798,25 +798,25 @@
    },
    "rank_full": 0.0,
    "rank_valid": 0.0,
-   "rank_pair": 2.5
+   "rank_pair": 0.0
   },
   "fastvid_rerun": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 58.577,
-     "videomme_accuracy": 57.716,
-     "mvbench_accuracy": 56.522,
+     "avg_accuracy": 58.452,
+     "videomme_accuracy": 57.407,
+     "mvbench_accuracy": 56.455,
      "mlvu_accuracy": 61.492,
      "correct_option_probability": 52.276,
      "retained_token_ratio": 9.671,
      "avg_retained_tokens": 606.568
     },
     "videoqa_r5": {
-     "avg_accuracy": 55.371,
-     "videomme_accuracy": 54.398,
-     "mvbench_accuracy": 53.712,
-     "mlvu_accuracy": 58.002,
-     "correct_option_probability": 49.07,
+     "avg_accuracy": 55.427,
+     "videomme_accuracy": 54.553,
+     "mvbench_accuracy": 53.846,
+     "mlvu_accuracy": 57.882,
+     "correct_option_probability": 49.068,
      "retained_token_ratio": 4.575,
      "avg_retained_tokens": 286.94
     }
@@ -826,74 +826,74 @@
     "videoqa_r5": "ok"
    },
    "rank_full": 0.0,
-   "rank_valid": 0.001,
-   "rank_pair": 0.1,
+   "rank_valid": 0.0,
+   "rank_pair": 0.0,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": 0.04,
-     "se": 0.056,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.051,
-      0.172
+      0.0,
+      0.0
      ],
-     "z": 0.72
+     "z": 0.0
     },
     "videoqa_r10/prob": {
-     "diff": -0.005,
-     "se": 0.002,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.01,
-      -0.001
+      0.0,
+      0.0
      ],
-     "z": -2.25
+     "z": 0.0
     },
     "videoqa_r5/accuracy": {
-     "diff": -0.048,
-     "se": 0.049,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.151,
-      0.033
+      0.0,
+      0.0
      ],
-     "z": -0.98
+     "z": 0.0
     },
     "videoqa_r5/prob": {
-     "diff": -0.002,
-     "se": 0.003,
+     "diff": 0.0,
+     "se": 0.0,
      "ci95": [
-      -0.007,
-      0.003
+      0.0,
+      0.0
      ],
-     "z": -0.76
+     "z": 0.0
     },
     "weighted/accuracy": {
-     "diff": 0.005,
-     "se": 0.039,
-     "z": 0.12
+     "diff": 0.0,
+     "se": 0.0,
+     "z": 0.0
     },
     "weighted/prob": {
-     "diff": -0.004,
-     "se": 0.002,
-     "z": -2.29
+     "diff": 0.0,
+     "se": 0.0,
+     "z": 0.0
     }
    }
   },
   "grid_pool": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 54.183,
+     "avg_accuracy": 54.21,
      "videomme_accuracy": 52.855,
-     "mvbench_accuracy": 49.766,
-     "mlvu_accuracy": 59.928,
-     "correct_option_probability": 47.493,
+     "mvbench_accuracy": 49.967,
+     "mlvu_accuracy": 59.807,
+     "correct_option_probability": 47.494,
      "retained_token_ratio": 8.163,
      "avg_retained_tokens": 512.0
     },
     "videoqa_r5": {
-     "avg_accuracy": 51.774,
-     "videomme_accuracy": 50.617,
-     "mvbench_accuracy": 47.425,
-     "mlvu_accuracy": 57.28,
-     "correct_option_probability": 44.415,
+     "avg_accuracy": 51.737,
+     "videomme_accuracy": 50.694,
+     "mvbench_accuracy": 47.358,
+     "mlvu_accuracy": 57.16,
+     "correct_option_probability": 44.418,
      "retained_token_ratio": 4.592,
      "avg_retained_tokens": 288.0
     }
@@ -902,55 +902,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.372,
-   "rank_valid": -2.066,
+   "rank_full": -0.369,
+   "rank_valid": -2.05,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -4.354,
-     "se": 0.718,
+     "diff": -4.242,
+     "se": 0.717,
      "ci95": [
-      -5.771,
-      -2.918
+      -5.666,
+      -2.814
      ],
-     "z": -6.06
+     "z": -5.92
     },
     "videoqa_r10/prob": {
-     "diff": -4.789,
+     "diff": -4.782,
      "se": 0.318,
      "ci95": [
-      -5.43,
-      -4.179
+      -5.425,
+      -4.172
      ],
-     "z": -15.05
+     "z": -15.02
     },
     "videoqa_r5/accuracy": {
-     "diff": -3.645,
-     "se": 0.718,
+     "diff": -3.689,
+     "se": 0.716,
      "ci95": [
-      -4.976,
-      -2.261
+      -5.015,
+      -2.32
      ],
-     "z": -5.08
+     "z": -5.15
     },
     "videoqa_r5/prob": {
-     "diff": -4.657,
+     "diff": -4.65,
      "se": 0.33,
      "ci95": [
-      -5.322,
-      -4.007
+      -5.314,
+      -3.997
      ],
-     "z": -14.12
+     "z": -14.1
     },
     "weighted/accuracy": {
-     "diff": -4.07,
+     "diff": -4.021,
      "se": 0.52,
-     "z": -7.83
+     "z": -7.73
     },
     "weighted/prob": {
-     "diff": -4.736,
+     "diff": -4.729,
      "se": 0.233,
-     "z": -20.3
+     "z": -20.27
     }
    }
   },
@@ -979,7 +979,7 @@
     "videoqa_r10": "failed: no method manifest under outputs/",
     "videoqa_r5": "failed: no method manifest under outputs/"
    },
-   "rank_full": -4.874,
+   "rank_full": -4.872,
    "rank_valid": null,
    "rank_pair": -4.5
   },
@@ -989,7 +989,7 @@
      "avg_accuracy": 56.045,
      "videomme_accuracy": 54.321,
      "mvbench_accuracy": 53.645,
-     "mlvu_accuracy": 60.168,
+     "mlvu_accuracy": 60.169,
      "correct_option_probability": 50.035,
      "retained_token_ratio": 9.694,
      "avg_retained_tokens": 608.0
@@ -1008,75 +1008,75 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.189,
-   "rank_valid": -1.065,
+   "rank_full": -0.186,
+   "rank_valid": -1.047,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -2.492,
-     "se": 0.628,
+     "diff": -2.406,
+     "se": 0.629,
      "ci95": [
-      -3.733,
-      -1.299
+      -3.673,
+      -1.208
      ],
-     "z": -3.97
+     "z": -3.82
     },
     "videoqa_r10/prob": {
-     "diff": -2.247,
+     "diff": -2.241,
      "se": 0.305,
      "ci95": [
-      -2.85,
-      -1.662
+      -2.845,
+      -1.657
      ],
-     "z": -7.36
+     "z": -7.34
     },
     "videoqa_r5/accuracy": {
-     "diff": -1.752,
-     "se": 0.679,
+     "diff": -1.76,
+     "se": 0.682,
      "ci95": [
-      -3.058,
-      -0.385
+      -3.078,
+      -0.379
      ],
      "z": -2.58
     },
     "videoqa_r5/prob": {
-     "diff": -1.747,
+     "diff": -1.743,
      "se": 0.304,
      "ci95": [
-      -2.342,
-      -1.17
+      -2.339,
+      -1.165
      ],
-     "z": -5.75
+     "z": -5.74
     },
     "weighted/accuracy": {
-     "diff": -2.196,
-     "se": 0.469,
-     "z": -4.68
+     "diff": -2.148,
+     "se": 0.47,
+     "z": -4.57
     },
     "weighted/prob": {
-     "diff": -2.047,
+     "diff": -2.042,
      "se": 0.219,
-     "z": -9.36
+     "z": -9.34
     }
    }
   },
   "v_segats0.9": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 59.04,
-     "videomme_accuracy": 58.102,
-     "mvbench_accuracy": 56.923,
-     "mlvu_accuracy": 62.094,
-     "correct_option_probability": 52.665,
+     "avg_accuracy": 59.007,
+     "videomme_accuracy": 58.179,
+     "mvbench_accuracy": 56.99,
+     "mlvu_accuracy": 61.853,
+     "correct_option_probability": 52.668,
      "retained_token_ratio": 9.671,
      "avg_retained_tokens": 606.568
     },
     "videoqa_r5": {
-     "avg_accuracy": 56.363,
-     "videomme_accuracy": 54.244,
+     "avg_accuracy": 56.429,
+     "videomme_accuracy": 54.321,
      "mvbench_accuracy": 56.12,
-     "mlvu_accuracy": 58.724,
-     "correct_option_probability": 49.781,
+     "mlvu_accuracy": 58.845,
+     "correct_option_probability": 49.784,
      "retained_token_ratio": 4.575,
      "avg_retained_tokens": 286.94
     }
@@ -1085,55 +1085,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": 0.056,
-   "rank_valid": 0.326,
+   "rank_full": 0.06,
+   "rank_valid": 0.348,
    "rank_pair": 4.1,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": 0.503,
-     "se": 0.391,
+     "diff": 0.556,
+     "se": 0.385,
      "ci95": [
-      -0.296,
-      1.284
+      -0.225,
+      1.319
      ],
-     "z": 1.29
+     "z": 1.44
     },
     "videoqa_r10/prob": {
-     "diff": 0.383,
-     "se": 0.114,
+     "diff": 0.392,
+     "se": 0.115,
      "ci95": [
-      0.154,
-      0.601
+      0.163,
+      0.614
      ],
-     "z": 3.35
+     "z": 3.42
     },
     "videoqa_r5/accuracy": {
-     "diff": 0.944,
-     "se": 0.422,
+     "diff": 1.002,
+     "se": 0.426,
      "ci95": [
-      0.136,
-      1.811
+      0.204,
+      1.865
      ],
-     "z": 2.24
-    },
-    "videoqa_r5/prob": {
-     "diff": 0.709,
-     "se": 0.134,
-     "ci95": [
-      0.45,
-      0.959
-     ],
-     "z": 5.3
-    },
-    "weighted/accuracy": {
-     "diff": 0.679,
-     "se": 0.289,
      "z": 2.35
     },
+    "videoqa_r5/prob": {
+     "diff": 0.715,
+     "se": 0.134,
+     "ci95": [
+      0.458,
+      0.966
+     ],
+     "z": 5.34
+    },
+    "weighted/accuracy": {
+     "diff": 0.734,
+     "se": 0.288,
+     "z": 2.55
+    },
     "weighted/prob": {
-     "diff": 0.513,
+     "diff": 0.521,
      "se": 0.088,
-     "z": 5.83
+     "z": 5.91
     }
    }
   },
@@ -1162,75 +1162,75 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": 0.0,
-   "rank_valid": 0.001,
-   "rank_pair": -1.1,
+   "rank_full": 0.003,
+   "rank_valid": 0.019,
+   "rank_pair": -0.8,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": 0.173,
-     "se": 0.337,
+     "diff": 0.258,
+     "se": 0.333,
      "ci95": [
-      -0.474,
-      0.845
+      -0.369,
+      0.908
      ],
-     "z": 0.51
+     "z": 0.77
     },
     "videoqa_r10/prob": {
-     "diff": -0.101,
+     "diff": -0.095,
      "se": 0.109,
      "ci95": [
-      -0.311,
-      0.119
+      -0.307,
+      0.125
      ],
-     "z": -0.92
+     "z": -0.87
     },
     "videoqa_r5/accuracy": {
-     "diff": -0.164,
-     "se": 0.303,
+     "diff": -0.171,
+     "se": 0.305,
      "ci95": [
-      -0.775,
-      0.414
+      -0.784,
+      0.4
      ],
-     "z": -0.54
+     "z": -0.56
     },
     "videoqa_r5/prob": {
-     "diff": -0.067,
+     "diff": -0.064,
      "se": 0.102,
      "ci95": [
-      -0.265,
-      0.13
+      -0.263,
+      0.133
      ],
-     "z": -0.66
+     "z": -0.62
     },
     "weighted/accuracy": {
-     "diff": 0.038,
-     "se": 0.234,
-     "z": 0.16
+     "diff": 0.086,
+     "se": 0.232,
+     "z": 0.37
     },
     "weighted/prob": {
-     "diff": -0.087,
+     "diff": -0.082,
      "se": 0.076,
-     "z": -1.15
+     "z": -1.09
     }
    }
   },
   "visionzip_star": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 57.556,
-     "videomme_accuracy": 56.327,
+     "avg_accuracy": 57.542,
+     "videomme_accuracy": 56.404,
      "mvbench_accuracy": 55.452,
-     "mlvu_accuracy": 60.89,
-     "correct_option_probability": 51.156,
+     "mlvu_accuracy": 60.77,
+     "correct_option_probability": 51.163,
      "retained_token_ratio": 9.694,
      "avg_retained_tokens": 608.0
     },
     "videoqa_r5": {
-     "avg_accuracy": 53.436,
-     "videomme_accuracy": 52.083,
-     "mvbench_accuracy": 51.906,
-     "mlvu_accuracy": 56.318,
-     "correct_option_probability": 47.448,
+     "avg_accuracy": 53.355,
+     "videomme_accuracy": 52.16,
+     "mvbench_accuracy": 51.706,
+     "mlvu_accuracy": 56.197,
+     "correct_option_probability": 47.444,
      "retained_token_ratio": 4.592,
      "avg_retained_tokens": 288.0
     }
@@ -1239,73 +1239,73 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.121,
-   "rank_valid": -0.705,
+   "rank_full": -0.12,
+   "rank_valid": -0.703,
    "rank_pair": -4.5,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -0.98,
-     "se": 0.552,
+     "diff": -0.909,
+     "se": 0.549,
      "ci95": [
-      -2.067,
-      0.091
+      -1.998,
+      0.164
      ],
-     "z": -1.78
+     "z": -1.66
     },
     "videoqa_r10/prob": {
-     "diff": -1.125,
+     "diff": -1.113,
      "se": 0.201,
      "ci95": [
-      -1.518,
-      -0.723
+      -1.506,
+      -0.714
      ],
-     "z": -5.6
+     "z": -5.54
     },
     "videoqa_r5/accuracy": {
-     "diff": -1.983,
-     "se": 0.555,
+     "diff": -2.072,
+     "se": 0.561,
      "ci95": [
-      -3.049,
-      -0.88
+      -3.184,
+      -0.951
      ],
-     "z": -3.57
+     "z": -3.69
     },
     "videoqa_r5/prob": {
-     "diff": -1.624,
+     "diff": -1.625,
      "se": 0.224,
      "ci95": [
-      -2.053,
-      -1.198
+      -2.051,
+      -1.199
      ],
      "z": -7.26
     },
     "weighted/accuracy": {
-     "diff": -1.381,
+     "diff": -1.375,
      "se": 0.397,
-     "z": -3.48
+     "z": -3.47
     },
     "weighted/prob": {
-     "diff": -1.325,
+     "diff": -1.318,
      "se": 0.151,
-     "z": -8.8
+     "z": -8.75
     }
    }
   },
   "w_fixedseg": {
    "metrics": {
     "videoqa_r10": {
-     "avg_accuracy": 57.427,
-     "videomme_accuracy": 56.019,
-     "mvbench_accuracy": 57.057,
-     "mlvu_accuracy": 59.206,
-     "correct_option_probability": 51.862,
+     "avg_accuracy": 57.406,
+     "videomme_accuracy": 55.941,
+     "mvbench_accuracy": 57.191,
+     "mlvu_accuracy": 59.085,
+     "correct_option_probability": 51.86,
      "retained_token_ratio": 9.694,
      "avg_retained_tokens": 608.0
     },
     "videoqa_r5": {
-     "avg_accuracy": 55.581,
-     "videomme_accuracy": 54.012,
-     "mvbench_accuracy": 54.247,
+     "avg_accuracy": 55.585,
+     "videomme_accuracy": 54.09,
+     "mvbench_accuracy": 54.181,
      "mlvu_accuracy": 58.484,
      "correct_option_probability": 49.267,
      "retained_token_ratio": 4.592,
@@ -1316,55 +1316,55 @@
     "videoqa_r10": "ok",
     "videoqa_r5": "ok"
    },
-   "rank_full": -0.042,
-   "rank_valid": -0.24,
+   "rank_full": -0.039,
+   "rank_valid": -0.226,
    "rank_pair": -0.7,
    "paired_vs_reference": {
     "videoqa_r10/accuracy": {
-     "diff": -1.109,
-     "se": 0.47,
+     "diff": -1.046,
+     "se": 0.467,
      "ci95": [
-      -2.034,
-      -0.154
+      -1.976,
+      -0.108
      ],
-     "z": -2.36
+     "z": -2.24
     },
     "videoqa_r10/prob": {
-     "diff": -0.419,
+     "diff": -0.416,
      "se": 0.179,
      "ci95": [
-      -0.78,
-      -0.065
+      -0.776,
+      -0.055
      ],
-     "z": -2.34
+     "z": -2.32
     },
     "videoqa_r5/accuracy": {
-     "diff": 0.162,
-     "se": 0.482,
+     "diff": 0.158,
+     "se": 0.48,
      "ci95": [
       -0.779,
-      1.058
+      1.048
      ],
-     "z": 0.34
+     "z": 0.33
     },
     "videoqa_r5/prob": {
-     "diff": 0.195,
-     "se": 0.173,
+     "diff": 0.199,
+     "se": 0.174,
      "ci95": [
-      -0.13,
+      -0.126,
       0.539
      ],
-     "z": 1.12
+     "z": 1.15
     },
     "weighted/accuracy": {
-     "diff": -0.601,
-     "se": 0.338,
-     "z": -1.78
+     "diff": -0.564,
+     "se": 0.336,
+     "z": -1.68
     },
     "weighted/prob": {
-     "diff": -0.174,
+     "diff": -0.17,
      "se": 0.128,
-     "z": -1.36
+     "z": -1.33
     }
    }
   }
